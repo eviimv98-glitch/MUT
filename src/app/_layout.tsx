@@ -13,7 +13,7 @@ import { ThemeSwitchHost } from '@/components/theme-switch-host';
 import { Palette } from '@/constants/theme';
 import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import generatedAnalytics from '@/lib/newly-analytics.json';
-import { applyDirection } from '@/lib/i18n/direction';
+import { applyDirection, isRTLLang } from '@/lib/i18n/direction';
 import { useLangStore } from '@/lib/i18n/lang-store';
 
 type NewlyAnalyticsExtra = {
@@ -95,7 +95,7 @@ export default function RootLayout() {
   const lang = useLangStore((s) => s.lang);
   if (!fontsLoaded) return null;
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={{ flex: 1, direction: isRTLLang(lang ?? undefined) ? 'rtl' : 'ltr' }}>
       <KeyboardProvider>
         <HeroUINativeProvider>
           <SubscriptionProvider>

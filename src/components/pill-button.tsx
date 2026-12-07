@@ -5,7 +5,7 @@ import { Pressable } from '@/components/pressable';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { cn } from '@/lib/cn';
-import { FLIP } from '@/lib/i18n/flip';
+import { flip } from '@/lib/i18n/flip';
 
 type PillButtonProps = {
   label: string;
@@ -43,7 +43,7 @@ export function PillButton({ label, onPress, icon, arrow, tone = 'teal', full, s
         <T weight="semibold" className={cn(s.text, t.text)}>
           {label}
         </T>
-        {arrow ? <Ionicons name="arrow-forward" size={s.icon} color={t.color} style={FLIP} /> : null}
+        {arrow ? <Ionicons name="arrow-forward" size={s.icon} color={t.color} style={flip()} /> : null}
       </View>
     </Pressable>
   );
