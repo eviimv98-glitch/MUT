@@ -27,7 +27,7 @@ export function ChatBubble({ message, speaking, onRead, onShare, onRetry }: Chat
     <Animated.View
       entering={FadeInDown.duration(durations.base).easing(easings.enter)}
       className={cn('gap-2 max-w-[88%]', mine ? 'self-end items-end' : 'self-start items-start')}>
-      <View className={cn('rounded-3xl px-4 py-3 gap-2', mine ? 'bg-accent' : message.error ? 'bg-rose-soft' : 'bg-surface border border-border')}>
+      <View className={cn('rounded-[24px] px-4 py-3 gap-2', mine ? 'bg-accent' : message.error ? 'bg-rose-soft' : 'bg-surface border border-border')}>
         {message.photo ? (
           <View className="flex-row items-center gap-2">
             <Ionicons name="document-text" size={16} color={Palette.white} />

@@ -4,6 +4,7 @@ import { ActivityIndicator, ScrollView, TextInput, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
 import { BackHeader } from '@/components/back-header';
+import { Card } from '@/components/card';
 import { IconCircle } from '@/components/icon-circle';
 import { PillButton } from '@/components/pill-button';
 import { Pressable } from '@/components/pressable';
@@ -69,7 +70,7 @@ export default function AssistantScreen() {
           />
         ))}
         {s.busy ? (
-          <View className="self-start flex-row items-center gap-2 rounded-3xl px-4 py-3 bg-surface border border-border">
+          <View className="self-start flex-row items-center gap-2 rounded-[24px] px-4 py-3 bg-surface border border-border">
             <ActivityIndicator color={Palette.teal} />
             <T className="text-[15px] text-muted">{s.busy === 'photo' ? a.reading : a.thinking}</T>
           </View>
@@ -79,7 +80,7 @@ export default function AssistantScreen() {
       <View className="px-5 pt-2 pb-safe-offset-2 gap-2 border-t border-border bg-background">
         {s.notice ? <T className="text-[13px] text-rose leading-[17px]">{s.notice}</T> : null}
         {s.photoSheet ? (
-          <View className="gap-3 rounded-3xl bg-surface border border-border p-4">
+          <Card>
             <T weight="semibold" className="text-[16px]">
               {a.photoTitle}
             </T>
@@ -91,7 +92,7 @@ export default function AssistantScreen() {
             <PillButton label={a.photoTake} icon="camera" full size="lg" onPress={() => s.pickPhoto('camera')} />
             <PillButton label={a.photoChoose} icon="images" full tone="sage" onPress={() => s.pickPhoto('library')} />
             <PillButton label={a.cancel} full tone="ghost" size="sm" onPress={() => s.setPhotoSheet(false)} />
-          </View>
+          </Card>
         ) : (
           <PillButton
             label={a.photoLetter}
@@ -111,7 +112,7 @@ export default function AssistantScreen() {
             placeholderTextColor={Palette.muted}
             selectionColor={Palette.teal}
             multiline
-            className="flex-1 font-dm text-[16px] text-foreground bg-surface border border-border rounded-3xl px-4 pt-3 pb-3 max-h-32 min-h-12"
+            className="flex-1 font-dm text-[16px] text-foreground bg-surface border border-border rounded-[24px] px-4 pt-3 pb-3 max-h-32 min-h-12"
             accessibilityLabel={a.placeholder}
           />
           <Pressable onPress={s.toggleMic} accessibilityRole="button" accessibilityLabel={s.listening ? a.stopSpeaking : a.speak}>
