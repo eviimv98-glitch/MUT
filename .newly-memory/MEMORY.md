@@ -1,2 +1,2 @@
-- [MUT app](mut-app.md): what MUT is, the designs, and the local-first scope of the first build
+- [MUT app](mut-app.md): what MUT is, the look, 8 languages + RTL, assistant, paywall, local-first scope
 - [Housing, health & official links](housing-health-links.md): where real portal/doctor/form links live and caveats
