@@ -164,13 +164,13 @@ export default function OnboardingScreen() {
         {step === 'name' ? (
           <>
             <Title text={o.nameTitle} sub={o.nameSub} />
-            <Field value={p.name} onChangeText={(name) => set({ name })} placeholder={o.namePlaceholder} autoFocus returnKeyType="next" onSubmitEditing={() => (p.name.trim() ? next() : null)} />
+            <Field value={p.name} onChangeText={(name) => set({ name })} placeholder={o.namePlaceholder} autoCapitalize="words" autoFocus returnKeyType="next" onSubmitEditing={() => (p.name.trim() ? next() : null)} />
           </>
         ) : null}
         {step === 'origin' ? (
           <>
             <Title text={o.originTitle} sub={o.originSub} />
-            <Field value={p.origin} onChangeText={(origin) => set({ origin })} placeholder={o.originPlaceholder} autoFocus />
+            <Field value={p.origin} onChangeText={(origin) => set({ origin })} placeholder={o.originPlaceholder} autoCapitalize="words" autoFocus />
           </>
         ) : null}
         {step === 'country' ? (
