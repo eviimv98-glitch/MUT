@@ -1,0 +1,1 @@
+- [MUT app](mut-app.md): what MUT is, the designs, and the local-first scope of the first build
