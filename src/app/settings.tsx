@@ -40,6 +40,7 @@ export default function SettingsScreen() {
         journey.resetAll();
         resetCommunity();
         router.replace('/onboarding');
+        useLangStore.setState({ lang: null });
       },
     });
 
