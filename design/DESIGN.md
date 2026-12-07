@@ -1,53 +1,72 @@
-# Design spec (locked)
+# MUT — design plan
 
-> This file is the app's locked visual identity. The infer/plan step writes it
-> before the build; the build reads it and may not contradict it; the refine path
-> updates it. Screens are built from the **tokens** (`src/global.css`) and the
-> **HeroUI Native** component library — never improvised per screen.
+**Subject:** emigrating alone to Europe. **Who:** one person, often anxious, sometimes with low digital confidence, reading on a phone in a new city or the night before a flight. **Core action:** tick off the next step of the move (a procedure like the Anmeldung). **Moment of use:** quick, calm check-ins: "what do I do now?"
 
-## Identity
+## Directions considered
+1. Sand + deep teal, soft geometric sans, watercolour seabird travelling with a backpack. ← **picked by the user (design/home.jpg)**
+2. Passport-stamp paper, ink blue, mono type, stamped visas as progress. Lost: bureaucratic, raises anxiety.
+3. Night-train dark navy with lamp-yellow accents. Lost: the brief asks for calm daylight trust.
 
-- **Vibe:** _(e.g. calm, premium, playful, editorial)_ — clean & modern (default)
-- **Mode:** light + dark (system)
-- **Accent:** Newly pink (the scaffold default) — `--accent` in `src/global.css`
-- **Shape:** soft, `--radius: 0.75rem` (cozy)
-- **Type:** system font (SF Pro on iOS, Roboto on Android); no custom display font
+## Palette (tokens in src/global.css)
+| Name | Hex | Token |
+| --- | --- | --- |
+| Warm sand | #F5EDE2 | background |
+| Hero sand | #F1E8D9 | sand (hero cards) |
+| Off-white card | #FAF5EF | surface |
+| Deep teal | #12474A | accent / primary buttons / titles |
+| Sage | #DCDFCC | sage (icon circles, chips, track) |
+| Ink green | #133B36 | foreground |
+| Soft grey | #5E6B66 | muted |
+| Terracotta | #D98C6B | warm (achievements) |
+| Earthy rose | #C86B6B | rose (SOS only) |
 
-## Dials
+Light only, as in the picture.
 
-See `design/dials.json`. These three dials set the overall feel:
+## Type
+DM Sans throughout (Regular / Medium / SemiBold / Bold). Titles 28–30 pt bold teal-ink; section headings 20 pt semibold; row titles 15 pt medium; secondary 12–13 pt soft grey.
 
-- **variance** — `low | medium | high`: how much screens may differ from one
-  another. `low` = strong consistency (every screen shares the same rhythm and
-  components); `high` = each screen can have a distinct hero treatment.
-- **motion** — `calm | standard | lively`: animation intensity. `calm` =
-  minimal, quick fades; `lively` = springy transitions, playful micro-interactions.
-- **density** — `compact | cozy | spacious`: spacing + radius rhythm. Drives the
-  base `--radius` and the default padding/gap scale used across screens.
+## Imagery
+The user's own watercolour seabird with a backpack, cut from the pictures: on a rock by a harbour town (heroes), with a map pin (meet people), asleep (you've got this). Real faces for community avatars.
 
-Defaults: variance `low`, motion `standard`, density `cozy`.
+## Shell
+```
+┌──────────────────────────────┐
+│ Title            [✈ date >]  │
+│ subtitle                     │
+│  ...scrolls under tab bar... │
+│                       (SOS)  │
+│ [Home] [Plan] [Community] [Help] │
+└──────────────────────────────┘
+```
 
-## Screens
+## Home (kept: version B, the picture)
+```
+Day 42                [✈ Nov 18 >]
+until your departure
+████████░░░░░░░░░  12 / 30 days
+┌ (📅) Today's steps          🐦 ┐
+│ Finish your residence…   art  │
+│ one line                       │
+│ [   View details  →   ]        │
+└────────────────────────────────┘
+Today
+┌ (doc) Upload…     [Today] > ┐
+│ (bub) …           [In 3d] > │
+│ (book) Read: Living in …  > │
+└─────────────────────────────┘
+┌ 🌱 Your journey             ┐
+│ 3 months in                 │
+│ ●──●──●──○──○               │
+└─────────────────────────────┘
+```
+Version A (greeting + stat tiles) was rejected: it opens on numbers, not on the next step.
 
-> The infer/plan step lists the screens to build here (one bullet each, with the
-> key sections per screen). The build implements exactly these.
->
-> The scaffold boots into `src/app/index.tsx`, the Newly welcome screen (tap the
-> icon, it rains icons). It is the brand placeholder the build REPLACES, never a
-> pattern to extend. The welcome screen's modules are the vendored npm package
-> `@newly/welcome` (`node_modules/@newly/welcome`); the build must NOT edit or
-> delete that package — it replaces the screen by rewriting `src/app/index.tsx`
-> and dropping the `@newly/welcome` import. `explore.tsx` stays as the reference
-> screen for Section / Card / ListRow / Segmented / confirmDelete. Replace this
-> list with the app's real screens.
+## Plan / Community / Help
+As drawn in design/plan.jpg, community.jpg, help.jpg (see .newly/brief.md).
 
-- Welcome (placeholder — replaced by the build)
-- Explore (reference screen; not in the tab bar until the app has tabs)
+## Signature moment: "The step settles"
+On a task screen, "Mark as done": a teal ring sweeps calmly around the button's check (draw timing), the check fades in, the card behind turns sage, and a line appears: "You did something important today." Success haptic. Finishing a whole phase shows one celebration card on Home with the terracotta sprout, once.
 
-## Anti-slop reminders
+Motion dial: standard (timing only, slow and soft).
 
-- Tokens only — no raw hex, no magic spacing numbers in components.
-- HeroUI Native components + Uniwind `className`; StyleSheet only for native-only
-  surfaces (NativeTabs, `@expo/ui`, glass).
-- Native feel: system font, 44pt touch targets, SF Symbols (not emoji) for icons,
-  haptics on key actions, respect safe areas.
+**Unmistakable:** a backpacking seabird keeping you company on sand-coloured paper, and a plan that always shows just one next step.

@@ -61,3 +61,9 @@ export function ListRow({ title, subtitle, left, right, onPress }: ListRowProps)
     </PressableFeedback>
   );
 }
+
+/** The trailing chevron for a custom pressable surface (a NavRow, a chip). Only render it
+ *  inside something with an onPress, so it is never a dead affordance. */
+export function PressChevron({ size = 16, color }: { size?: number; color: string }) {
+  return <Ionicons name="chevron-forward" size={size} color={color} />;
+}

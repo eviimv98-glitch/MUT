@@ -9,19 +9,33 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#133B36',
+    background: '#F5EDE2',
+    backgroundElement: '#FAF5EF',
+    backgroundSelected: '#DCDFCC',
+    textSecondary: '#5E6B66',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#133B36',
+    background: '#F5EDE2',
+    backgroundElement: '#FAF5EF',
+    backgroundSelected: '#DCDFCC',
+    textSecondary: '#5E6B66',
   },
+} as const;
+
+/** Native-prop colours (icons, switches, Skia) mirroring the tokens in global.css. */
+export const Palette = {
+  teal: '#12474A',
+  ink: '#133B36',
+  muted: '#5E6B66',
+  sage: '#DCDFCC',
+  sageStrong: '#A9B5A3',
+  sand: '#F1E8D9',
+  card: '#FAF5EF',
+  warm: '#D98C6B',
+  rose: '#C86B6B',
+  white: '#FFFFFF',
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;

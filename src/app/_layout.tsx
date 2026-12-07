@@ -1,14 +1,15 @@
 import '@/global.css';
 
 import Constants from 'expo-constants';
-import { DarkTheme, DefaultTheme, Slot, ThemeProvider } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { HeroUINativeProvider } from 'heroui-native';
-import { useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Newly } from '@newly/sdk-react-native';
 
 import { ThemeSwitchHost } from '@/components/theme-switch-host';
+import { Palette } from '@/constants/theme';
 import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import generatedAnalytics from '@/lib/newly-analytics.json';
 
@@ -73,21 +74,33 @@ if (analytics.enabled !== false && newlyIngestKey && newlyApiUrl) {
 // is the keyboard library the design system mandates over RN's KeyboardAvoidingView. It is
 // pre-baked into the scaffold (along with MMKV for persistence and Skia for charts) so the
 // native module set is fixed up front and screen work hot-reloads without a native rebuild.
+const MutTheme = {
+  ...DefaultTheme,
+  colors: { ...DefaultTheme.colors, background: Palette.sand, card: Palette.sand, primary: Palette.teal, text: Palette.ink },
+};
+
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const [fontsLoaded] = useFonts({
+    'DMSans-Regular': require('@/assets/fonts/DMSans-Regular.ttf'),
+    'DMSans-Medium': require('@/assets/fonts/DMSans-Medium.ttf'),
+    'DMSans-SemiBold': require('@/assets/fonts/DMSans-SemiBold.ttf'),
+    'DMSans-Bold': require('@/assets/fonts/DMSans-Bold.ttf'),
+  });
+  if (!fontsLoaded) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <KeyboardProvider>
         <HeroUINativeProvider>
-          <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-            {/* ThemeSwitchHost is always mounted (zero cost when unused) so any theme
-                toggle switches via useThemeSwitch() and the circular reveal plays. */}
+          <ThemeProvider value={MutTheme}>
             <ThemeSwitchHost>
-              {/* The scaffold boots straight into src/app/index.tsx (the Newly welcome
-                  screen), no tab bar. src/components/app-tabs.tsx is the NativeTabs
-                  reference: when the app has tab routes, render <AppTabs /> here
-                  instead of <Slot /> (explore.tsx is its second tab). */}
-              <Slot />
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Palette.sand } }}>
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
+                <Stack.Screen name="sos" options={{ presentation: 'modal' }} />
+                <Stack.Screen name="arrival-date" options={{ presentation: 'modal' }} />
+                <Stack.Screen name="new-post" options={{ presentation: 'modal' }} />
+                <Stack.Screen name="info" options={{ presentation: 'modal' }} />
+              </Stack>
             </ThemeSwitchHost>
           </ThemeProvider>
         </HeroUINativeProvider>
