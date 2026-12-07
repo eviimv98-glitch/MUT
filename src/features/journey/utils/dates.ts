@@ -1,4 +1,4 @@
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+import { getT } from '@/lib/i18n/strings';
 
 export function toISO(d: Date): string {
   const m = `${d.getMonth() + 1}`.padStart(2, '0');
@@ -27,28 +27,32 @@ export function daysBetween(fromIso: string, toIso: string): number {
 
 export function formatDate(iso: string): string {
   const d = fromISO(iso);
-  return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  const c = getT().common;
+  return c.fullDate(c.months[d.getMonth()], d.getDate(), d.getFullYear());
 }
 
 export function formatShort(iso: string): string {
   const d = fromISO(iso);
-  return `${MONTHS[d.getMonth()]} ${d.getDate()}`;
+  const c = getT().common;
+  return c.shortDate(c.months[d.getMonth()], d.getDate());
 }
 
 export function relativeLabel(iso: string): string {
   const diff = daysBetween(todayISO(), iso);
-  if (diff < 0) return 'Not done yet';
-  if (diff === 0) return 'Today';
-  if (diff === 1) return 'Tomorrow';
-  if (diff < 14) return `In ${diff} days`;
-  if (diff < 60) return `In ${Math.round(diff / 7)} weeks`;
+  const c = getT().common;
+  if (diff < 0) return c.notDoneYet;
+  if (diff === 0) return c.today;
+  if (diff === 1) return c.tomorrow;
+  if (diff < 14) return c.inDays(diff);
+  if (diff < 60) return c.inWeeks(Math.round(diff / 7));
   return formatShort(iso);
 }
 
 export function timeAgo(ts: number): string {
   const mins = Math.max(1, Math.round((Date.now() - ts) / 60000));
-  if (mins < 60) return `${mins}m ago`;
+  const c = getT().common;
+  if (mins < 60) return c.minsAgo(mins);
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.round(hours / 24)}d ago`;
+  if (hours < 24) return c.hoursAgo(hours);
+  return c.daysAgo(Math.round(hours / 24));
 }

@@ -16,9 +16,11 @@ import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { PostCard } from '@/features/community/components/post-card';
 import { useCommunityStore } from '@/features/community/store/community-store';
+import { commentBody } from '@/features/community/utils/seed-es';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { timeAgo } from '@/features/journey/utils/dates';
 import { fadeIn } from '@/lib/motion';
+import { pick } from '@/lib/i18n/lang-store';
 
 const NO_COMMENTS: Comment[] = [];
 
@@ -35,16 +37,16 @@ export default function DiscussionScreen() {
     return (
       <View className="flex-1 bg-background px-5 pt-safe-offset-2 gap-4">
         <BackHeader />
-        <T className="text-[15px]">This discussion is no longer available.</T>
+        <T className="text-[15px]">{pick('This discussion is no longer available.', 'Esta conversación ya no está disponible.')}</T>
       </View>
     );
   }
 
   const report = () =>
-    Alert.alert('Report this post?', 'It will be hidden for you and sent to our team for review.', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(pick('Report this post?', '¿Reportar esta publicación?'), pick('It will be hidden for you and sent to our team for review.', 'Se ocultará para ti y la enviaremos a nuestro equipo para revisarla.'), [
+      { text: pick('Cancel', 'Cancelar'), style: 'cancel' },
       {
-        text: 'Report',
+        text: pick('Report', 'Reportar'),
         style: 'destructive',
         onPress: () => {
           hidePost(post.id);
@@ -57,19 +59,19 @@ export default function DiscussionScreen() {
     <KeyboardAwareScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-4" keyboardShouldPersistTaps="handled">
       <BackHeader
         right={
-          <Pressable onPress={report} accessibilityLabel="Report post">
+          <Pressable onPress={report} accessibilityLabel={pick('Report post', 'Reportar publicación')}>
             <View className="h-9 px-3 flex-row items-center gap-1.5">
               <Ionicons name="flag-outline" size={15} color={Palette.muted} />
-              <T className="text-[12px] text-muted">Report</T>
+              <T className="text-[12px] text-muted">{pick('Report', 'Reportar')}</T>
             </View>
           </Pressable>
         }
       />
       <PostCard post={post} />
       <T weight="semibold" className="text-[17px] text-accent">
-        Replies · {comments.length}
+        {pick('Replies', 'Respuestas')} · {comments.length}
       </T>
-      {comments.length === 0 ? <T className="text-[13px] text-muted">No replies yet. Be the first to help.</T> : null}
+      {comments.length === 0 ? <T className="text-[13px] text-muted">{pick('No replies yet. Be the first to help.', 'Aún no hay respuestas. Sé la primera persona en ayudar.')}</T> : null}
       {comments.map((c) => (
         <Animated.View key={c.id} entering={fadeIn}>
           <Card>
@@ -80,13 +82,13 @@ export default function DiscussionScreen() {
               </T>
               <T className="text-[11px] text-muted">{timeAgo(c.createdAt)}</T>
             </View>
-            <T className="text-[14px] leading-[20px]">{c.body}</T>
+            <T className="text-[14px] leading-[20px]">{commentBody(c.id, c.body)}</T>
           </Card>
         </Animated.View>
       ))}
-      <Field value={text} onChangeText={setText} placeholder="Write a kind reply…" multiline />
+      <Field value={text} onChangeText={setText} placeholder={pick('Write a kind reply…', 'Escribe una respuesta amable…')} multiline />
       <PillButton
-        label="Reply"
+        label={pick('Reply', 'Responder')}
         icon="send"
         disabled={!text.trim()}
         onPress={() => {

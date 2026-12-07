@@ -1,4 +1,5 @@
 import type { Country, CountryID } from '@/features/journey/types/journey';
+import { pick } from '@/lib/i18n/lang-store';
 
 export const COUNTRIES: Record<CountryID, Country> = {
   de: {
@@ -114,3 +115,33 @@ export const COUNTRIES: Record<CountryID, Country> = {
 };
 
 export const COUNTRY_LIST: Country[] = Object.values(COUNTRIES);
+
+const ES_NAMES: Record<CountryID, { name: string; language: string }> = {
+  de: { name: 'Alemania', language: 'Alemán' },
+  es: { name: 'España', language: 'Español' },
+  fr: { name: 'Francia', language: 'Francés' },
+  pt: { name: 'Portugal', language: 'Portugués' },
+  nl: { name: 'Países Bajos', language: 'Neerlandés' },
+};
+
+const ES_CITIES: Record<string, string> = {
+  Munich: 'Múnich',
+  Hamburg: 'Hamburgo',
+  Frankfurt: 'Fráncfort',
+  Cologne: 'Colonia',
+  Marseille: 'Marsella',
+  Lisbon: 'Lisboa',
+  'The Hague': 'La Haya',
+};
+
+export function countryName(id: CountryID): string {
+  return pick(COUNTRIES[id].name, ES_NAMES[id].name);
+}
+
+export function countryLanguage(id: CountryID): string {
+  return pick(COUNTRIES[id].language, ES_NAMES[id].language);
+}
+
+export function cityName(city: string): string {
+  return pick(city, ES_CITIES[city]);
+}

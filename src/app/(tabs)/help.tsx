@@ -1,86 +1,161 @@
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { ScrollView, View } from 'react-native';
+import { Art } from "@/components/art";
+import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
+import { ScrollView, View } from "react-native";
 
-import { Card } from '@/components/card';
-import { DateChip } from '@/components/date-chip';
-import { HeroCard } from '@/components/hero-card';
-import { Image } from '@/components/image';
-import { PressChevron } from '@/components/list-row';
-import { NavRow } from '@/components/nav-row';
-import { Pressable } from '@/components/pressable';
-import { ScreenHeader } from '@/components/screen-header';
-import { SectionHeader } from '@/components/section-header';
-import { T } from '@/components/text';
-import { Palette } from '@/constants/theme';
-import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { COUNTRIES } from '@/features/journey/utils/countries';
-
-const HERO = require('@/assets/art/bird-help.png');
-const REST = require('@/assets/art/bird-rest.png');
+import { Card } from "@/components/card";
+import { DateChip } from "@/components/date-chip";
+import { HeroCard } from "@/components/hero-card";
+import { PressChevron } from "@/components/list-row";
+import { NavRow } from "@/components/nav-row";
+import { Pressable } from "@/components/pressable";
+import { ScreenHeader } from "@/components/screen-header";
+import { SectionHeader } from "@/components/section-header";
+import { T } from "@/components/text";
+import { Palette } from "@/constants/theme";
+import { useJourneyStore } from "@/features/journey/store/journey-store";
+import { countryName } from "@/features/journey/utils/countries";
+import { pick } from "@/lib/i18n/lang-store";
 
 export default function HelpScreen() {
-  const country = useJourneyStore((s) => COUNTRIES[s.profile.country].name);
+  const country = countryName(useJourneyStore((s) => s.profile.country));
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-5">
-      <ScreenHeader title="Help" subtitle="Guides, resources and support" right={<DateChip />} />
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-5"
+    >
+      <ScreenHeader
+        title={pick("Help", "Ayuda")}
+        subtitle={pick(
+          "Guides, resources and support",
+          "Guías, recursos y apoyo",
+        )}
+        right={<DateChip />}
+      />
 
       <HeroCard
-        art={HERO}
-        artAspect={544 / 480}
-        artShare={0.55}
+        art="help"
         footer={
-          <Pressable onPress={() => router.push('/sos')} accessibilityRole="button" accessibilityLabel="SOS support, get immediate confidential help">
+          <Pressable
+            onPress={() => router.push("/sos")}
+            accessibilityRole="button"
+            accessibilityLabel={pick(
+              "SOS support, get immediate confidential help",
+              "Ayuda SOS, ayuda inmediata y confidencial",
+            )}
+          >
             <View className="h-14 rounded-full bg-accent flex-row items-center gap-4 px-5">
               <Ionicons name="call" size={20} color={Palette.white} />
               <View className="flex-1">
-                <T weight="semibold" className="text-[15px] text-accent-foreground">
-                  SOS support
+                <T
+                  weight="semibold"
+                  className="text-[15px] text-accent-foreground"
+                >
+                  {pick("SOS support", "Ayuda SOS")}
                 </T>
-                <T className="text-[11px] text-accent-foreground/80">Get immediate, confidential help</T>
+                <T className="text-[11px] text-accent-foreground/80">
+                  {pick(
+                    "Get immediate, confidential help",
+                    "Ayuda inmediata y confidencial",
+                  )}
+                </T>
               </View>
               <PressChevron color={Palette.white} />
             </View>
           </Pressable>
-        }>
-        <T className="text-[13px] text-muted">You’re not alone</T>
+        }
+      >
+        <T className="text-[13px] text-muted">
+          {pick("You’re not alone", "No estás sola ni solo")}
+        </T>
         <T weight="bold" className="text-[22px] leading-[27px] text-accent">
-          Support when you need it
+          {pick("Support when you need it", "Apoyo cuando lo necesitas")}
         </T>
         <T className="text-[12px] leading-[17px] text-muted">
-          Reliable information, trusted organisations and confidential help, all in one place.
+          {pick(
+            "Reliable information, trusted organisations and confidential help, all in one place.",
+            "Información fiable, organizaciones de confianza y ayuda confidencial, todo en un lugar.",
+          )}
         </T>
       </HeroCard>
 
       <View className="gap-3">
-        <SectionHeader title="Helpful resources" action="View all" pill onAction={() => router.push('/resources')} />
+        <SectionHeader
+          title={pick("Helpful resources", "Recursos útiles")}
+          action={pick("View all", "Ver todo")}
+          pill
+          onAction={() => router.push("/resources")}
+        />
         <Card list>
           <NavRow
             icon="document-text-outline"
-            title="Immigration guides"
-            sub="Step-by-step guides for your situation"
-            onPress={() => router.push('/resources/rights')}
+            title={pick("Immigration guides", "Guías de extranjería")}
+            sub={pick(
+              "Step-by-step guides for your situation",
+              "Guías paso a paso para tu situación",
+            )}
+            onPress={() => router.push("/resources/rights")}
           />
-          <NavRow icon="people-outline" title="Trusted organisations" sub={`Verified support services in ${country}`} onPress={() => router.push('/resources')} />
-          <NavRow icon="chatbubbles-outline" title="Community support" sub="Ask questions and share experiences" onPress={() => router.push('/discussions')} />
+          <NavRow
+            icon="people-outline"
+            title={pick("Trusted organisations", "Organizaciones de confianza")}
+            sub={pick(
+              `Verified support services in ${country}`,
+              `Servicios de apoyo verificados en ${country}`,
+            )}
+            onPress={() => router.push("/resources")}
+          />
+          <NavRow
+            icon="chatbubbles-outline"
+            title={pick("Community support", "Apoyo de la comunidad")}
+            sub={pick(
+              "Ask questions and share experiences",
+              "Pregunta y comparte experiencias",
+            )}
+            onPress={() => router.push("/discussions")}
+          />
         </Card>
       </View>
 
-      <Pressable onPress={() => router.push('/resources/mental')} accessibilityRole="button" accessibilityLabel="You've got this. Emotional support">
-        <View className="rounded-3xl bg-surface overflow-hidden">
-          <Image source={REST} contentFit="cover" style={{ position: 'absolute', right: 0, bottom: 0, width: '44%', aspectRatio: 429 / 283 }} />
-          <View className="p-5 gap-1.5 w-3/5">
-            <T className="text-[13px] text-muted">Your situation</T>
-            <T weight="bold" className="text-[20px] text-accent">
-              You’ve got this
-            </T>
-            <T className="text-[12px] leading-[17px] text-muted">Keep going. We’re here to help every step of the way.</T>
+      <Pressable
+        onPress={() => router.push("/resources/mental")}
+        accessibilityRole="button"
+        accessibilityLabel={pick(
+          "You've got this. Emotional support",
+          "Tú puedes. Apoyo emocional",
+        )}
+      >
+        <Card>
+          <View className="flex-row items-center gap-3">
+            <View className="flex-1 gap-1.5">
+              <T className="text-[13px] text-muted">
+                {pick("Your situation", "Tu situación")}
+              </T>
+              <T weight="bold" className="text-[20px] text-accent">
+                {pick("You’ve got this", "Tú puedes con esto")}
+              </T>
+              <T className="text-[12px] leading-[17px] text-muted">
+                {pick(
+                  "Keep going. We’re here to help every step of the way.",
+                  "Sigue adelante. Estamos aquí para ayudarte en cada paso.",
+                )}
+              </T>
+            </View>
+            <Art kind="rest" size={88} />
           </View>
-        </View>
+        </Card>
       </Pressable>
 
       <Card list>
-        <NavRow icon="settings-outline" title="Settings and privacy" sub="Your details, export or delete your data" onPress={() => router.push('/settings')} />
+        <NavRow
+          icon="settings-outline"
+          title={pick("Settings and privacy", "Ajustes y privacidad")}
+          sub={pick(
+            "Your details, language, export or delete your data",
+            "Tus datos, idioma, exportar o borrar tus datos",
+          )}
+          onPress={() => router.push("/settings")}
+        />
       </Card>
     </ScrollView>
   );

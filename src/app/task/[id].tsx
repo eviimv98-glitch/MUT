@@ -18,10 +18,12 @@ import { Palette } from '@/constants/theme';
 import { DoneButton } from '@/features/journey/components/done-button';
 import { PhaseCelebration } from '@/features/journey/components/phase-celebration';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { COUNTRIES } from '@/features/journey/utils/countries';
+import { COUNTRIES, countryName } from '@/features/journey/utils/countries';
 import { formatDate, relativeLabel } from '@/features/journey/utils/dates';
 import { findTask, phaseTaskIDs } from '@/features/journey/utils/schedule';
+import { useT } from '@/lib/i18n/strings';
 import { fadeIn } from '@/lib/motion';
+import { pick } from '@/lib/i18n/lang-store';
 
 const NONE: number[] = [];
 
@@ -33,6 +35,7 @@ export default function TaskScreen() {
   const toggleDone = useJourneyStore((s) => s.toggleDone);
   const toggleDoc = useJourneyStore((s) => s.toggleDoc);
   const reportIssue = useJourneyStore((s) => s.reportIssue);
+  const t = useT();
   const [step, setStep] = useState(0);
   const [speaking, setSpeaking] = useState(false);
   const task = findTask(id, profile);
@@ -43,7 +46,7 @@ export default function TaskScreen() {
     return (
       <View className="flex-1 bg-background px-5 pt-safe-offset-2 gap-4">
         <BackHeader />
-        <T className="text-[15px]">This step could not be found.</T>
+        <T className="text-[15px]">{pick('This step could not be found.', 'No encontramos este paso.')}</T>
       </View>
     );
   }
@@ -57,6 +60,7 @@ export default function TaskScreen() {
     }
     setSpeaking(true);
     Speech.speak(`${task.title}. ${task.why}. ${task.steps.join('. ')}`, {
+      language: pick('en-GB', 'es-ES'),
       onDone: () => setSpeaking(false),
       onStopped: () => setSpeaking(false),
     });
@@ -64,33 +68,33 @@ export default function TaskScreen() {
 
   const copySheet = async () => {
     const lines = [
-      `Name: ${profile.name}`,
-      profile.birthDate ? `Date of birth: ${profile.birthDate}` : null,
-      `Nationality: ${profile.origin}`,
-      profile.address ? `Address: ${profile.address}` : `City: ${profile.city}`,
-      `Arrival date: ${formatDate(profile.arrival)}`,
-      `Reason for stay: ${profile.reason}`,
+      `${pick('Name', 'Nombre')}: ${profile.name}`,
+      profile.birthDate ? `${pick('Date of birth', 'Fecha de nacimiento')}: ${profile.birthDate}` : null,
+      `${pick('Nationality', 'Nacionalidad')}: ${profile.origin}`,
+      profile.address ? `${pick('Address', 'Dirección')}: ${profile.address}` : `${pick('City', 'Ciudad')}: ${profile.city}`,
+      `${pick('Arrival date', 'Fecha de llegada')}: ${formatDate(profile.arrival)}`,
+      `${pick('Reason for stay', 'Motivo de la estancia')}: ${pick(profile.reason, t.common.reasons[profile.reason])}`,
     ].filter(Boolean);
     await Clipboard.setStringAsync(lines.join('\n'));
     Presets.System.notificationSuccess();
-    Alert.alert('Copied', 'Your details are ready to paste into the form.');
+    Alert.alert(pick('Copied', 'Copiado'), pick('Your details are ready to paste into the form.', 'Tus datos están listos para pegar en el formulario.'));
   };
 
   const report = () =>
-    Alert.alert('Something is not correct?', 'Thank you. We will review this step and update it.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Send report', onPress: reportIssue },
+    Alert.alert(pick('Something is not correct?', '¿Algo no es correcto?'), pick('Thank you. We will review this step and update it.', 'Gracias. Revisaremos este paso y lo actualizaremos.'), [
+      { text: t.common.cancel, style: 'cancel' },
+      { text: pick('Send report', 'Enviar aviso'), onPress: reportIssue },
     ]);
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-6 gap-5">
       <BackHeader
         right={
-          <Pressable onPress={readAloud} accessibilityRole="button" accessibilityLabel={speaking ? 'Stop reading' : 'Read aloud'}>
+          <Pressable onPress={readAloud} accessibilityRole="button" accessibilityLabel={speaking ? pick('Stop reading', 'Dejar de leer') : pick('Read aloud', 'Leer en voz alta')}>
             <View className="h-9 px-3 rounded-full bg-sage flex-row items-center gap-1.5">
               <Ionicons name={speaking ? 'stop' : 'volume-medium-outline'} size={15} color={Palette.teal} />
               <T weight="medium" className="text-[12px] text-accent">
-                {speaking ? 'Stop' : 'Read aloud'}
+                {speaking ? pick('Stop', 'Parar') : pick('Read aloud', 'Leer en voz alta')}
               </T>
             </View>
           </Pressable>
@@ -102,13 +106,13 @@ export default function TaskScreen() {
           <IconCircle name={task.icon.ion as keyof typeof Ionicons.glyphMap} size="sm" tone={doneOn ? 'teal' : 'sage'} />
           <View className="px-2.5 h-6 rounded-full bg-sage items-center justify-center">
             <T weight="medium" className="text-[11px]">
-              {doneOn ? 'Done' : relativeLabel(task.due)}
+              {doneOn ? pick('Done', 'Hecho') : relativeLabel(task.due)}
             </T>
           </View>
           {task.essential ? (
             <View className="px-2.5 h-6 rounded-full bg-warm items-center justify-center">
               <T weight="medium" className="text-[11px]">
-                Essential
+                {pick('Essential', 'Esencial')}
               </T>
             </View>
           ) : null}
@@ -116,7 +120,7 @@ export default function TaskScreen() {
         <T weight="bold" className="text-[24px] leading-[30px] text-accent" accessibilityRole="header">
           {task.title}
         </T>
-        {task.localName ? <T className="text-[13px] text-muted">Locally called “{task.localName}”</T> : null}
+        {task.localName ? <T className="text-[13px] text-muted">{pick('Locally called', 'Allí se llama')} “{task.localName}”</T> : null}
         <T className="text-[14px] leading-[20px]">{task.why}</T>
       </View>
 
@@ -126,7 +130,7 @@ export default function TaskScreen() {
       {task.documents.length > 0 ? (
         <View className="gap-2">
           <T weight="semibold" className="text-[17px] text-accent">
-            What to bring
+            {pick('What to bring', 'Qué llevar')}
           </T>
           <Card list>
             {task.documents.map((d, i) => {
@@ -150,23 +154,23 @@ export default function TaskScreen() {
         <View className="gap-2">
           <View className="flex-row items-center justify-between">
             <T weight="semibold" className="text-[17px] text-accent">
-              One step at a time
+              {pick('One step at a time', 'Paso a paso')}
             </T>
             <T className="text-[12px] text-muted">
-              {step + 1} of {task.steps.length}
+              {step + 1} {pick('of', 'de')} {task.steps.length}
             </T>
           </View>
           <Card>
             <Animated.View key={step} entering={fadeIn} className="gap-2 min-h-16">
               <T weight="medium" className="text-[12px] text-muted">
-                Step {step + 1}
+                {pick('Step', 'Paso')} {step + 1}
               </T>
               <T className="text-[15px] leading-[21px]">{task.steps[step]}</T>
             </Animated.View>
             <View className="flex-row gap-2">
-              <PillButton label="Back" tone="ghost" size="sm" disabled={step === 0} onPress={() => setStep((s) => Math.max(0, s - 1))} />
+              <PillButton label={t.common.back} tone="ghost" size="sm" disabled={step === 0} onPress={() => setStep((s) => Math.max(0, s - 1))} />
               <PillButton
-                label={step === task.steps.length - 1 ? 'That’s all' : 'Next step'}
+                label={step === task.steps.length - 1 ? pick('That’s all', 'Eso es todo') : pick('Next step', 'Siguiente paso')}
                 size="sm"
                 disabled={step === task.steps.length - 1}
                 onPress={() => setStep((s) => Math.min(task.steps.length - 1, s + 1))}
@@ -181,7 +185,7 @@ export default function TaskScreen() {
           <IconCircle name="cash-outline" size="sm" />
           <View className="flex-1">
             <T weight="medium" className="text-[13px]">
-              Cost
+              {pick('Cost', 'Coste')}
             </T>
             <T className="text-[12px] text-muted">{task.cost}</T>
           </View>
@@ -191,7 +195,7 @@ export default function TaskScreen() {
             <IconCircle name="time-outline" size="sm" tone="warm" />
             <View className="flex-1 gap-0.5">
               <T weight="medium" className="text-[13px]">
-                No appointment available?
+                {pick('No appointment available?', '¿No hay citas disponibles?')}
               </T>
               <T className="text-[12px] leading-[17px] text-muted">{task.noAppointment}</T>
             </View>
@@ -200,9 +204,9 @@ export default function TaskScreen() {
       </Card>
 
       <View className="gap-2">
-        {task.copySheet ? <PillButton label="Copy my details for the form" icon="copy-outline" tone="sage" full onPress={copySheet} /> : null}
+        {task.copySheet ? <PillButton label={pick('Copy my details for the form', 'Copiar mis datos para el formulario')} icon="copy-outline" tone="sage" full onPress={copySheet} /> : null}
         <PillButton
-          label={`Official information for ${country.name}`}
+          label={pick(`Official information for ${countryName(profile.country)}`, `Información oficial de ${countryName(profile.country)}`)}
           icon="open-outline"
           tone="ghost"
           full
@@ -214,11 +218,11 @@ export default function TaskScreen() {
         <Pressable onPress={report} accessibilityRole="button">
           <View className="flex-row items-center gap-1.5 h-9">
             <Ionicons name="flag-outline" size={14} color={Palette.muted} />
-            <T className="text-[12px] text-muted underline">This is not correct</T>
+            <T className="text-[12px] text-muted underline">{pick('This is not correct', 'Esto no es correcto')}</T>
           </View>
         </Pressable>
         <T className="text-[11px] text-muted text-center leading-[15px]">
-          This guide is orientative. Rules change, so always confirm with the official office.
+          {pick('This guide is orientative. Rules change, so always confirm with the official office.', 'Esta guía es orientativa. Las normas cambian: confirma siempre con la oficina oficial.')}
         </T>
       </View>
     </ScrollView>

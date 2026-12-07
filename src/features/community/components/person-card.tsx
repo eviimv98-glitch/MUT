@@ -9,6 +9,9 @@ import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { useCommunityStore } from '@/features/community/store/community-store';
 import type { Person } from '@/features/community/types/community';
+import { personBio, roleLabel } from '@/features/community/utils/seed-es';
+import { tongueLabel } from '@/lib/i18n/strings';
+import { pick } from '@/lib/i18n/lang-store';
 
 type PersonCardProps = { person: Person; full?: boolean };
 
@@ -23,7 +26,7 @@ export function PersonCard({ person, full }: PersonCardProps) {
           <T weight="medium" className="text-[13px]" numberOfLines={1}>
             {person.author.name}
           </T>
-          <T className="text-[11px] text-muted">{person.author.role}</T>
+          <T className="text-[11px] text-muted">{roleLabel(person.author.role)}</T>
         </View>
         <Pressable
           onPress={() => {
@@ -31,7 +34,7 @@ export function PersonCard({ person, full }: PersonCardProps) {
             toggleConnect(person.id);
           }}
           accessibilityRole="button"
-          accessibilityLabel={connected ? `Stop following ${person.author.name}` : `Connect with ${person.author.name}`}>
+          accessibilityLabel={connected ? pick(`Stop following ${person.author.name}`, `Dejar de seguir a ${person.author.name}`) : pick(`Connect with ${person.author.name}`, `Conectar con ${person.author.name}`)}>
           <View className={connected ? 'w-9 h-9 rounded-full bg-accent items-center justify-center' : 'w-9 h-9 rounded-full bg-sage items-center justify-center'}>
             <Ionicons name={connected ? 'checkmark' : 'person-add-outline'} size={16} color={connected ? Palette.white : Palette.teal} />
           </View>
@@ -39,11 +42,11 @@ export function PersonCard({ person, full }: PersonCardProps) {
       </View>
       {full ? (
         <View className="gap-1">
-          <T className="text-[13px] leading-[18px]">{person.bio}</T>
-          <T className="text-[11px] text-muted">Speaks {person.languages.join(', ')}</T>
+          <T className="text-[13px] leading-[18px]">{personBio(person.id, person.bio)}</T>
+          <T className="text-[11px] text-muted">{pick('Speaks', 'Habla')} {person.languages.map(tongueLabel).join(', ')}</T>
         </View>
       ) : null}
-      <T className="text-[11px] text-muted">{person.shared} shared interests</T>
+      <T className="text-[11px] text-muted">{person.shared} {pick('shared interests', 'intereses en común')}</T>
     </Card>
   );
 }

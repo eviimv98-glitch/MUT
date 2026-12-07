@@ -8,7 +8,8 @@ import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { TOPICS } from '@/features/journey/utils/plan-data';
-import { allTasks } from '@/features/journey/utils/schedule';
+import { allTasks, topicLabel } from '@/features/journey/utils/schedule';
+import { pick } from '@/lib/i18n/lang-store';
 
 export function ByTopic() {
   const profile = useJourneyStore((s) => s.profile);
@@ -24,10 +25,10 @@ export function ByTopic() {
             <View className="flex-row items-center gap-2">
               <Ionicons name={topic.ion as keyof typeof Ionicons.glyphMap} size={16} color={Palette.teal} />
               <T weight="semibold" className="text-[15px]">
-                {topic.label}
+                {topicLabel(topic.id)}
               </T>
               <T className="text-[11px] text-muted">
-                {items.filter((t) => done[t.id]).length} of {items.length} done
+                {pick(`${items.filter((t) => done[t.id]).length} of ${items.length} done`, `${items.filter((t) => done[t.id]).length} de ${items.length} hechos`)}
               </T>
             </View>
             <Card list>

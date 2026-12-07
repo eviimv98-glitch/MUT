@@ -10,18 +10,21 @@ import { Palette } from '@/constants/theme';
 import { useCommunityStore } from '@/features/community/store/community-store';
 import type { Post } from '@/features/community/types/community';
 import { fillCity } from '@/features/community/utils/fill';
+import { postBody, postTitle } from '@/features/community/utils/seed-es';
+import { cityName } from '@/features/journey/utils/countries';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { timeAgo } from '@/features/journey/utils/dates';
+import { pick } from '@/lib/i18n/lang-store';
 
 type PostCardProps = { post: Post; compact?: boolean };
 
 export function PostCard({ post, compact }: PostCardProps) {
-  const city = useJourneyStore((s) => s.profile.city);
+  const city = cityName(useJourneyStore((s) => s.profile.city));
   const liked = useCommunityStore((s) => s.liked.includes(post.id));
   const comments = useCommunityStore((s) => s.comments[post.id]?.length ?? 0);
   const toggleLike = useCommunityStore((s) => s.toggleLike);
   return (
-    <Pressable onPress={() => router.push(`/discussion/${post.id}`)} accessibilityRole="button" accessibilityLabel={fillCity(post.title, city)}>
+    <Pressable onPress={() => router.push(`/discussion/${post.id}`)} accessibilityRole="button" accessibilityLabel={fillCity(postTitle(post.id, post.title), city)}>
       <Card>
         <View className="flex-row items-center gap-2.5">
           <Avatar avatar={post.author.avatar} name={post.author.name} size="sm" />
@@ -37,17 +40,17 @@ export function PostCard({ post, compact }: PostCardProps) {
         </View>
         <View className="gap-1">
           <T weight="semibold" className="text-[15px] leading-[20px] text-accent" numberOfLines={compact ? 2 : undefined}>
-            {fillCity(post.title, city)}
+            {fillCity(postTitle(post.id, post.title), city)}
           </T>
           <T className="text-[12px] leading-[17px] text-muted" numberOfLines={compact ? 3 : undefined}>
-            {fillCity(post.body, city)}
+            {fillCity(postBody(post.id, post.body), city)}
           </T>
         </View>
         <View className="flex-row items-center gap-5">
           <Pressable
             onPress={() => toggleLike(post.id)}
             accessibilityRole="button"
-            accessibilityLabel={liked ? 'Unlike' : 'Like'}
+            accessibilityLabel={liked ? pick('Unlike', 'Quitar me gusta') : pick('Like', 'Me gusta')}
             accessibilityState={{ selected: liked }}>
             <View className="flex-row items-center gap-1.5 h-8">
               <Ionicons name={liked ? 'heart' : 'heart-outline'} size={17} color={liked ? Palette.rose : Palette.teal} />

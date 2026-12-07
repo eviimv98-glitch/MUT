@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { JOURNEY_STAGES } from '@/features/journey/utils/plan-data';
+import { stageLabel } from '@/features/journey/utils/schedule';
 import { cn } from '@/lib/cn';
 
 /** Five nodes on a line: checks for stages passed and the one you are in now. */
@@ -30,7 +31,7 @@ export function JourneyStepper({ stage }: { stage: number }) {
             key={s.label}
             weight={i === stage ? 'semibold' : 'regular'}
             className={cn('text-[11px] leading-[14px] text-center w-16', i <= stage ? 'text-foreground' : 'text-muted')}>
-            {s.label}
+            {stageLabel(i)}
           </T>
         ))}
       </View>

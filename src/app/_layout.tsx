@@ -12,6 +12,7 @@ import { ThemeSwitchHost } from '@/components/theme-switch-host';
 import { Palette } from '@/constants/theme';
 import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import generatedAnalytics from '@/lib/newly-analytics.json';
+import { useLangStore } from '@/lib/i18n/lang-store';
 
 type NewlyAnalyticsExtra = {
   newlyAnalyticsEnabled?: unknown;
@@ -86,6 +87,7 @@ export default function RootLayout() {
     'DMSans-SemiBold': require('@/assets/fonts/DMSans-SemiBold.ttf'),
     'DMSans-Bold': require('@/assets/fonts/DMSans-Bold.ttf'),
   });
+  const lang = useLangStore((s) => s.lang);
   if (!fontsLoaded) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -93,7 +95,7 @@ export default function RootLayout() {
         <HeroUINativeProvider>
           <ThemeProvider value={MutTheme}>
             <ThemeSwitchHost>
-              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Palette.sand } }}>
+              <Stack key={lang ?? 'none'} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Palette.sand } }}>
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
                 <Stack.Screen name="sos" options={{ presentation: 'modal' }} />

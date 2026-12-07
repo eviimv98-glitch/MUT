@@ -1,11 +1,30 @@
+import { Art } from '@/components/art';
 import { useLocalSearchParams } from 'expo-router';
 import { ScrollView } from 'react-native';
 
 import { BackHeader } from '@/components/back-header';
-import { Image } from '@/components/image';
 import { T } from '@/components/text';
+import { pick } from '@/lib/i18n/lang-store';
 
-const ART = require('@/assets/art/bird-rest.png');
+
+const COPY_ES: typeof COPY = {
+  about: {
+    title: 'Quiénes somos',
+    body: [
+      'MUT significa valor. Somos un equipo pequeño de personas que un día se mudaron solas a otro país y recuerdan lo que pesaron las primeras semanas.',
+      'Hicimos el plan que nos habría gustado tener: un paso tranquilo cada vez, desde 30 días antes de irte hasta tu primer año.',
+      'Nuestras guías son orientativas. Las normas cambian, así que confirma siempre con la oficina oficial. Si algo está mal, avísanos con “Esto no es correcto”.',
+    ],
+  },
+  privacy: {
+    title: 'No vendemos tus datos',
+    body: [
+      'Tu plan, tus datos y tus contactos de confianza se guardan solo en este teléfono.',
+      'Nunca vendemos ni compartimos tu información. MUT no tiene anuncios.',
+      'Puedes exportar una copia o borrarlo todo cuando quieras desde Ajustes y privacidad.',
+    ],
+  },
+};
 
 const COPY = {
   about: {
@@ -28,11 +47,11 @@ const COPY = {
 
 export default function InfoScreen() {
   const { topic } = useLocalSearchParams<{ topic: 'about' | 'privacy' }>();
-  const c = COPY[topic === 'privacy' ? 'privacy' : 'about'];
+  const c = pick(COPY, COPY_ES)[topic === 'privacy' ? 'privacy' : 'about'];
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-4">
       <BackHeader close />
-      <Image source={ART} contentFit="contain" className="w-1/2 aspect-[429/283]" />
+      <Art kind="rest" size={110} />
       <T weight="bold" className="text-[24px] text-accent" accessibilityRole="header">
         {c.title}
       </T>

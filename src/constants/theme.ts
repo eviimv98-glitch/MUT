@@ -9,32 +9,33 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#133B36',
-    background: '#F5EDE2',
-    backgroundElement: '#FAF5EF',
-    backgroundSelected: '#DCDFCC',
-    textSecondary: '#5E6B66',
+    text: '#143525',
+    background: '#FCF5F4',
+    backgroundElement: '#FEFBFB',
+    backgroundSelected: '#D3EDD7',
+    textSecondary: '#57685E',
   },
   dark: {
-    text: '#133B36',
-    background: '#F5EDE2',
-    backgroundElement: '#FAF5EF',
-    backgroundSelected: '#DCDFCC',
-    textSecondary: '#5E6B66',
+    text: '#143525',
+    background: '#FCF5F4',
+    backgroundElement: '#FEFBFB',
+    backgroundSelected: '#D3EDD7',
+    textSecondary: '#57685E',
   },
 } as const;
 
 /** Native-prop colours (icons, switches, Skia) mirroring the tokens in global.css. */
 export const Palette = {
-  teal: '#12474A',
-  ink: '#133B36',
-  muted: '#5E6B66',
-  sage: '#DCDFCC',
-  sageStrong: '#A9B5A3',
-  sand: '#F1E8D9',
-  card: '#FAF5EF',
-  warm: '#D98C6B',
-  rose: '#C86B6B',
+  teal: '#125B3A',
+  ink: '#143525',
+  muted: '#57685E',
+  sage: '#D3EDD7',
+  sageStrong: '#8BBC9B',
+  sand: '#FDE6EA',
+  card: '#FEFBFB',
+  warm: '#E096A1',
+  rose: '#C86B82',
+  roseSoft: '#FDDFE7',
   white: '#FFFFFF',
 } as const;
 

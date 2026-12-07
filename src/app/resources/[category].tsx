@@ -15,8 +15,11 @@ import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { CATEGORIES, RESOURCES, type CategoryID } from '@/features/resources/utils/resources';
+import { categoryLabel, categorySub, priceLabel, resourceDescription, resourceName } from '@/features/resources/utils/resources-es';
 import { cn } from '@/lib/cn';
+import { tongueLabel } from '@/lib/i18n/strings';
 import { fadeIn, fadeOut, reflow } from '@/lib/motion';
+import { pick } from '@/lib/i18n/lang-store';
 
 type Filter = 'online' | 'low' | 'lang';
 
@@ -35,15 +38,15 @@ export default function CategoryScreen() {
     .filter((r) => !filters.includes('lang') || r.languages.includes(profile.motherTongue));
 
   const chips: { key: Filter; label: string }[] = [
-    { key: 'online', label: 'Online' },
-    { key: 'low', label: 'Free or low cost' },
-    { key: 'lang', label: `Speaks ${profile.motherTongue}` },
+    { key: 'online', label: pick('Online', 'En línea') },
+    { key: 'low', label: pick('Free or low cost', 'Gratis o bajo coste') },
+    { key: 'lang', label: pick(`Speaks ${profile.motherTongue}`, `Habla ${tongueLabel(profile.motherTongue).toLowerCase()}`) },
   ];
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-4">
       <BackHeader />
-      <ScreenHeader title={cat.label} subtitle={cat.sub} />
+      <ScreenHeader title={categoryLabel(cat.id, cat.label)} subtitle={categorySub(cat.id, cat.sub)} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-5" contentContainerClassName="px-5 gap-2">
         {chips.map((c) => {
           const on = filters.includes(c.key);
@@ -60,8 +63,8 @@ export default function CategoryScreen() {
       </ScrollView>
       {items.length === 0 ? (
         <Card>
-          <T className="text-[14px]">Nothing matches these filters yet.</T>
-          <T className="text-[12px] text-muted">Try removing one. We add new places every month.</T>
+          <T className="text-[14px]">{pick('Nothing matches these filters yet.', 'Nada coincide con estos filtros todavía.')}</T>
+          <T className="text-[12px] text-muted">{pick('Try removing one. We add new places every month.', 'Prueba a quitar uno. Añadimos lugares nuevos cada mes.')}</T>
         </Card>
       ) : null}
       {items.map((r) => {
@@ -73,28 +76,28 @@ export default function CategoryScreen() {
                 <View className="flex-1 gap-1">
                   <View className="flex-row items-center gap-1.5">
                     <T weight="semibold" className="text-[15px] text-accent shrink">
-                      {r.name}
+                      {resourceName(r)}
                     </T>
                     {r.verified ? <Ionicons name="checkmark-circle" size={14} color={Palette.teal} /> : null}
                   </View>
-                  <T className="text-[12px] leading-[17px] text-muted">{r.description}</T>
+                  <T className="text-[12px] leading-[17px] text-muted">{resourceDescription(r)}</T>
                 </View>
-                <Pressable onPress={() => toggleSaved(r.id)} accessibilityLabel={isSaved ? 'Unsave' : 'Save'} accessibilityState={{ selected: isSaved }}>
+                <Pressable onPress={() => toggleSaved(r.id)} accessibilityLabel={isSaved ? pick('Unsave', 'Quitar de guardados') : pick('Save', 'Guardar')} accessibilityState={{ selected: isSaved }}>
                   <View className="w-9 h-9 items-center justify-center">
                     <Ionicons name={isSaved ? 'bookmark' : 'bookmark-outline'} size={18} color={Palette.teal} />
                   </View>
                 </Pressable>
               </View>
               <View className="flex-row flex-wrap gap-1.5">
-                <Tag label={r.price} />
-                {r.online ? <Tag label="Online" /> : null}
-                <Tag label={r.country === 'eu' ? 'All EU' : 'Local'} />
-                <Tag label={r.languages.slice(0, 3).join(' · ')} />
+                <Tag label={priceLabel(r.price)} />
+                {r.online ? <Tag label={pick('Online', 'En línea')} /> : null}
+                <Tag label={r.country === 'eu' ? pick('All EU', 'Toda la UE') : pick('Local', 'Local')} />
+                <Tag label={r.languages.slice(0, 3).map(tongueLabel).join(' · ')} />
               </View>
               <View className="flex-row gap-2">
-                {r.url ? <PillButton label="Open" icon="open-outline" size="sm" onPress={() => WebBrowser.openBrowserAsync(r.url!)} /> : null}
+                {r.url ? <PillButton label={pick('Open', 'Abrir')} icon="open-outline" size="sm" onPress={() => WebBrowser.openBrowserAsync(r.url!)} /> : null}
                 {r.phone ? (
-                  <PillButton label={`Call ${r.phone}`} icon="call-outline" size="sm" tone="sage" onPress={() => Linking.openURL(`tel:${r.phone!.replace(/\s/g, '')}`)} />
+                  <PillButton label={pick(`Call ${r.phone}`, `Llamar al ${r.phone}`)} icon="call-outline" size="sm" tone="sage" onPress={() => Linking.openURL(`tel:${r.phone!.replace(/\s/g, '')}`)} />
                 ) : null}
               </View>
             </Card>

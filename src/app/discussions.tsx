@@ -8,6 +8,8 @@ import { T } from '@/components/text';
 import { PostCard } from '@/features/community/components/post-card';
 import { useCommunityStore } from '@/features/community/store/community-store';
 import { COMMUNITY_RULES } from '@/features/community/utils/seed';
+import { RULES_ES } from '@/features/community/utils/seed-es';
+import { pick } from '@/lib/i18n/lang-store';
 
 export default function DiscussionsScreen() {
   const posts = useCommunityStore((s) => s.posts);
@@ -20,11 +22,11 @@ export default function DiscussionsScreen() {
       <View className="flex-1 bg-background px-5 pt-safe-offset-2 pb-safe-offset-4 gap-5">
         <BackHeader />
         <T weight="bold" className="text-[26px] text-accent" accessibilityRole="header">
-          Before you join
+          {pick('Before you join', 'Antes de entrar')}
         </T>
-        <T className="text-[14px] text-muted">This is a kind place. A few simple rules keep it that way.</T>
+        <T className="text-[14px] text-muted">{pick('This is a kind place. A few simple rules keep it that way.', 'Este es un lugar amable. Unas pocas reglas lo mantienen así.')}</T>
         <Card>
-          {COMMUNITY_RULES.map((r, i) => (
+          {pick(COMMUNITY_RULES, RULES_ES).map((r, i) => (
             <View key={r} className="flex-row gap-3">
               <T weight="semibold" className="text-[14px] text-accent">
                 {i + 1}.
@@ -34,7 +36,7 @@ export default function DiscussionsScreen() {
           ))}
         </Card>
         <View className="flex-1" />
-        <PillButton label="I agree, let me in" size="lg" full onPress={acceptRules} />
+        <PillButton label={pick('I agree, let me in', 'Acepto, quiero entrar')} size="lg" full onPress={acceptRules} />
       </View>
     );
   }
@@ -47,9 +49,9 @@ export default function DiscussionsScreen() {
       keyExtractor={(p) => p.id}
       ListHeaderComponent={
         <View className="gap-3 pb-2">
-          <BackHeader right={<PillButton label="New post" icon="add" size="sm" onPress={() => router.push('/new-post')} />} />
+          <BackHeader right={<PillButton label={pick('New post', 'Nueva publicación')} icon="add" size="sm" onPress={() => router.push('/new-post')} />} />
           <T weight="bold" className="text-[26px] text-accent" accessibilityRole="header">
-            Discussions
+            {pick('Discussions', 'Conversaciones')}
           </T>
         </View>
       }

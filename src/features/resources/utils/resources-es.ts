@@ -1,0 +1,63 @@
+import { pick } from '@/lib/i18n/lang-store';
+
+import type { CategoryID, Resource } from '@/features/resources/utils/resources';
+
+const CATEGORIES_ES: Record<CategoryID, { label: string; sub: string }> = {
+  health: { label: 'Salud', sub: 'Médicos y atención, incluso sin seguro' },
+  mental: { label: 'Salud mental', sub: 'Alguien con quien hablar, de día o de noche' },
+  housing: { label: 'Vivienda', sub: 'Alquilar con seguridad y tus derechos' },
+  jobs: { label: 'Empleo', sub: 'Portales oficiales de empleo y orientación' },
+  benefits: { label: 'Ayudas y subvenciones', sub: 'Apoyos a los que podrías tener derecho' },
+  language: { label: 'Idioma', sub: 'Cursos e intercambios de idiomas' },
+  money: { label: 'Dinero', sub: 'Bancos, consumo y ayuda con deudas' },
+  scams: { label: 'Cuidado con las estafas', sub: 'Estafas de alquiler, empleo y citas' },
+  rights: { label: 'Mis derechos', sub: 'Asesoría legal y de extranjería gratuita' },
+  home: { label: 'Cosas de casa', sub: 'Grupos, comida y caras conocidas' },
+};
+
+const DESC_ES: Record<string, string> = {
+  r1: 'Guía oficial de la UE para usar la sanidad en otro país de la UE.',
+  r2: 'Ayuda médica anónima y gratuita para personas sin seguro.',
+  r3: 'Atención sanitaria y orientación para migrantes sin acceso al sistema público.',
+  r4: 'Escucha anónima por teléfono y chat, las 24 horas.',
+  r5: 'Línea de prevención del suicidio y apoyo emocional, 24 horas.',
+  r6: 'Encuentra una línea de apoyo emocional estés donde estés.',
+  r7: 'Asesoría barata sobre contratos de alquiler y fianzas.',
+  r8: 'Sindicato de inquilinas con ayuda gratuita ante abusos y contratos.',
+  r9: 'Tus derechos al alquilar en otro país de la UE.',
+  r10: 'El portal europeo de movilidad laboral, con ofertas reales.',
+  r11: 'Portal oficial para trabajar y vivir en Alemania.',
+  r12: 'Servicio público de empleo: ofertas, formación y prestaciones.',
+  r13: 'Ayuda básica de ingresos. Mira si te corresponde.',
+  r14: 'Ingreso mínimo de la Seguridad Social.',
+  r15: 'Curso subvencionado de alemán y orientación.',
+  r16: 'Escuelas públicas oficiales de idiomas a bajo precio.',
+  r17: 'Practica con alguien local que quiere aprender tu idioma.',
+  r18: 'Asesoría al consumidor sobre cuentas, contratos y deudas.',
+  r19: 'Guía del Banco de España sobre cuentas, comisiones y reclamaciones.',
+  r20: 'Cómo detectar pisos falsos, empleos falsos y estafas de pago.',
+  r21: 'Las citas oficiales son gratis. Quien vende una cita es una estafa.',
+  r22: 'Asesoría gratuita para migrantes adultos sobre papeles, trabajo y familia.',
+  r23: 'Ayuda legal gratuita para migrantes y personas refugiadas.',
+  r24: 'Normas oficiales de la UE para vivir y trabajar en otro país.',
+  r25: 'Encuentros para personas de fuera en tu nueva ciudad.',
+  r26: 'Encuentra grupos de tu país o de tu idioma cerca.',
+};
+
+const NAMES_ES: Record<string, string> = {
+  r1: 'Tu Europa: sanidad en el extranjero',
+  r9: 'Tu Europa: vivienda',
+  r17: 'Intercambio de idiomas Tandem',
+  r20: 'Europol: estafas comunes',
+  r21: 'Nunca pagues por una cita',
+  r24: 'Tu Europa: derecho de residencia',
+  r26: 'Meetup: grupos de tu país',
+};
+
+const PRICE_ES: Record<Resource['price'], string> = { Free: 'Gratis', 'Low cost': 'Bajo coste', Paid: 'De pago' };
+
+export const categoryLabel = (id: CategoryID, en: string) => pick(en, CATEGORIES_ES[id]?.label);
+export const categorySub = (id: CategoryID, en: string) => pick(en, CATEGORIES_ES[id]?.sub);
+export const resourceName = (r: Resource) => pick(r.name, NAMES_ES[r.id]);
+export const resourceDescription = (r: Resource) => pick(r.description, DESC_ES[r.id]);
+export const priceLabel = (p: Resource['price']) => pick(p, PRICE_ES[p]);

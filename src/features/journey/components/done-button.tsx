@@ -11,6 +11,7 @@ import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { formatDate } from '@/features/journey/utils/dates';
 import { durations, fadeIn, timing } from '@/lib/motion';
+import { pick } from '@/lib/i18n/lang-store';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 const SIZE = 56;
@@ -45,7 +46,7 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
   if (!doneOn) {
     return (
       <PillButton
-        label="Mark as done"
+        label={pick('Mark as done', 'Marcar como hecho')}
         icon="checkmark-circle-outline"
         size="lg"
         full
@@ -82,9 +83,9 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
       </View>
       <Animated.View entering={justDone ? fadeIn.delay(durations.draw - 100) : undefined} className="flex-1 gap-0.5">
         <T weight="semibold" className="text-[15px] text-accent">
-          {justDone ? 'You did something important today.' : 'Done'}
+          {justDone ? pick('You did something important today.', 'Hoy hiciste algo importante.') : pick('Done', 'Hecho')}
         </T>
-        <T className="text-[12px] text-muted">Completed on {formatDate(doneOn)}</T>
+        <T className="text-[12px] text-muted">{pick('Completed on', 'Completado el')} {formatDate(doneOn)}</T>
       </Animated.View>
       <Pressable
         onPress={() => {
@@ -92,10 +93,10 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
           onToggle();
         }}
         accessibilityRole="button"
-        accessibilityLabel="Undo, mark as not done">
+        accessibilityLabel={pick('Undo, mark as not done', 'Deshacer, marcar como pendiente')}>
         <View className="h-9 px-3 rounded-full items-center justify-center">
           <T weight="medium" className="text-[13px] text-accent underline">
-            Undo
+            {pick('Undo', 'Deshacer')}
           </T>
         </View>
       </Pressable>

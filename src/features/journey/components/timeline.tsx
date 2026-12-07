@@ -9,8 +9,9 @@ import { Palette } from '@/constants/theme';
 import { TaskCard } from '@/features/journey/components/task-card';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { PHASES } from '@/features/journey/utils/plan-data';
-import { allTasks, currentPhase, phaseStatus, type PhaseStatus } from '@/features/journey/utils/schedule';
+import { allTasks, currentPhase, phaseStatus, phaseTitle, type PhaseStatus } from '@/features/journey/utils/schedule';
 import { fadeIn, reflow } from '@/lib/motion';
+import { pick } from '@/lib/i18n/lang-store';
 
 function Node({ status }: { status: PhaseStatus }) {
   if (status === 'done') {
@@ -53,11 +54,11 @@ export function Timeline() {
               onPress={() => setOpen((o) => (o.includes(phase.id) ? o.filter((p) => p !== phase.id) : [...o, phase.id]))}
               accessibilityRole="button"
               accessibilityState={{ expanded }}
-              accessibilityLabel={`${phase.title}, ${doneCount} of ${phaseTasks.length} done`}>
+              accessibilityLabel={pick(`${phaseTitle(phase.id)}, ${doneCount} of ${phaseTasks.length} done`, `${phaseTitle(phase.id)}, ${doneCount} de ${phaseTasks.length} hechos`)}>
               <View className="flex-row items-center gap-3 h-9">
                 <Node status={status} />
                 <T weight="semibold" className="flex-1 text-[15px]">
-                  {phase.title}
+                  {phaseTitle(phase.id)}
                 </T>
                 <T className="text-[11px] text-muted">
                   {doneCount}/{phaseTasks.length}

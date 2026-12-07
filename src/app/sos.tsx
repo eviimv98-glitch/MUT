@@ -15,9 +15,10 @@ import { Pressable } from '@/components/pressable';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { COUNTRIES } from '@/features/journey/utils/countries';
+import { COUNTRIES, cityName, countryName } from '@/features/journey/utils/countries';
 import { confirmDelete } from '@/lib/confirm';
 import { fadeIn, fadeOut, reflow } from '@/lib/motion';
+import { pick } from '@/lib/i18n/lang-store';
 
 const call = (n: string) => Linking.openURL(`tel:${n.replace(/\s/g, '')}`);
 
@@ -36,32 +37,32 @@ export default function SosScreen() {
       <BackHeader close />
       <View className="gap-1.5">
         <T weight="bold" className="text-[26px] text-accent" accessibilityRole="header">
-          You are not alone
+          {pick('You are not alone', 'No estás sola ni solo')}
         </T>
-        <T className="text-[14px] leading-[20px] text-muted">Take a breath. Choose who you want to reach. Every call here is free.</T>
+        <T className="text-[14px] leading-[20px] text-muted">{pick('Take a breath. Choose who you want to reach. Every call here is free.', 'Respira. Elige a quién quieres llamar. Todas estas llamadas son gratis.')}</T>
       </View>
 
-      <Pressable onPress={() => call('112')} accessibilityRole="button" accessibilityLabel="Call 112, emergency">
+      <Pressable onPress={() => call('112')} accessibilityRole="button" accessibilityLabel={pick('Call 112, emergency', 'Llamar al 112, emergencias')}>
         <View className="h-16 rounded-full bg-rose flex-row items-center gap-4 px-5">
           <Ionicons name="call" size={22} color={Palette.white} />
           <View className="flex-1">
             <T weight="bold" className="text-[17px] text-accent-foreground">
-              Call 112
+              {pick('Call 112', 'Llamar al 112')}
             </T>
-            <T className="text-[11px] text-accent-foreground/85">Emergency: police, ambulance, fire. Anywhere in the EU.</T>
+            <T className="text-[11px] text-accent-foreground/85">{pick('Emergency: police, ambulance, fire. Anywhere in the EU.', 'Emergencias: policía, ambulancia, bomberos. En toda la UE.')}</T>
           </View>
         </View>
       </Pressable>
 
       <Card list>
-        <SosRow icon="heart-outline" title={country.crisisName} sub={`Someone to talk to · ${country.crisisPhone}`} onPress={() => call(country.crisisPhone)} />
+        <SosRow icon="heart-outline" title={country.crisisName} sub={`${pick('Someone to talk to', 'Alguien con quien hablar')} · ${country.crisisPhone}`} onPress={() => call(country.crisisPhone)} />
         <SosRow
           icon="flag-outline"
-          title={profile.origin ? `Consulate of ${profile.origin}` : 'Your consulate'}
-          sub={`Find the consulate in ${country.name}`}
+          title={profile.origin ? pick(`Consulate of ${profile.origin}`, `Consulado de ${profile.origin}`) : pick('Your consulate', 'Tu consulado')}
+          sub={pick(`Find the consulate in ${countryName(profile.country)}`, `Encuentra el consulado en ${countryName(profile.country)}`)}
           onPress={() =>
             WebBrowser.openBrowserAsync(
-              `https://www.google.com/search?q=${encodeURIComponent(`consulate of ${profile.origin || 'my country'} in ${profile.city}`)}`,
+              `https://www.google.com/search?q=${encodeURIComponent(pick(`consulate of ${profile.origin || 'my country'} in ${profile.city}`, `consulado de ${profile.origin || 'mi país'} en ${cityName(profile.city)}`))}`,
             )
           }
         />
@@ -69,10 +70,10 @@ export default function SosScreen() {
 
       <View className="gap-2">
         <T weight="semibold" className="text-[17px] text-accent">
-          People you trust
+          {pick('People you trust', 'Personas de confianza')}
         </T>
         {contacts.length === 0 && !adding ? (
-          <T className="text-[13px] text-muted">Add someone you can call when things feel heavy: a friend, family or a volunteer.</T>
+          <T className="text-[13px] text-muted">{pick('Add someone you can call when things feel heavy: a friend, family or a volunteer.', 'Añade a alguien a quien llamar cuando todo pese: una amistad, tu familia o una persona voluntaria.')}</T>
         ) : null}
         {contacts.length > 0 ? (
           <Card list>
@@ -85,14 +86,14 @@ export default function SosScreen() {
                   </T>
                   <T className="text-[12px] text-muted">{c.phone}</T>
                 </View>
-                <Pressable onPress={() => call(c.phone)} accessibilityLabel={`Call ${c.name}`}>
+                <Pressable onPress={() => call(c.phone)} accessibilityLabel={pick(`Call ${c.name}`, `Llamar a ${c.name}`)}>
                   <View className="w-9 h-9 rounded-full bg-accent items-center justify-center">
                     <Ionicons name="call" size={15} color={Palette.white} />
                   </View>
                 </Pressable>
                 <Pressable
-                  onPress={() => confirmDelete({ title: `Remove ${c.name}?`, confirmLabel: 'Remove', onConfirm: () => removeContact(c.id) })}
-                  accessibilityLabel={`Remove ${c.name}`}>
+                  onPress={() => confirmDelete({ title: pick(`Remove ${c.name}?`, `¿Quitar a ${c.name}?`), confirmLabel: pick('Remove', 'Quitar'), onConfirm: () => removeContact(c.id) })}
+                  accessibilityLabel={pick(`Remove ${c.name}`, `Quitar a ${c.name}`)}>
                   <View className="w-9 h-9 items-center justify-center">
                     <Ionicons name="trash-outline" size={16} color={Palette.muted} />
                   </View>
@@ -103,12 +104,12 @@ export default function SosScreen() {
         ) : null}
         {adding ? (
           <Card>
-            <Field label="Name" value={name} onChangeText={setName} placeholder="e.g. Mamá" autoFocus />
-            <Field label="Phone" value={phone} onChangeText={setPhone} placeholder="+57 300 000 0000" keyboardType="phone-pad" />
+            <Field label={pick('Name', 'Nombre')} value={name} onChangeText={setName} placeholder={pick('e.g. Mum', 'p. ej. Mamá')} autoFocus />
+            <Field label={pick('Phone', 'Teléfono')} value={phone} onChangeText={setPhone} placeholder="+57 300 000 0000" keyboardType="phone-pad" />
             <View className="flex-row gap-2">
-              <PillButton label="Cancel" tone="ghost" size="sm" onPress={() => setAdding(false)} />
+              <PillButton label={pick('Cancel', 'Cancelar')} tone="ghost" size="sm" onPress={() => setAdding(false)} />
               <PillButton
-                label="Save contact"
+                label={pick('Save contact', 'Guardar contacto')}
                 size="sm"
                 disabled={!name.trim() || !phone.trim()}
                 onPress={() => {
@@ -121,7 +122,7 @@ export default function SosScreen() {
             </View>
           </Card>
         ) : (
-          <PillButton label="Add a trusted contact" icon="add" tone="sage" onPress={() => setAdding(true)} />
+          <PillButton label={pick('Add a trusted contact', 'Añadir un contacto de confianza')} icon="add" tone="sage" onPress={() => setAdding(true)} />
         )}
       </View>
     </KeyboardAwareScrollView>

@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { Pressable } from '@/components/pressable';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
+import { useT } from '@/lib/i18n/strings';
 
 type BackHeaderProps = {
   label?: string;
@@ -13,14 +14,15 @@ type BackHeaderProps = {
   close?: boolean;
 };
 
-export function BackHeader({ label = 'Back', right, close }: BackHeaderProps) {
+export function BackHeader({ label, right, close }: BackHeaderProps) {
+  const c = useT().common;
   return (
     <View className="flex-row items-center justify-between h-10">
-      <Pressable onPress={() => router.back()} accessibilityLabel={close ? 'Close' : 'Back'}>
+      <Pressable onPress={() => router.back()} accessibilityLabel={close ? c.close : c.back}>
         <View className="flex-row items-center gap-1 h-10 pr-3">
           <Ionicons name={close ? 'close' : 'chevron-back'} size={20} color={Palette.teal} />
           <T weight="medium" className="text-[15px] text-accent">
-            {close ? 'Close' : label}
+            {close ? c.close : (label ?? c.back)}
           </T>
         </View>
       </Pressable>
