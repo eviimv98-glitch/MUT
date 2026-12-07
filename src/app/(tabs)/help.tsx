@@ -97,6 +97,18 @@ export default function HelpScreen() {
             onPress={() => router.push("/resources/rights")}
           />
           <NavRow
+            icon="medkit-outline"
+            title={pick("Doctors and psychologists", "Médicos y psicólogos")}
+            sub={pick("Near you or online, today", "Cerca de ti u online, hoy")}
+            onPress={() => router.push("/doctors")}
+          />
+          <NavRow
+            icon="home-outline"
+            title={pick("Find a home", "Buscar vivienda")}
+            sub={pick("Real listings with your filters", "Anuncios reales con tus filtros")}
+            onPress={() => router.push("/housing")}
+          />
+          <NavRow
             icon="people-outline"
             title={pick("Trusted organisations", "Organizaciones de confianza")}
             sub={pick(

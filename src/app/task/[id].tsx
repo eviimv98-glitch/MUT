@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import * as Speech from 'expo-speech';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
@@ -11,6 +11,7 @@ import Animated from 'react-native-reanimated';
 import { BackHeader } from '@/components/back-header';
 import { Card } from '@/components/card';
 import { IconCircle } from '@/components/icon-circle';
+import { NavRow } from '@/components/nav-row';
 import { PillButton } from '@/components/pill-button';
 import { Pressable } from '@/components/pressable';
 import { T } from '@/components/text';
@@ -18,7 +19,9 @@ import { Palette } from '@/constants/theme';
 import { DoneButton } from '@/features/journey/components/done-button';
 import { PhaseCelebration } from '@/features/journey/components/phase-celebration';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { COUNTRIES, countryName } from '@/features/journey/utils/countries';
+import { COUNTRIES, cityName, countryName } from '@/features/journey/utils/countries';
+import { LinkList } from '@/features/links/components/link-list';
+import { taskLinks } from '@/features/links/utils/links';
 import { formatDate, relativeLabel } from '@/features/journey/utils/dates';
 import { findTask, phaseTaskIDs } from '@/features/journey/utils/schedule';
 import { useT } from '@/lib/i18n/strings';
@@ -52,6 +55,8 @@ export default function TaskScreen() {
   }
 
   const country = COUNTRIES[profile.country];
+  const links = taskLinks(task.id, profile.country, profile.city);
+  const isHousing = task.id === 'accommodation' || task.id === 'first-night';
   const readAloud = () => {
     if (speaking) {
       Speech.stop();
@@ -202,6 +207,20 @@ export default function TaskScreen() {
           </View>
         ) : null}
       </Card>
+
+      {links.length > 0 || isHousing ? (
+        <View className="gap-2">
+          <T weight="semibold" className="text-[17px] text-accent">
+            {pick('Documents and official links', 'Documentos y enlaces oficiales')}
+          </T>
+          {isHousing ? (
+            <Card list>
+              <NavRow icon="search-outline" iconTone="teal" title={pick(`Search homes in ${cityName(profile.city)}`, `Buscar vivienda en ${cityName(profile.city)}`)} sub={pick('Real listings, filtered by price', 'Anuncios reales, filtrados por precio')} onPress={() => router.push('/housing')} />
+            </Card>
+          ) : null}
+          {links.length > 0 ? <LinkList links={links} /> : null}
+        </View>
+      ) : null}
 
       <View className="gap-2">
         {task.copySheet ? <PillButton label={pick('Copy my details for the form', 'Copiar mis datos para el formulario')} icon="copy-outline" tone="sage" full onPress={copySheet} /> : null}

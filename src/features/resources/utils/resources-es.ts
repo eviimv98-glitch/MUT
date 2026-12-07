@@ -42,6 +42,23 @@ const DESC_ES: Record<string, string> = {
   r24: 'Normas oficiales de la UE para vivir y trabajar en otro país.',
   r25: 'Encuentros para personas de fuera en tu nueva ciudad.',
   r26: 'Encuentra grupos de tu país o de tu idioma cerca.',
+  r27: 'Alguien con quien hablar, de día y de noche, por teléfono o chat.',
+  r28: 'Línea de escucha para la soledad y los momentos difíciles.',
+  r29: 'Chat y teléfono gratuitos y anónimos, 24 horas.',
+  r30: 'Línea de apoyo emocional, también para personas migrantes.',
+  r31: 'Asesoría gratuita sobre alquiler, fianzas y tus derechos.',
+  r32: 'Comprueba si tu alquiler es justo y resuelve conflictos.',
+  r33: 'Ayudas oficiales al alquiler y programas de vivienda.',
+  r34: 'Ayuda legal gratuita para extranjeros con papeles y recursos.',
+  r35: 'Ayuda legal y social para migrantes y personas refugiadas.',
+  r36: 'El servicio público de empleo: ofertas, orientación y formación.',
+  r37: 'Servicio público de empleo y formación de Portugal.',
+  r38: 'Portal público de empleo de UWV.',
+  r39: 'Seguro médico público: abre tu cuenta y pide tu Carte Vitale.',
+  r40: 'Línea sanitaria pública y servicios online.',
+  r41: 'Qué hacer ante un síntoma, escrito por médicos de cabecera.',
+  r42: 'Información oficial sobre cursos de neerlandés y el examen cívico.',
+  r43: 'Queda hoy a tomar un café con gente local y viajeros.',
 };
 
 const NAMES_ES: Record<string, string> = {

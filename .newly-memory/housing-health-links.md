@@ -1,0 +1,15 @@
+---
+name: housing-health-links
+description: "Where MUT's real housing portals, doctor/psychologist links and per-step official links live, and which URLs were verified"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 9a4d8fb1-ce17-40d8-85ec-c7bac3321d5d
+  modified: 2026-12-07T16:57:06.011Z
+---
+
+Housing search (/housing, filters saved), doctors & psychologists (/doctors) and per-step "Documentos y enlaces oficiales" all read from src/features/links/utils/links.ts (per-city slugs for es/de/fr/pt/nl).
+
+**Why:** the user wants real outside links (portals, Doctolib/Doctoralia/Zorgkaart, official forms like EX-15/EX-17) so moving abroad is as easy as possible.
+
+**How to apply:** add new cities/countries to the SLUG map and TASKS there. Idealista, Leboncoin, ImmoScout24 and Pararius block bots, so they can't be checked with curl but are real. Doctolib's German psychologist slug didn't work, so therapie.de is used instead. The user wants an outside review ("Claude") before publishing; the app has no public web link, only the project source download, TestFlight, or the store readiness check.

@@ -71,10 +71,16 @@ export default function HomeScreen() {
             />
           ))}
           <NavRow
-            icon="book-outline"
-            title={pick(`Read: Living in ${cityName(h.profile.city)}`, `Lee: vivir en ${cityName(h.profile.city)}`)}
-            sub={pick('Housing, costs and neighbourhoods', 'Vivienda, costes y barrios')}
-            onPress={() => router.push('/resources/housing')}
+            icon="search-outline"
+            title={pick(`Find a home in ${cityName(h.profile.city)}`, `Buscar vivienda en ${cityName(h.profile.city)}`)}
+            sub={pick('Real listings, filtered by price', 'Anuncios reales, filtrados por precio')}
+            onPress={() => router.push('/housing')}
+          />
+          <NavRow
+            icon="medkit-outline"
+            title={pick('Doctors and psychologists', 'Médicos y psicólogos')}
+            sub={pick('Near you or online', 'Cerca de ti u online')}
+            onPress={() => router.push('/doctors')}
           />
         </Card>
       </View>
