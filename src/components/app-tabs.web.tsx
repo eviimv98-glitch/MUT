@@ -8,23 +8,26 @@ import {
 } from 'expo-router/ui';
 import { Pressable, Text, View } from 'react-native';
 
+import { useT } from '@/lib/i18n/strings';
+
 export default function AppTabs() {
+  const t = useT().common.tabs;
   return (
     <Tabs>
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="index" href="/" asChild>
-            <TabButton>Home</TabButton>
+            <TabButton>{t.home}</TabButton>
           </TabTrigger>
           <TabTrigger name="plan" href="/plan" asChild>
-            <TabButton>Plan</TabButton>
+            <TabButton>{t.plan}</TabButton>
           </TabTrigger>
           <TabTrigger name="community" href="/community" asChild>
-            <TabButton>Community</TabButton>
+            <TabButton>{t.community}</TabButton>
           </TabTrigger>
           <TabTrigger name="help" href="/help" asChild>
-            <TabButton>Help</TabButton>
+            <TabButton>{t.help}</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>

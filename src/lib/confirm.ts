@@ -1,6 +1,6 @@
 import { Alert } from 'react-native';
 import { Presets } from 'react-native-pulsar';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 type ConfirmDeleteOptions = {
   /** Dialog title, e.g. "Delete workout?". */
@@ -20,10 +20,10 @@ type ConfirmDeleteOptions = {
  *
  *   onPress={() => confirmDelete({ title: 'Delete workout?', onConfirm: () => removeWorkout(id) })}
  */
-export function confirmDelete({ title = pick('Delete?', '¿Borrar?'), message, confirmLabel = pick('Delete', 'Borrar'), onConfirm }: ConfirmDeleteOptions): void {
+export function confirmDelete({ title = getT().common.delete, message, confirmLabel = getT().common.delete2, onConfirm }: ConfirmDeleteOptions): void {
   Presets.System.notificationWarning();
   Alert.alert(title, message, [
-    { text: pick('Cancel', 'Cancelar'), style: 'cancel' },
+    { text: getT().common.cancel2, style: 'cancel' },
     { text: confirmLabel, style: 'destructive', onPress: onConfirm },
   ]);
 }

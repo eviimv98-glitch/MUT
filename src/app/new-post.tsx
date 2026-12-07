@@ -9,7 +9,7 @@ import { PillButton } from '@/components/pill-button';
 import { T } from '@/components/text';
 import { useCommunityStore } from '@/features/community/store/community-store';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 export default function NewPostScreen() {
   const addPost = useCommunityStore((s) => s.addPost);
@@ -20,14 +20,14 @@ export default function NewPostScreen() {
     <KeyboardAwareScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-4" keyboardShouldPersistTaps="handled">
       <BackHeader close />
       <T weight="bold" className="text-[24px] text-accent" accessibilityRole="header">
-        {pick('Ask the community', 'Pregunta a la comunidad')}
+        {getT().community.askTheCommunity}
       </T>
-      <Field label={pick('Your question', 'Tu pregunta')} value={title} onChangeText={setTitle} placeholder={pick('e.g. Where can I get a SIM card?', 'p. ej. ¿Dónde consigo una tarjeta SIM?')} autoFocus />
-      <Field label={pick('A bit more detail', 'Un poco más de detalle')} value={body} onChangeText={setBody} placeholder={pick('What have you tried so far?', '¿Qué has probado hasta ahora?')} multiline />
-      <T className="text-[13px] leading-[17px] text-muted">{pick('Never share passport numbers, your address or bank details in public.', 'Nunca compartas en público tu pasaporte, tu dirección ni datos bancarios.')}</T>
+      <Field label={getT().community.yourQuestion} value={title} onChangeText={setTitle} placeholder={getT().community.eGWhereCan} autoFocus />
+      <Field label={getT().community.aBitMoreDetail} value={body} onChangeText={setBody} placeholder={getT().community.whatHaveYouTried} multiline />
+      <T className="text-[13px] leading-[17px] text-muted">{getT().community.neverSharePassportNumbers}</T>
       <View className="h-2" />
       <PillButton
-        label={pick('Post', 'Publicar')}
+        label={getT().community.post}
         size="lg"
         full
         disabled={!title.trim() || !body.trim()}

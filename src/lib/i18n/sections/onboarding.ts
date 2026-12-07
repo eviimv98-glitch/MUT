@@ -1,4 +1,6 @@
 const en = {
+  chooseLanguage: 'Choose your language',
+  chooseLanguageSub: 'Everything else, and your plan, will be in this language. You can change it later in Settings.',
   welcomeTitle: 'Moving to Europe alone? You don’t have to figure it out alone.',
   welcomeBody: 'A calm plan from 30 days before you travel to your first year: papers, a home, a doctor, people, and help when you need it.',
   start: 'Let’s start',
@@ -27,6 +29,8 @@ const en = {
 };
 
 const es: typeof en = {
+  chooseLanguage: 'Elige tu idioma',
+  chooseLanguageSub: 'Todo lo demás, y tu plan, aparecerá en este idioma. Puedes cambiarlo luego en Ajustes.',
   welcomeTitle: '¿Te mudas sola o solo a Europa? No tienes que resolverlo todo tú.',
   welcomeBody: 'Un plan tranquilo desde 30 días antes de viajar hasta tu primer año: papeles, vivienda, médico, gente y ayuda cuando la necesites.',
   start: 'Empezar',

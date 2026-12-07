@@ -17,11 +17,10 @@ import { NavRow } from '@/components/nav-row';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { cityName } from '@/features/journey/utils/countries';
 import { CATEGORIES, RESOURCES, type CategoryID } from '@/features/resources/utils/resources';
-import { categoryLabel, categorySub, priceLabel, resourceDescription, resourceName } from '@/features/resources/utils/resources-es';
+import { categoryLabel, categorySub, priceLabel, resourceDescription, resourceName } from '@/features/resources/utils/resource-text';
 import { cn } from '@/lib/cn';
-import { tongueLabel } from '@/lib/i18n/strings';
+import { getT, tongueLabel } from '@/lib/i18n/strings';
 import { fadeIn, fadeOut, reflow } from '@/lib/motion';
-import { pick } from '@/lib/i18n/lang-store';
 
 type Filter = 'online' | 'low' | 'lang';
 
@@ -40,9 +39,9 @@ export default function CategoryScreen() {
     .filter((r) => !filters.includes('lang') || r.languages.includes(profile.motherTongue));
 
   const chips: { key: Filter; label: string }[] = [
-    { key: 'online', label: pick('Online', 'En línea') },
-    { key: 'low', label: pick('Free or low cost', 'Gratis o bajo coste') },
-    { key: 'lang', label: pick(`Speaks ${profile.motherTongue}`, `Habla ${tongueLabel(profile.motherTongue).toLowerCase()}`) },
+    { key: 'online', label: getT().resources.online },
+    { key: 'low', label: getT().resources.freeOrLowCost },
+    { key: 'lang', label: getT().resources.speaks(tongueLabel(profile.motherTongue)) },
   ];
 
   return (
@@ -51,12 +50,12 @@ export default function CategoryScreen() {
       <ScreenHeader title={categoryLabel(cat.id, cat.label)} subtitle={categorySub(cat.id, cat.sub)} />
       {cat.id === 'housing' ? (
         <Card list>
-          <NavRow icon="search-outline" iconTone="teal" title={pick(`Search homes in ${cityName(profile.city)}`, `Buscar vivienda en ${cityName(profile.city)}`)} sub={pick('Real listings on trusted sites, with your filters', 'Anuncios reales en webs de confianza, con tus filtros')} onPress={() => router.push('/housing')} />
+          <NavRow icon="search-outline" iconTone="teal" title={getT().resources.searchHomesIn(cityName(profile.city))} sub={getT().resources.realListingsOnTrusted} onPress={() => router.push('/housing')} />
         </Card>
       ) : null}
       {cat.id === 'health' || cat.id === 'mental' ? (
         <Card list>
-          <NavRow icon="medkit-outline" iconTone="teal" title={pick('Doctors and psychologists near you', 'Médicos y psicólogos cerca de ti')} sub={pick('Book nearby or talk online today', 'Pide cita cerca o habla online hoy')} onPress={() => router.push('/doctors')} />
+          <NavRow icon="medkit-outline" iconTone="teal" title={getT().resources.doctorsAndPsychologistsNear} sub={getT().resources.bookNearbyOrTalk} onPress={() => router.push('/doctors')} />
         </Card>
       ) : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-5" contentContainerClassName="px-5 gap-2">
@@ -75,8 +74,8 @@ export default function CategoryScreen() {
       </ScrollView>
       {items.length === 0 ? (
         <Card>
-          <T className="text-[14px]">{pick('Nothing matches these filters yet.', 'Nada coincide con estos filtros todavía.')}</T>
-          <T className="text-[13px] text-muted">{pick('Try removing one. We add new places every month.', 'Prueba a quitar uno. Añadimos lugares nuevos cada mes.')}</T>
+          <T className="text-[14px]">{getT().resources.nothingMatchesTheseFilters}</T>
+          <T className="text-[13px] text-muted">{getT().resources.tryRemovingOneWe}</T>
         </Card>
       ) : null}
       {items.map((r) => {
@@ -94,7 +93,7 @@ export default function CategoryScreen() {
                   </View>
                   <T className="text-[13px] leading-[17px] text-muted">{resourceDescription(r)}</T>
                 </View>
-                <Pressable onPress={() => toggleSaved(r.id)} accessibilityLabel={isSaved ? pick('Unsave', 'Quitar de guardados') : pick('Save', 'Guardar')} accessibilityState={{ selected: isSaved }}>
+                <Pressable onPress={() => toggleSaved(r.id)} accessibilityLabel={isSaved ? getT().resources.unsave : getT().resources.save} accessibilityState={{ selected: isSaved }}>
                   <View className="w-9 h-9 items-center justify-center">
                     <Ionicons name={isSaved ? 'bookmark' : 'bookmark-outline'} size={18} color={Palette.teal} />
                   </View>
@@ -102,14 +101,14 @@ export default function CategoryScreen() {
               </View>
               <View className="flex-row flex-wrap gap-1.5">
                 <Tag label={priceLabel(r.price)} />
-                {r.online ? <Tag label={pick('Online', 'En línea')} /> : null}
-                <Tag label={r.country === 'eu' ? pick('All EU', 'Toda la UE') : pick('Local', 'Local')} />
+                {r.online ? <Tag label={getT().resources.online} /> : null}
+                <Tag label={r.country === 'eu' ? getT().resources.allEu : getT().resources.local} />
                 <Tag label={r.languages.slice(0, 3).map(tongueLabel).join(' · ')} />
               </View>
               <View className="flex-row gap-2">
-                {r.url ? <PillButton label={pick('Open', 'Abrir')} icon="open-outline" size="sm" onPress={() => WebBrowser.openBrowserAsync(r.url!)} /> : null}
+                {r.url ? <PillButton label={getT().resources.open} icon="open-outline" size="sm" onPress={() => WebBrowser.openBrowserAsync(r.url!)} /> : null}
                 {r.phone ? (
-                  <PillButton label={pick(`Call ${r.phone}`, `Llamar al ${r.phone}`)} icon="call-outline" size="sm" tone="sage" onPress={() => Linking.openURL(`tel:${r.phone!.replace(/\s/g, '')}`)} />
+                  <PillButton label={getT().resources.call(r.phone)} icon="call-outline" size="sm" tone="sage" onPress={() => Linking.openURL(`tel:${r.phone!.replace(/\s/g, '')}`)} />
                 ) : null}
               </View>
             </Card>

@@ -2,7 +2,7 @@ import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { relativeLabel } from '@/features/journey/utils/dates';
 import { cityName } from '@/features/journey/utils/countries';
 import { allTasks, daysSinceArrival, journeyHeadline, stageIndex } from '@/features/journey/utils/schedule';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 export function useHomeScreen() {
   const profile = useJourneyStore((s) => s.profile);
@@ -19,10 +19,10 @@ export function useHomeScreen() {
 
   return {
     profile,
-    title: before ? pick(`${-d} ${d === -1 ? 'day' : 'days'}`, `${-d} ${d === -1 ? 'día' : 'días'}`) : pick(`Day ${d + 1}`, `Día ${d + 1}`),
-    subtitle: before ? pick('until your departure', 'para tu salida') : pick(`since you arrived in ${cityName(profile.city)}`, `desde que llegaste a ${cityName(profile.city)}`),
+    title: before ? getT().home.daysCount(-d) : getT().home.day(d + 1),
+    subtitle: before ? getT().home.untilYourDeparture : getT().home.sinceYouArrivedIn(cityName(profile.city)),
     progress: elapsed / total,
-    progressLabel: pick(`${elapsed} / ${total} days`, `${elapsed} / ${total} días`),
+    progressLabel: getT().home.days(elapsed, total),
     next,
     upcoming,
     headline: journeyHeadline(profile),

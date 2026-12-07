@@ -1,5 +1,51 @@
-const en = {};
+const en = {
+  yourPlan: 'Your plan',
+  fromTodayTo12: 'From today to 12 months after arrival',
+  timeline: 'Timeline',
+  byTopic: 'By topic',
+  myTasks: 'My tasks',
+  nextMilestone: 'Next milestone',
+  seeChecklist: 'See checklist',
+  ofDone: (phase: string | number, doneCount: string | number, n: string | number) => `${phase}, ${doneCount} of ${n} done`,
+  onlyTheEssentials: 'Only the essentials',
+  hideTheOptionalSteps: 'Hide the optional steps for now',
+  toDo: 'To do',
+  done: 'Done',
+  aWholeStageDone: 'A WHOLE STAGE, DONE',
+  complete: 'complete',
+  restALittleYou: 'Rest a little. You have earned it.',
+  thankYou: 'Thank you',
+  doneOf: (done: number, total: number) => `${done} of ${total} done`,
+  headlineReady: 'Getting ready',
+  headlineArrived: 'Just arrived',
+  headlineWeeks: (n: number) => `${n} weeks in`,
+  headlineMonths: (n: number) => (n === 1 ? '1 month in' : `${n} months in`),
+  headlineYear: 'One year in',
+};
 
-const es: typeof en = {};
+const es: typeof en = {
+  yourPlan: 'Tu plan',
+  fromTodayTo12: 'Desde hoy hasta 12 meses después de llegar',
+  timeline: 'Etapas',
+  byTopic: 'Por tema',
+  myTasks: 'Mis tareas',
+  nextMilestone: 'Próximo hito',
+  seeChecklist: 'Ver lista',
+  ofDone: (phase: string | number, doneCount: string | number, n: string | number) => `${phase}, ${doneCount} de ${n} hechos`,
+  onlyTheEssentials: 'Solo lo esencial',
+  hideTheOptionalSteps: 'Oculta por ahora los pasos opcionales',
+  toDo: 'Pendientes',
+  done: 'Hechos',
+  aWholeStageDone: 'UNA ETAPA ENTERA, HECHA',
+  complete: 'completada',
+  restALittleYou: 'Descansa un poco. Te lo ganaste.',
+  thankYou: 'Gracias',
+  doneOf: (done: number, total: number) => `${done} de ${total} hechos`,
+  headlineReady: 'Preparándote',
+  headlineArrived: 'Recién llegada/o',
+  headlineWeeks: (n: number) => `${n} semanas allí`,
+  headlineMonths: (n: number) => (n === 1 ? '1 mes allí' : `${n} meses allí`),
+  headlineYear: 'Un año allí',
+};
 
 export const plan = { en, es };

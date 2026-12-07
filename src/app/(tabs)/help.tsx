@@ -13,9 +13,10 @@ import { ScreenHeader } from "@/components/screen-header";
 import { SectionHeader } from "@/components/section-header";
 import { T } from "@/components/text";
 import { Palette } from "@/constants/theme";
+import { AssistantEntry } from '@/features/assistant/components/assistant-entry';
 import { useJourneyStore } from "@/features/journey/store/journey-store";
 import { countryName } from "@/features/journey/utils/countries";
-import { pick } from "@/lib/i18n/lang-store";
+import { getT } from '@/lib/i18n/strings';
 
 export default function HelpScreen() {
   const country = countryName(useJourneyStore((s) => s.profile.country));
@@ -25,11 +26,8 @@ export default function HelpScreen() {
       contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-5"
     >
       <ScreenHeader
-        title={pick("Help", "Ayuda")}
-        subtitle={pick(
-          "Guides, resources and support",
-          "Guías, recursos y apoyo",
-        )}
+        title={getT().help.help}
+        subtitle={getT().help.guidesResourcesAndSupport}
         right={<DateChip />}
       />
 
@@ -39,10 +37,7 @@ export default function HelpScreen() {
           <Pressable
             onPress={() => router.push("/sos")}
             accessibilityRole="button"
-            accessibilityLabel={pick(
-              "SOS support, get immediate confidential help",
-              "Ayuda SOS, ayuda inmediata y confidencial",
-            )}
+            accessibilityLabel={getT().help.sosSupportGetImmediate}
           >
             <View className="h-14 rounded-full bg-accent flex-row items-center gap-4 px-5">
               <Ionicons name="call" size={20} color={Palette.white} />
@@ -51,13 +46,10 @@ export default function HelpScreen() {
                   weight="semibold"
                   className="text-[15px] text-accent-foreground"
                 >
-                  {pick("SOS support", "Ayuda SOS")}
+                  {getT().help.sosSupport}
                 </T>
                 <T className="text-[12px] text-accent-foreground/80">
-                  {pick(
-                    "Get immediate, confidential help",
-                    "Ayuda inmediata y confidencial",
-                  )}
+                  {getT().help.getImmediateConfidentialHelp}
                 </T>
               </View>
               <PressChevron color={Palette.white} />
@@ -66,64 +58,54 @@ export default function HelpScreen() {
         }
       >
         <T className="text-[14px] text-muted">
-          {pick("You’re not alone", "No estás sola ni solo")}
+          {getT().help.youReNotAlone}
         </T>
         <T weight="bold" className="text-[22px] leading-[27px] text-accent">
-          {pick("Support when you need it", "Apoyo cuando lo necesitas")}
+          {getT().help.supportWhenYouNeed}
         </T>
         <T className="text-[13px] leading-[17px] text-muted">
-          {pick(
-            "Reliable information, trusted organisations and confidential help, all in one place.",
-            "Información fiable, organizaciones de confianza y ayuda confidencial, todo en un lugar.",
-          )}
+          {getT().help.reliableInformationTrustedOr}
         </T>
       </HeroCard>
 
+      <AssistantEntry />
+
       <View className="gap-3">
         <SectionHeader
-          title={pick("Helpful resources", "Recursos útiles")}
-          action={pick("View all", "Ver todo")}
+          title={getT().help.helpfulResources}
+          action={getT().help.viewAll}
           pill
           onAction={() => router.push("/resources")}
         />
         <Card list>
           <NavRow
             icon="document-text-outline"
-            title={pick("Immigration guides", "Guías de extranjería")}
-            sub={pick(
-              "Step-by-step guides for your situation",
-              "Guías paso a paso para tu situación",
-            )}
+            title={getT().help.immigrationGuides}
+            sub={getT().help.stepByStepGuides}
             onPress={() => router.push("/resources/rights")}
           />
           <NavRow
             icon="medkit-outline"
-            title={pick("Doctors and psychologists", "Médicos y psicólogos")}
-            sub={pick("Near you or online, today", "Cerca de ti u online, hoy")}
+            title={getT().help.doctorsAndPsychologists}
+            sub={getT().help.nearYouOrOnline}
             onPress={() => router.push("/doctors")}
           />
           <NavRow
             icon="home-outline"
-            title={pick("Find a home", "Buscar vivienda")}
-            sub={pick("Real listings with your filters", "Anuncios reales con tus filtros")}
+            title={getT().help.findAHome}
+            sub={getT().help.realListingsWithYour}
             onPress={() => router.push("/housing")}
           />
           <NavRow
             icon="people-outline"
-            title={pick("Trusted organisations", "Organizaciones de confianza")}
-            sub={pick(
-              `Verified support services in ${country}`,
-              `Servicios de apoyo verificados en ${country}`,
-            )}
+            title={getT().help.trustedOrganisations}
+            sub={getT().help.verifiedSupportServicesIn(country)}
             onPress={() => router.push("/resources")}
           />
           <NavRow
             icon="chatbubbles-outline"
-            title={pick("Community support", "Apoyo de la comunidad")}
-            sub={pick(
-              "Ask questions and share experiences",
-              "Pregunta y comparte experiencias",
-            )}
+            title={getT().help.communitySupport}
+            sub={getT().help.askQuestionsAndShare}
             onPress={() => router.push("/discussions")}
           />
         </Card>
@@ -132,25 +114,19 @@ export default function HelpScreen() {
       <Pressable
         onPress={() => router.push("/resources/mental")}
         accessibilityRole="button"
-        accessibilityLabel={pick(
-          "You've got this. Emotional support",
-          "Tú puedes. Apoyo emocional",
-        )}
+        accessibilityLabel={getT().help.youVeGotThis}
       >
         <Card>
           <View className="flex-row items-center gap-3">
             <View className="flex-1 gap-1.5">
               <T className="text-[14px] text-muted">
-                {pick("Your situation", "Tu situación")}
+                {getT().help.yourSituation}
               </T>
               <T weight="bold" className="text-[20px] text-accent">
-                {pick("You’ve got this", "Tú puedes con esto")}
+                {getT().help.youVeGotThis2}
               </T>
               <T className="text-[13px] leading-[17px] text-muted">
-                {pick(
-                  "Keep going. We’re here to help every step of the way.",
-                  "Sigue adelante. Estamos aquí para ayudarte en cada paso.",
-                )}
+                {getT().help.keepGoingWeRe}
               </T>
             </View>
             <Art kind="rest" size={88} />
@@ -161,11 +137,8 @@ export default function HelpScreen() {
       <Card list>
         <NavRow
           icon="settings-outline"
-          title={pick("Settings and privacy", "Ajustes y privacidad")}
-          sub={pick(
-            "Your details, language, export or delete your data",
-            "Tus datos, idioma, exportar o borrar tus datos",
-          )}
+          title={getT().help.settingsAndPrivacy}
+          sub={getT().help.yourDetailsLanguageExport}
           onPress={() => router.push("/settings")}
         />
       </Card>

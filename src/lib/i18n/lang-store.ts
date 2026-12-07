@@ -1,14 +1,35 @@
+import { getLocales } from 'expo-localization';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { zustandStorage } from '@/lib/storage';
 
-export type Lang = 'es' | 'en';
+export type Lang = 'en' | 'es' | 'fr' | 'pt' | 'ar' | 'uk' | 'ro' | 'ru';
 
-export const LANGS: { id: Lang; label: string; sub: string }[] = [
-  { id: 'es', label: 'Español', sub: 'Toda la app en español' },
-  { id: 'en', label: 'English', sub: 'The whole app in English' },
+/** Each language written in its own tongue, so anyone can find theirs. */
+export const LANGS: { id: Lang; label: string }[] = [
+  { id: 'en', label: 'English' },
+  { id: 'es', label: 'Español' },
+  { id: 'fr', label: 'Français' },
+  { id: 'pt', label: 'Português' },
+  { id: 'ar', label: 'العربية' },
+  { id: 'uk', label: 'Українська' },
+  { id: 'ro', label: 'Română' },
+  { id: 'ru', label: 'Русский' },
 ];
+
+const SUPPORTED = new Set<string>(LANGS.map((l) => l.id));
+
+export const RTL_LANGS = new Set<Lang>(['ar']);
+
+/** The phone's own language when MUT speaks it, otherwise English. */
+export function deviceLang(): Lang {
+  for (const locale of getLocales()) {
+    const code = (locale.languageCode ?? '').toLowerCase();
+    if (SUPPORTED.has(code)) return code as Lang;
+  }
+  return 'en';
+}
 
 interface LangState {
   lang: Lang | null;
@@ -22,12 +43,12 @@ export const useLangStore = create<LangState>()(
   }),
 );
 
-/** The current language outside React (utils, data). The root remounts on change, so reads stay fresh. */
-export function getLang(): Lang {
-  return useLangStore.getState().lang ?? 'es';
+/** The language in use: the one picked in the app, else the phone's. */
+export function useLang(): Lang {
+  return useLangStore((s) => s.lang) ?? deviceLang();
 }
 
-/** Pick the Spanish value when the app is in Spanish, else the English one. */
-export function pick<V>(en: V, es: V | undefined): V {
-  return getLang() === 'es' && es !== undefined ? es : en;
+/** The current language outside React (utils, data). The root remounts on change, so reads stay fresh. */
+export function getLang(): Lang {
+  return useLangStore.getState().lang ?? deviceLang();
 }

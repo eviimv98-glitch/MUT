@@ -18,18 +18,20 @@ import { cityName, COUNTRIES, COUNTRY_LIST, countryLanguage, countryName } from 
 import { formatDate } from '@/features/journey/utils/dates';
 import { allTasks } from '@/features/journey/utils/schedule';
 import { cn } from '@/lib/cn';
-import { LANGS, useLangStore } from '@/lib/i18n/lang-store';
+import { applyDirection } from '@/lib/i18n/direction';
+import { LANGS, useLang, useLangStore } from '@/lib/i18n/lang-store';
 import { useT } from '@/lib/i18n/strings';
 import { fadeIn } from '@/lib/motion';
 
 const REASONS = ['Work', 'Study', 'Family', 'Seeking protection', 'Other'];
-const TONGUES = ['Spanish', 'English', 'Portuguese', 'French', 'Arabic', 'Other'];
+const TONGUES = ['Spanish', 'English', 'Portuguese', 'French', 'Arabic', 'Ukrainian', 'Romanian', 'Russian', 'Other'];
 const STEPS = ['language', 'welcome', 'name', 'origin', 'country', 'city', 'arrival', 'reason', 'tongue', 'age', 'ready'] as const;
 
 export default function OnboardingScreen() {
   const complete = useJourneyStore((s) => s.completeOnboarding);
   const lang = useLangStore((s) => s.lang);
   const setLang = useLangStore((s) => s.setLang);
+  const current = useLang();
   const t = useT();
   const o = t.onboarding;
   const [i, setI] = useState(lang ? 1 : 0);
@@ -51,10 +53,10 @@ export default function OnboardingScreen() {
         <View className="gap-4">
           <Logo />
           <T weight="bold" className="text-[26px] leading-[32px] text-accent" accessibilityRole="header">
-            Elige tu idioma{'\n'}Choose your language
+            {o.chooseLanguage}
           </T>
           <T className="text-[15px] leading-[21px] text-muted">
-            Todo lo demás, y tu plan, aparecerá en este idioma.{'\n'}Everything else, and your plan, will be in this language.
+            {o.chooseLanguageSub}
           </T>
         </View>
         <View className="items-center">
@@ -65,11 +67,11 @@ export default function OnboardingScreen() {
             <OptionRow
               key={l.id}
               label={l.label}
-              sub={l.sub}
-              selected={lang === l.id}
+              selected={current === l.id}
               onPress={() => {
                 setLang(l.id);
                 setI(1);
+                applyDirection(l.id);
               }}
             />
           ))}
@@ -132,7 +134,7 @@ export default function OnboardingScreen() {
           full
           onPress={() => {
             complete({ ...p, name: p.name.trim(), origin: p.origin.trim() });
-            router.replace('/');
+            router.replace('/paywall');
           }}
         />
       </View>

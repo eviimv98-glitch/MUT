@@ -1,5 +1,5 @@
 import type { Country, CountryID } from '@/features/journey/types/journey';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 export const COUNTRIES: Record<CountryID, Country> = {
   de: {
@@ -116,50 +116,14 @@ export const COUNTRIES: Record<CountryID, Country> = {
 
 export const COUNTRY_LIST: Country[] = Object.values(COUNTRIES);
 
-const ES_NAMES: Record<CountryID, { name: string; language: string }> = {
-  de: { name: 'Alemania', language: 'Alemán' },
-  es: { name: 'España', language: 'Español' },
-  fr: { name: 'Francia', language: 'Francés' },
-  pt: { name: 'Portugal', language: 'Portugués' },
-  nl: { name: 'Países Bajos', language: 'Neerlandés' },
-};
-
-const ES_CITIES: Record<string, string> = {
-  Berlin: 'Berlín',
-  Munich: 'Múnich',
-  Brussels: 'Bruselas',
-  Antwerp: 'Amberes',
-  Copenhagen: 'Copenhague',
-  Stockholm: 'Estocolmo',
-  Gothenburg: 'Gotemburgo',
-  Vienna: 'Viena',
-  Milan: 'Milán',
-  Rome: 'Roma',
-  Turin: 'Turín',
-  Florence: 'Florencia',
-  Naples: 'Nápoles',
-  Paris: 'París',
-  Geneva: 'Ginebra',
-  Zurich: 'Zúrich',
-  Dublin: 'Dublín',
-  Warsaw: 'Varsovia',
-  Prague: 'Praga',
-  Hamburg: 'Hamburgo',
-  Frankfurt: 'Fráncfort',
-  Cologne: 'Colonia',
-  Marseille: 'Marsella',
-  Lisbon: 'Lisboa',
-  'The Hague': 'La Haya',
-};
-
 export function countryName(id: CountryID): string {
-  return pick(COUNTRIES[id].name, ES_NAMES[id].name);
+  return getT().places.countries[id]?.name ?? COUNTRIES[id].name;
 }
 
 export function countryLanguage(id: CountryID): string {
-  return pick(COUNTRIES[id].language, ES_NAMES[id].language);
+  return getT().places.countries[id]?.language ?? COUNTRIES[id].language;
 }
 
 export function cityName(city: string): string {
-  return pick(city, ES_CITIES[city]);
+  return getT().places.cities[city] ?? city;
 }

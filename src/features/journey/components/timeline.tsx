@@ -11,7 +11,7 @@ import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { PHASES } from '@/features/journey/utils/plan-data';
 import { allTasks, currentPhase, phaseStatus, phaseTitle, type PhaseStatus } from '@/features/journey/utils/schedule';
 import { fadeIn, reflow } from '@/lib/motion';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 function Node({ status }: { status: PhaseStatus }) {
   if (status === 'done') {
@@ -54,7 +54,7 @@ export function Timeline() {
               onPress={() => setOpen((o) => (o.includes(phase.id) ? o.filter((p) => p !== phase.id) : [...o, phase.id]))}
               accessibilityRole="button"
               accessibilityState={{ expanded }}
-              accessibilityLabel={pick(`${phaseTitle(phase.id)}, ${doneCount} of ${phaseTasks.length} done`, `${phaseTitle(phase.id)}, ${doneCount} de ${phaseTasks.length} hechos`)}>
+              accessibilityLabel={getT().plan.ofDone(phaseTitle(phase.id), doneCount, phaseTasks.length)}>
               <View className="flex-row items-center gap-3 h-9">
                 <Node status={status} />
                 <T weight="semibold" className="flex-1 text-[15px]">

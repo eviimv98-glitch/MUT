@@ -9,7 +9,7 @@ import { Palette } from '@/constants/theme';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { TOPICS } from '@/features/journey/utils/plan-data';
 import { allTasks, topicLabel } from '@/features/journey/utils/schedule';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 export function ByTopic() {
   const profile = useJourneyStore((s) => s.profile);
@@ -28,7 +28,7 @@ export function ByTopic() {
                 {topicLabel(topic.id)}
               </T>
               <T className="text-[12px] text-muted">
-                {pick(`${items.filter((t) => done[t.id]).length} of ${items.length} done`, `${items.filter((t) => done[t.id]).length} de ${items.length} hechos`)}
+                {getT().plan.doneOf(items.filter((t) => done[t.id]).length, items.length)}
               </T>
             </View>
             <Card list>

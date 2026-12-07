@@ -8,7 +8,7 @@ import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { PHASES } from '@/features/journey/utils/plan-data';
 import { phaseTitle } from '@/features/journey/utils/schedule';
 import { fadeIn, fadeOut } from '@/lib/motion';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 /** Shown once when the last step of a phase is done. */
 export function PhaseCelebration() {
@@ -21,13 +21,13 @@ export function PhaseCelebration() {
       <View className="p-5 flex-row items-center gap-3">
       <View className="flex-1 gap-2">
         <T weight="medium" className="text-[12px] tracking-widest text-muted">
-          {pick('A WHOLE STAGE, DONE', 'UNA ETAPA ENTERA, HECHA')}
+          {getT().plan.aWholeStageDone}
         </T>
         <T weight="bold" className="text-[20px] leading-[25px] text-accent">
-          {phaseTitle(phase.id)}: {pick('complete', 'completada')}
+          {phaseTitle(phase.id)}: {getT().plan.complete}
         </T>
-        <T className="text-[13px] leading-[17px] text-muted">{pick('Rest a little. You have earned it.', 'Descansa un poco. Te lo ganaste.')}</T>
-        <PillButton label={pick('Thank you', 'Gracias')} size="sm" onPress={dismiss} />
+        <T className="text-[13px] leading-[17px] text-muted">{getT().plan.restALittleYou}</T>
+        <PillButton label={getT().plan.thankYou} size="sm" onPress={dismiss} />
       </View>
       <Art kind="rest" size={88} />
       </View>

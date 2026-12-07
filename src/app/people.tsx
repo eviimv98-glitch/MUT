@@ -6,7 +6,7 @@ import { PersonCard } from '@/features/community/components/person-card';
 import { PEOPLE } from '@/features/community/utils/seed';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { cityName } from '@/features/journey/utils/countries';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 export default function PeopleScreen() {
   const city = useJourneyStore((s) => s.profile.city);
@@ -20,9 +20,9 @@ export default function PeopleScreen() {
         <View className="gap-2 pb-2">
           <BackHeader />
           <T weight="bold" className="text-[26px] text-accent" accessibilityRole="header">
-            {pick(`People in ${cityName(city)}`, `Gente en ${cityName(city)}`)}
+            {getT().community.peopleIn(cityName(city))}
           </T>
-          <T className="text-[14px] text-muted">{pick('Volunteers are verified by our team. Meet in public places the first time.', 'Nuestro equipo verifica al voluntariado. La primera vez, queda en un lugar público.')}</T>
+          <T className="text-[14px] text-muted">{getT().community.volunteersAreVerifiedBy}</T>
         </View>
       }
       renderItem={({ item }) => <PersonCard person={item} full />}

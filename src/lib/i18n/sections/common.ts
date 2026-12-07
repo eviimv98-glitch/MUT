@@ -18,7 +18,10 @@ const en = {
   tabs: { home: 'Home', plan: 'Plan', community: 'Community', help: 'Help' },
   sos: 'SOS',
   reasons: { Work: 'Work', Study: 'Study', Family: 'Family', 'Seeking protection': 'Seeking protection', Other: 'Other' } as Record<string, string>,
-  tongues: { Spanish: 'Spanish', English: 'English', Portuguese: 'Portuguese', French: 'French', Arabic: 'Arabic', German: 'German', Dutch: 'Dutch', Chinese: 'Chinese', Turkish: 'Turkish', Other: 'Other' } as Record<string, string>,
+  tongues: { Spanish: 'Spanish', English: 'English', Portuguese: 'Portuguese', French: 'French', Arabic: 'Arabic', German: 'German', Dutch: 'Dutch', Chinese: 'Chinese', Turkish: 'Turkish', Ukrainian: 'Ukrainian', Romanian: 'Romanian', Russian: 'Russian', Other: 'Other' } as Record<string, string>,
+  delete: 'Delete?',
+  delete2: 'Delete',
+  cancel2: 'Cancel',
 };
 
 const es: typeof en = {
@@ -41,7 +44,10 @@ const es: typeof en = {
   tabs: { home: 'Inicio', plan: 'Plan', community: 'Comunidad', help: 'Ayuda' },
   sos: 'SOS',
   reasons: { Work: 'Trabajo', Study: 'Estudios', Family: 'Familia', 'Seeking protection': 'Busco protección', Other: 'Otro' },
-  tongues: { Spanish: 'Español', English: 'Inglés', Portuguese: 'Portugués', French: 'Francés', Arabic: 'Árabe', German: 'Alemán', Dutch: 'Neerlandés', Chinese: 'Chino', Turkish: 'Turco', Other: 'Otro' },
+  tongues: { Spanish: 'Español', English: 'Inglés', Portuguese: 'Portugués', French: 'Francés', Arabic: 'Árabe', German: 'Alemán', Dutch: 'Neerlandés', Chinese: 'Chino', Turkish: 'Turco', Ukrainian: 'Ucraniano', Romanian: 'Rumano', Russian: 'Ruso', Other: 'Otro' },
+  delete: '¿Borrar?',
+  delete2: 'Borrar',
+  cancel2: 'Cancelar',
 };
 
 export const common = { en, es };

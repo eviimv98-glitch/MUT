@@ -1,8 +1,18 @@
 import type { PhaseID, TaskTemplate, TopicID } from '@/features/journey/types/journey';
 
-type TaskText = Pick<TaskTemplate, 'title' | 'sub' | 'why' | 'documents' | 'steps' | 'cost'> & { noAppointment?: string };
+export type TaskText = Pick<TaskTemplate, 'title' | 'sub' | 'why' | 'documents' | 'steps' | 'cost'> & { noAppointment?: string };
 
-export const PHASE_TITLES_ES: Record<PhaseID, string> = {
+/** Plan text by id. English lives with the plan data itself; any missing entry falls back to it. */
+export interface PlanContent {
+  phases: Partial<Record<PhaseID, string>>;
+  stages: string[];
+  topics: Partial<Record<TopicID, string>>;
+  tasks: Record<string, TaskText>;
+}
+
+const en: PlanContent = { phases: {}, stages: [], topics: {}, tasks: {} };
+
+const PHASES_ES: PlanContent['phases'] = {
   before30: '30 días antes de irte',
   before7: '1 semana antes de irte',
   arrive: 'Viaje y llegada',
@@ -11,9 +21,9 @@ export const PHASE_TITLES_ES: Record<PhaseID, string> = {
   beyond: '12 meses y más',
 };
 
-export const STAGE_LABELS_ES = ['Antes\nde irte', 'Viaje\ny llegada', 'Instálate', 'Construye\ntu vida', '1 año\ny más'];
+const STAGES_ES: string[] = ['Antes\nde irte', 'Viaje\ny llegada', 'Instálate', 'Construye\ntu vida', '1 año\ny más'];
 
-export const TOPIC_LABELS_ES: Record<TopicID, string> = {
+const TOPICS_ES: PlanContent['topics'] = {
   documents: 'Documentos',
   housing: 'Vivienda',
   health: 'Salud',
@@ -26,7 +36,7 @@ export const TOPIC_LABELS_ES: Record<TopicID, string> = {
 const OFFICE_TIP =
   'Revisa la web oficial temprano por la mañana, cuando suelen salir citas nuevas. Pide que te apunten en la lista de cancelaciones y di: "Acabo de llegar y lo necesito para empadronarme. ¿Hay alguna fecha antes?"';
 
-export const TASKS_ES: Record<string, TaskText> = {
+const TASKS_ES: PlanContent['tasks'] = {
   'docs-ready': {
     title: 'Prepara tus documentos',
     sub: 'Pasaporte, prueba de fondos, confirmación de alojamiento',
@@ -224,3 +234,7 @@ export const TASKS_ES: Record<string, TaskText> = {
     cost: 'Gratis',
   },
 };
+
+const es: PlanContent = { phases: PHASES_ES, stages: STAGES_ES, topics: TOPICS_ES, tasks: TASKS_ES };
+
+export const planContent = { en, es };

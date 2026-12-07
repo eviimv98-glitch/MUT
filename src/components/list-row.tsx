@@ -3,6 +3,7 @@ import { PressableFeedback, useThemeColor } from 'heroui-native';
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 import { Presets } from 'react-native-pulsar';
+import { FLIP } from '@/lib/i18n/flip';
 
 type ListRowProps = {
   title: string;
@@ -45,7 +46,7 @@ export function ListRow({ title, subtitle, left, right, onPress }: ListRowProps)
         ) : null}
       </View>
       {right}
-      {onPress ? <Ionicons name="chevron-forward" size={16} color={muted} /> : null}
+      {onPress ? <Ionicons name="chevron-forward" size={16} color={muted} style={FLIP} /> : null}
     </View>
   );
   if (!onPress) return body;
@@ -65,5 +66,5 @@ export function ListRow({ title, subtitle, left, right, onPress }: ListRowProps)
 /** The trailing chevron for a custom pressable surface (a NavRow, a chip). Only render it
  *  inside something with an onPress, so it is never a dead affordance. */
 export function PressChevron({ size = 16, color }: { size?: number; color: string }) {
-  return <Ionicons name="chevron-forward" size={size} color={color} />;
+  return <Ionicons name="chevron-forward" size={size} color={color} style={FLIP} />;
 }

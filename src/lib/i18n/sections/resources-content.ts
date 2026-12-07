@@ -1,8 +1,16 @@
-import { pick } from '@/lib/i18n/lang-store';
-
 import type { CategoryID, Resource } from '@/features/resources/utils/resources';
 
-const CATEGORIES_ES: Record<CategoryID, { label: string; sub: string }> = {
+/** Resource text by id. English lives with the resource data; missing entries fall back to it. */
+export interface ResourcesContent {
+  categories: Partial<Record<CategoryID, { label: string; sub: string }>>;
+  descriptions: Record<string, string>;
+  names: Record<string, string>;
+  prices: Partial<Record<Resource['price'], string>>;
+}
+
+const en: ResourcesContent = { categories: {}, descriptions: {}, names: {}, prices: {} };
+
+const CATEGORIES_ES: ResourcesContent['categories'] = {
   health: { label: 'Salud', sub: 'Médicos y atención, incluso sin seguro' },
   mental: { label: 'Salud mental', sub: 'Alguien con quien hablar, de día o de noche' },
   housing: { label: 'Vivienda', sub: 'Alquilar con seguridad y tus derechos' },
@@ -15,7 +23,7 @@ const CATEGORIES_ES: Record<CategoryID, { label: string; sub: string }> = {
   home: { label: 'Cosas de casa', sub: 'Grupos, comida y caras conocidas' },
 };
 
-const DESC_ES: Record<string, string> = {
+const DESC_ES: ResourcesContent['descriptions'] = {
   r1: 'Guía oficial de la UE para usar la sanidad en otro país de la UE.',
   r2: 'Ayuda médica anónima y gratuita para personas sin seguro.',
   r3: 'Atención sanitaria y orientación para migrantes sin acceso al sistema público.',
@@ -61,7 +69,7 @@ const DESC_ES: Record<string, string> = {
   r43: 'Queda hoy a tomar un café con gente local y viajeros.',
 };
 
-const NAMES_ES: Record<string, string> = {
+const NAMES_ES: ResourcesContent['names'] = {
   r1: 'Tu Europa: sanidad en el extranjero',
   r9: 'Tu Europa: vivienda',
   r17: 'Intercambio de idiomas Tandem',
@@ -71,10 +79,8 @@ const NAMES_ES: Record<string, string> = {
   r26: 'Meetup: grupos de tu país',
 };
 
-const PRICE_ES: Record<Resource['price'], string> = { Free: 'Gratis', 'Low cost': 'Bajo coste', Paid: 'De pago' };
+const PRICE_ES: ResourcesContent['prices'] = { Free: 'Gratis', 'Low cost': 'Bajo coste', Paid: 'De pago' };
 
-export const categoryLabel = (id: CategoryID, en: string) => pick(en, CATEGORIES_ES[id]?.label);
-export const categorySub = (id: CategoryID, en: string) => pick(en, CATEGORIES_ES[id]?.sub);
-export const resourceName = (r: Resource) => pick(r.name, NAMES_ES[r.id]);
-export const resourceDescription = (r: Resource) => pick(r.description, DESC_ES[r.id]);
-export const priceLabel = (p: Resource['price']) => pick(p, PRICE_ES[p]);
+const es: ResourcesContent = { categories: CATEGORIES_ES, descriptions: DESC_ES, names: NAMES_ES, prices: PRICE_ES };
+
+export const resourcesContent = { en, es };

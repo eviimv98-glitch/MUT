@@ -16,8 +16,8 @@ import { LinkList } from '@/features/links/components/link-list';
 import { useHousingStore } from '@/features/links/store/housing-store';
 import type { Budget, HousingType } from '@/features/links/types/links';
 import { housingHelp, housingPortals } from '@/features/links/utils/links';
-import { pick } from '@/lib/i18n/lang-store';
 import { fadeIn } from '@/lib/motion';
+import { getT } from '@/lib/i18n/strings';
 
 const TYPES: HousingType[] = ['room', 'flat', 'short'];
 const BUDGETS = ['500', '800', '1200', '0'] as const;
@@ -34,23 +34,23 @@ export default function HousingScreen() {
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-5">
       <BackHeader />
-      <ScreenHeader title={pick(`Find a home in ${city}`, `Buscar vivienda en ${city}`)} subtitle={pick('Real listings on trusted sites, already filtered for you.', 'Anuncios reales en webs de confianza, ya filtrados para ti.')} />
+      <ScreenHeader title={getT().housing.findAHomeIn(city)} subtitle={getT().housing.realListingsOnTrusted} />
 
       <View className="gap-3">
         <T weight="semibold" className="text-[15px] text-accent">
-          {pick('What are you looking for?', '¿Qué buscas?')}
+          {getT().housing.whatAreYouLooking}
         </T>
-        <Segmented values={TYPES} labels={[pick('Room', 'Habitación'), pick('Flat', 'Piso'), pick('By months', 'Por meses')]} value={type} onChange={setType} />
+        <Segmented values={TYPES} labels={[getT().housing.room, getT().housing.flat, getT().housing.byMonths]} value={type} onChange={setType} />
         <T weight="semibold" className="text-[15px] text-accent">
-          {pick('Maximum per month', 'Máximo al mes')}
+          {getT().housing.maximumPerMonth}
         </T>
-        <Segmented values={BUDGETS} labels={['500 €', '800 €', '1.200 €', pick('Any', 'Sin límite')]} value={String(budget) as (typeof BUDGETS)[number]} onChange={(v) => setBudget(Number(v) as Budget)} />
-        <T className="text-[12px] text-muted">{pick('We remember your choice. Some sites ask you to set the price again once inside.', 'Guardamos tu elección. Algunas webs piden volver a poner el precio dentro.')}</T>
+        <Segmented values={BUDGETS} labels={['500 €', '800 €', '1.200 €', getT().housing.any]} value={String(budget) as (typeof BUDGETS)[number]} onChange={(v) => setBudget(Number(v) as Budget)} />
+        <T className="text-[12px] text-muted">{getT().housing.weRememberYourChoice}</T>
       </View>
 
       <Animated.View key={type + budget} entering={fadeIn} className="gap-2">
         <T weight="semibold" className="text-[17px] text-accent">
-          {pick(`Search in ${city}`, `Busca en ${city}`)}
+          {getT().housing.searchIn(city)}
         </T>
         <Card list>
           {portals.map((p) => (
@@ -64,13 +64,10 @@ export default function HousingScreen() {
           <IconCircle name="shield-checkmark-outline" size="sm" tone="rose" />
           <View className="flex-1 gap-1">
             <T weight="semibold" className="text-[15px]">
-              {pick('Avoid scams', 'Evita estafas')}
+              {getT().housing.avoidScams}
             </T>
             <T className="text-[13px] leading-[18px] text-muted">
-              {pick(
-                'Never pay a deposit before seeing the place (in person or by live video) and signing a contract. Be wary of prices far below the rest, owners “abroad” and requests for Western Union or crypto.',
-                'Nunca pagues una fianza sin ver la vivienda (en persona o por videollamada en directo) y sin firmar un contrato. Desconfía de precios muy por debajo del resto, de dueños “en el extranjero” y de pagos por Western Union o cripto.',
-              )}
+              {getT().housing.neverPayADeposit}
             </T>
           </View>
         </View>
@@ -78,11 +75,11 @@ export default function HousingScreen() {
 
       <View className="gap-2">
         <T weight="semibold" className="text-[17px] text-accent">
-          {pick('Problems with your rent?', '¿Problemas con tu alquiler?')}
+          {getT().housing.problemsWithYourRent}
         </T>
         <LinkList links={housingHelp(profile.country)} />
         <Card list>
-          <NavRow icon="book-outline" title={pick('Tenant rights and more help', 'Derechos del inquilino y más ayuda')} onPress={() => router.push('/resources/housing')} />
+          <NavRow icon="book-outline" title={getT().housing.tenantRightsAndMore} onPress={() => router.push('/resources/housing')} />
         </Card>
       </View>
     </ScrollView>

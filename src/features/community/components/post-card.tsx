@@ -10,11 +10,11 @@ import { Palette } from '@/constants/theme';
 import { useCommunityStore } from '@/features/community/store/community-store';
 import type { Post } from '@/features/community/types/community';
 import { fillCity } from '@/features/community/utils/fill';
-import { postBody, postTitle } from '@/features/community/utils/seed-es';
+import { postBody, postTitle } from '@/features/community/utils/seed-text';
 import { cityName } from '@/features/journey/utils/countries';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { timeAgo } from '@/features/journey/utils/dates';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 type PostCardProps = { post: Post; compact?: boolean };
 
@@ -50,7 +50,7 @@ export function PostCard({ post, compact }: PostCardProps) {
           <Pressable
             onPress={() => toggleLike(post.id)}
             accessibilityRole="button"
-            accessibilityLabel={liked ? pick('Unlike', 'Quitar me gusta') : pick('Like', 'Me gusta')}
+            accessibilityLabel={liked ? getT().community.unlike : getT().community.like}
             accessibilityState={{ selected: liked }}>
             <View className="flex-row items-center gap-1.5 h-8">
               <Ionicons name={liked ? 'heart' : 'heart-outline'} size={17} color={liked ? Palette.rose : Palette.teal} />

@@ -8,10 +8,12 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Newly } from '@newly/sdk-react-native';
 
+import { SubscriptionProvider } from '@/contexts/SubscriptionContext';
 import { ThemeSwitchHost } from '@/components/theme-switch-host';
 import { Palette } from '@/constants/theme';
 import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import generatedAnalytics from '@/lib/newly-analytics.json';
+import { applyDirection } from '@/lib/i18n/direction';
 import { useLangStore } from '@/lib/i18n/lang-store';
 
 type NewlyAnalyticsExtra = {
@@ -57,6 +59,9 @@ const newlyAnalyticsSampling = typeof analytics.sampling === 'number' ? analytic
 // not an app.json plugin option.
 hideExpoDeveloperUi();
 
+// Arabic lays out right-to-left; match the saved language before the first screen draws.
+applyDirection();
+
 if (analytics.enabled !== false && newlyIngestKey && newlyApiUrl) {
   Newly.init({
     ingestKey: newlyIngestKey,
@@ -93,6 +98,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <KeyboardProvider>
         <HeroUINativeProvider>
+          <SubscriptionProvider>
           <ThemeProvider value={MutTheme}>
             <ThemeSwitchHost>
               <Stack key={lang ?? 'none'} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Palette.background } }}>
@@ -102,9 +108,11 @@ export default function RootLayout() {
                 <Stack.Screen name="arrival-date" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="new-post" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="info" options={{ presentation: 'modal' }} />
+                <Stack.Screen name="paywall" options={{ gestureEnabled: false, animation: 'fade' }} />
               </Stack>
             </ThemeSwitchHost>
           </ThemeProvider>
+          </SubscriptionProvider>
         </HeroUINativeProvider>
       </KeyboardProvider>
     </GestureHandlerRootView>

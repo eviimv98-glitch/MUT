@@ -11,7 +11,7 @@ import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { formatDate } from '@/features/journey/utils/dates';
 import { durations, fadeIn, timing } from '@/lib/motion';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 const SIZE = 56;
@@ -46,7 +46,7 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
   if (!doneOn) {
     return (
       <PillButton
-        label={pick('Mark as done', 'Marcar como hecho')}
+        label={getT().task.markAsDone}
         icon="checkmark-circle-outline"
         size="lg"
         full
@@ -83,9 +83,9 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
       </View>
       <Animated.View entering={justDone ? fadeIn.delay(durations.draw - 100) : undefined} className="flex-1 gap-0.5">
         <T weight="semibold" className="text-[15px] text-accent">
-          {justDone ? pick('You did something important today.', 'Hoy hiciste algo importante.') : pick('Done', 'Hecho')}
+          {justDone ? getT().task.youDidSomethingImportant : getT().task.done}
         </T>
-        <T className="text-[13px] text-muted">{pick('Completed on', 'Completado el')} {formatDate(doneOn)}</T>
+        <T className="text-[13px] text-muted">{getT().task.completedOn} {formatDate(doneOn)}</T>
       </Animated.View>
       <Pressable
         onPress={() => {
@@ -93,10 +93,10 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
           onToggle();
         }}
         accessibilityRole="button"
-        accessibilityLabel={pick('Undo, mark as not done', 'Deshacer, marcar como pendiente')}>
+        accessibilityLabel={getT().task.undoMarkAsNot}>
         <View className="h-9 px-3 rounded-full items-center justify-center">
           <T weight="medium" className="text-[14px] text-accent underline">
-            {pick('Undo', 'Deshacer')}
+            {getT().task.undo}
           </T>
         </View>
       </Pressable>

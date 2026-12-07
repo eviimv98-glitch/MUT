@@ -9,7 +9,7 @@ import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { formatShort, relativeLabel } from '@/features/journey/utils/dates';
 import { allTasks } from '@/features/journey/utils/schedule';
 import { fadeIn, fadeOut, reflow } from '@/lib/motion';
-import { pick } from '@/lib/i18n/lang-store';
+import { getT } from '@/lib/i18n/strings';
 
 export function MyTasks() {
   const profile = useJourneyStore((s) => s.profile);
@@ -26,17 +26,17 @@ export function MyTasks() {
         <View className="flex-row items-center gap-3">
           <View className="flex-1 gap-0.5">
             <T weight="medium" className="text-[15px]">
-              {pick('Only the essentials', 'Solo lo esencial')}
+              {getT().plan.onlyTheEssentials}
             </T>
-            <T className="text-[13px] text-muted">{pick('Hide the optional steps for now', 'Oculta por ahora los pasos opcionales')}</T>
+            <T className="text-[13px] text-muted">{getT().plan.hideTheOptionalSteps}</T>
           </View>
-          <Switch isSelected={essentialsOnly} onSelectedChange={setEssentialsOnly} accessibilityLabel={pick('Only the essentials', 'Solo lo esencial')} />
+          <Switch isSelected={essentialsOnly} onSelectedChange={setEssentialsOnly} accessibilityLabel={getT().plan.onlyTheEssentials} />
         </View>
       </Card>
 
       <View className="gap-2">
         <T weight="semibold" className="text-[15px]">
-          {pick('To do', 'Pendientes')} · {open.length}
+          {getT().plan.toDo} · {open.length}
         </T>
         {open.map((t) => (
           <Animated.View key={t.id} entering={fadeIn} exiting={fadeOut} layout={reflow}>
@@ -48,7 +48,7 @@ export function MyTasks() {
       {finished.length > 0 ? (
         <View className="gap-2">
           <T weight="semibold" className="text-[15px]">
-            {pick('Done', 'Hechos')} · {finished.length}
+            {getT().plan.done} · {finished.length}
           </T>
           {finished.map((t) => (
             <Animated.View key={t.id} entering={fadeIn} exiting={fadeOut} layout={reflow}>
