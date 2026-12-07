@@ -5,6 +5,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import Animated from 'react-native-reanimated';
 
 import { Field } from '@/components/field';
+import { Logo } from '@/components/logo';
 import { Art } from '@/components/art';
 import { OptionRow } from '@/components/option-row';
 import { PillButton } from '@/components/pill-button';
@@ -48,9 +49,7 @@ export default function OnboardingScreen() {
     return (
       <View className="flex-1 bg-background px-5 pt-safe-offset-6 pb-safe-offset-4 gap-6">
         <View className="gap-4">
-          <T weight="bold" className="text-[44px] text-accent tracking-widest">
-            MUT
-          </T>
+          <Logo size="lg" />
           <T weight="bold" className="text-[26px] leading-[32px] text-accent" accessibilityRole="header">
             Elige tu idioma{'\n'}Choose your language
           </T>
@@ -81,9 +80,7 @@ export default function OnboardingScreen() {
     return (
       <View className="flex-1 bg-background px-5 pt-safe-offset-6 pb-safe-offset-4 gap-6 justify-between">
         <View className="gap-4">
-          <T weight="bold" className="text-[44px] text-accent tracking-widest">
-            MUT
-          </T>
+          <Logo size="lg" />
           <T weight="bold" className="text-[26px] leading-[32px] text-accent">
             {o.welcomeTitle}
           </T>

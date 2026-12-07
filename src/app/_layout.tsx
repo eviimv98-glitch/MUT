@@ -77,7 +77,7 @@ if (analytics.enabled !== false && newlyIngestKey && newlyApiUrl) {
 // native module set is fixed up front and screen work hot-reloads without a native rebuild.
 const MutTheme = {
   ...DefaultTheme,
-  colors: { ...DefaultTheme.colors, background: Palette.sand, card: Palette.sand, primary: Palette.teal, text: Palette.ink },
+  colors: { ...DefaultTheme.colors, background: Palette.background, card: Palette.background, primary: Palette.teal, text: Palette.ink },
 };
 
 export default function RootLayout() {
@@ -95,7 +95,7 @@ export default function RootLayout() {
         <HeroUINativeProvider>
           <ThemeProvider value={MutTheme}>
             <ThemeSwitchHost>
-              <Stack key={lang ?? 'none'} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Palette.sand } }}>
+              <Stack key={lang ?? 'none'} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Palette.background } }}>
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
                 <Stack.Screen name="sos" options={{ presentation: 'modal' }} />

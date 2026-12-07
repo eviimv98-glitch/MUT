@@ -6,6 +6,7 @@ import { Card } from '@/components/card';
 import { DateChip } from '@/components/date-chip';
 import { HeroCard } from '@/components/hero-card';
 import { IconCircle } from '@/components/icon-circle';
+import { Logo } from '@/components/logo';
 import { NavRow } from '@/components/nav-row';
 import { PillButton } from '@/components/pill-button';
 import { ProgressBar } from '@/components/progress-bar';
@@ -24,6 +25,7 @@ export default function HomeScreen() {
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-5">
       <View className="gap-3">
+        <Logo />
         <ScreenHeader title={h.title} subtitle={h.subtitle} right={<DateChip />} />
         <View className="flex-row items-center gap-3">
           <ProgressBar value={h.progress} />

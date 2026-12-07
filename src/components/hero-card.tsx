@@ -13,7 +13,7 @@ type HeroCardProps = {
   footer?: ReactNode;
 };
 
-/** Soft pink (or pale green) card with the app's illustration on the right, content on the left. */
+/** Pale green card with the app's illustration on the right, content on the left. */
 export function HeroCard({ art, artShare = 0.4, tone = 'sand', children, footer }: HeroCardProps) {
   return (
     <View className={cn('rounded-3xl overflow-hidden', tone === 'sand' ? 'bg-sand' : 'bg-sage')}>
