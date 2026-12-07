@@ -46,7 +46,7 @@ export default function CommunityScreen() {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="Search people, places…"
+            placeholder="Search"
             placeholderTextColor={Palette.muted}
             className="flex-1 font-dm text-[12px] leading-none text-foreground"
             returnKeyType="search"

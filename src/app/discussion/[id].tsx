@@ -1,3 +1,4 @@
+import type { Comment } from '@/features/community/types/community';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -19,10 +20,12 @@ import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { timeAgo } from '@/features/journey/utils/dates';
 import { fadeIn } from '@/lib/motion';
 
+const NO_COMMENTS: Comment[] = [];
+
 export default function DiscussionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const post = useCommunityStore((s) => s.posts.find((p) => p.id === id));
-  const comments = useCommunityStore((s) => s.comments[id] ?? []);
+  const comments = useCommunityStore((s) => s.comments[id]) ?? NO_COMMENTS;
   const addComment = useCommunityStore((s) => s.addComment);
   const hidePost = useCommunityStore((s) => s.hidePost);
   const name = useJourneyStore((s) => s.profile.name);

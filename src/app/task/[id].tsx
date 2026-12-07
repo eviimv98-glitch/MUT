@@ -23,11 +23,13 @@ import { formatDate, relativeLabel } from '@/features/journey/utils/dates';
 import { findTask, phaseTaskIDs } from '@/features/journey/utils/schedule';
 import { fadeIn } from '@/lib/motion';
 
+const NONE: number[] = [];
+
 export default function TaskScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const profile = useJourneyStore((s) => s.profile);
   const doneOn = useJourneyStore((s) => s.done[id]);
-  const checked = useJourneyStore((s) => s.checkedDocs[id] ?? []);
+  const checked = useJourneyStore((s) => s.checkedDocs[id]) ?? NONE;
   const toggleDone = useJourneyStore((s) => s.toggleDone);
   const toggleDoc = useJourneyStore((s) => s.toggleDoc);
   const reportIssue = useJourneyStore((s) => s.reportIssue);
