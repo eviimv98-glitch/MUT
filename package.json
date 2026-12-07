@@ -60,7 +60,7 @@
     "react-native-mmkv": "^4.3.1",
     "react-native-pager-view": "8.0.2",
     "react-native-pulsar": "^1.6.1",
-    "react-native-purchases": "^12.1.0",
+    "react-native-purchases": "11.1.1",
     "react-native-reanimated": "4.5.1",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
