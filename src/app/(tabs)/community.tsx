@@ -40,7 +40,7 @@ export default function CommunityScreen() {
           <T weight="bold" className="text-[28px] leading-[34px] text-accent" accessibilityRole="header">
             {pick('Community', 'Comunidad')}
           </T>
-          <T className="text-[13px] text-muted leading-[18px]">{pick('Connect with fellow travelers and verified volunteers.', 'Conecta con otras personas viajeras y voluntarias verificadas.')}</T>
+          <T className="text-[14px] text-muted leading-[18px]">{pick('Connect with fellow travelers and verified volunteers.', 'Conecta con otras personas viajeras y voluntarias verificadas.')}</T>
         </View>
         <View className="w-40 h-10 rounded-full bg-sage/70 flex-row items-center gap-2 px-3">
           <Ionicons name="search" size={16} color={Palette.teal} />
@@ -49,7 +49,7 @@ export default function CommunityScreen() {
             onChangeText={setQuery}
             placeholder={pick('Search', 'Buscar')}
             placeholderTextColor={Palette.muted}
-            className="flex-1 font-dm text-[12px] leading-none text-foreground"
+            className="flex-1 font-dm text-[13px] leading-none text-foreground"
             returnKeyType="search"
             accessibilityLabel={pick('Search community', 'Buscar en la comunidad')}
           />
@@ -57,19 +57,19 @@ export default function CommunityScreen() {
       </View>
 
       <HeroCard art="community" footer={<PillButton label={pick('Explore community', 'Explorar comunidad')} arrow size="lg" onPress={() => router.push('/discussions')} />}>
-        <T weight="medium" className="text-[11px] tracking-widest text-muted">
+        <T weight="medium" className="text-[12px] tracking-widest text-muted">
           {pick('A KINDER JOURNEY TOGETHER', 'UN CAMINO MÁS AMABLE, JUNTOS')}
         </T>
         <T weight="bold" className="text-[22px] leading-[27px] text-accent">
           {pick('Same places. Brighter stories.', 'Los mismos lugares. Historias más bonitas.')}
         </T>
-        <T className="text-[13px] leading-[18px] text-muted">{pick('Ask questions, share tips and find people who care.', 'Pregunta, comparte consejos y encuentra gente que se preocupa.')}</T>
+        <T className="text-[14px] leading-[18px] text-muted">{pick('Ask questions, share tips and find people who care.', 'Pregunta, comparte consejos y encuentra gente que se preocupa.')}</T>
       </HeroCard>
 
       <View className="gap-3">
         <SectionHeader title={pick('Discussions for you', 'Conversaciones para ti')} action={pick('See all', 'Ver todo')} onAction={() => router.push('/discussions')} />
         {visible.length === 0 ? (
-          <T className="text-[13px] text-muted">{pick(`Nothing matches “${query}” yet. Try another word.`, `Nada coincide con “${query}” todavía. Prueba otra palabra.`)}</T>
+          <T className="text-[14px] text-muted">{pick(`Nothing matches “${query}” yet. Try another word.`, `Nada coincide con “${query}” todavía. Prueba otra palabra.`)}</T>
         ) : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-5" contentContainerClassName="px-5 gap-3">
             {visible.slice(0, 6).map((p) => (
@@ -84,14 +84,14 @@ export default function CommunityScreen() {
       <HeroCard art="meet" tone="sage" footer={<PillButton label={pick(`Find people in ${cityName(city)}`, `Encuentra gente en ${cityName(city)}`)} arrow onPress={() => router.push('/people')} />}>
         <View className="flex-row items-center gap-2">
           <Ionicons name="leaf-outline" size={15} color={Palette.teal} />
-          <T weight="medium" className="text-[11px] tracking-widest text-muted">
+          <T weight="medium" className="text-[12px] tracking-widest text-muted">
             {pick('MEET PEOPLE NEAR YOU', 'CONOCE GENTE CERCA DE TI')}
           </T>
         </View>
         <T weight="bold" className="text-[19px] leading-[24px] text-accent">
           {pick(`Traveling to ${cityName(city)} soon?`, `¿Pronto viajas a ${cityName(city)}?`)}
         </T>
-        <T className="text-[12px] leading-[17px] text-muted">{pick('Find verified members and volunteers in your destination.', 'Encuentra miembros y voluntariado verificados en tu destino.')}</T>
+        <T className="text-[13px] leading-[17px] text-muted">{pick('Find verified members and volunteers in your destination.', 'Encuentra miembros y voluntariado verificados en tu destino.')}</T>
       </HeroCard>
 
       <View className="gap-3">

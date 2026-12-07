@@ -53,7 +53,7 @@ export default function HelpScreen() {
                 >
                   {pick("SOS support", "Ayuda SOS")}
                 </T>
-                <T className="text-[11px] text-accent-foreground/80">
+                <T className="text-[12px] text-accent-foreground/80">
                   {pick(
                     "Get immediate, confidential help",
                     "Ayuda inmediata y confidencial",
@@ -65,13 +65,13 @@ export default function HelpScreen() {
           </Pressable>
         }
       >
-        <T className="text-[13px] text-muted">
+        <T className="text-[14px] text-muted">
           {pick("You’re not alone", "No estás sola ni solo")}
         </T>
         <T weight="bold" className="text-[22px] leading-[27px] text-accent">
           {pick("Support when you need it", "Apoyo cuando lo necesitas")}
         </T>
-        <T className="text-[12px] leading-[17px] text-muted">
+        <T className="text-[13px] leading-[17px] text-muted">
           {pick(
             "Reliable information, trusted organisations and confidential help, all in one place.",
             "Información fiable, organizaciones de confianza y ayuda confidencial, todo en un lugar.",
@@ -128,13 +128,13 @@ export default function HelpScreen() {
         <Card>
           <View className="flex-row items-center gap-3">
             <View className="flex-1 gap-1.5">
-              <T className="text-[13px] text-muted">
+              <T className="text-[14px] text-muted">
                 {pick("Your situation", "Tu situación")}
               </T>
               <T weight="bold" className="text-[20px] text-accent">
                 {pick("You’ve got this", "Tú puedes con esto")}
               </T>
-              <T className="text-[12px] leading-[17px] text-muted">
+              <T className="text-[13px] leading-[17px] text-muted">
                 {pick(
                   "Keep going. We’re here to help every step of the way.",
                   "Sigue adelante. Estamos aquí para ayudarte en cada paso.",

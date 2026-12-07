@@ -13,14 +13,14 @@ export const Colors = {
     background: '#F8FBF8',
     backgroundElement: '#FFFFFF',
     backgroundSelected: '#D3EDD7',
-    textSecondary: '#57685E',
+    textSecondary: '#46584D',
   },
   dark: {
     text: '#143525',
     background: '#F8FBF8',
     backgroundElement: '#FFFFFF',
     backgroundSelected: '#D3EDD7',
-    textSecondary: '#57685E',
+    textSecondary: '#46584D',
   },
 } as const;
 
@@ -28,14 +28,14 @@ export const Colors = {
 export const Palette = {
   teal: '#125B3A',
   ink: '#143525',
-  muted: '#57685E',
+  muted: '#46584D',
   sage: '#D3EDD7',
   sageStrong: '#8BBC9B',
   sand: '#EAF4EC',
   card: '#FFFFFF',
   background: '#F8FBF8',
   warm: '#EBA9B3',
-  rose: '#C86B82',
+  rose: '#B9566F',
   roseSoft: '#FDDFE7',
   white: '#FFFFFF',
 } as const;

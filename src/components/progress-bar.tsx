@@ -12,7 +12,7 @@ export function ProgressBar({ value }: { value: number }) {
   const style = useAnimatedStyle(() => ({ width: `${v.get() * 100}%` }));
   return (
     <View className="flex-1 h-2.5 rounded-full bg-sage overflow-hidden">
-      <Animated.View className="h-full rounded-full bg-accent" style={style} />
+      <Animated.View className="h-full rounded-full bg-rose" style={style} />
     </View>
   );
 }

@@ -17,7 +17,7 @@ export function DateChip() {
     <Pressable onPress={() => router.push('/arrival-date')} accessibilityLabel={pick(`Arrival date ${formatDate(arrival)}`, `Fecha de llegada ${formatDate(arrival)}`)}>
       <View className="h-9 px-3 rounded-full bg-sage flex-row items-center gap-1.5">
         <Ionicons name="airplane" size={14} color={Palette.teal} />
-        <T weight="medium" className="text-[13px]">
+        <T weight="medium" className="text-[14px]">
           {formatDate(arrival)}
         </T>
         <PressChevron size={13} color={Palette.teal} />

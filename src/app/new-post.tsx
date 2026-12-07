@@ -24,7 +24,7 @@ export default function NewPostScreen() {
       </T>
       <Field label={pick('Your question', 'Tu pregunta')} value={title} onChangeText={setTitle} placeholder={pick('e.g. Where can I get a SIM card?', 'p. ej. ¿Dónde consigo una tarjeta SIM?')} autoFocus />
       <Field label={pick('A bit more detail', 'Un poco más de detalle')} value={body} onChangeText={setBody} placeholder={pick('What have you tried so far?', '¿Qué has probado hasta ahora?')} multiline />
-      <T className="text-[12px] leading-[17px] text-muted">{pick('Never share passport numbers, your address or bank details in public.', 'Nunca compartas en público tu pasaporte, tu dirección ni datos bancarios.')}</T>
+      <T className="text-[13px] leading-[17px] text-muted">{pick('Never share passport numbers, your address or bank details in public.', 'Nunca compartas en público tu pasaporte, tu dirección ni datos bancarios.')}</T>
       <View className="h-2" />
       <PillButton
         label={pick('Post', 'Publicar')}

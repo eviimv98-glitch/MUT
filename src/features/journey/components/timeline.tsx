@@ -60,7 +60,7 @@ export function Timeline() {
                 <T weight="semibold" className="flex-1 text-[15px]">
                   {phaseTitle(phase.id)}
                 </T>
-                <T className="text-[11px] text-muted">
+                <T className="text-[12px] text-muted">
                   {doneCount}/{phaseTasks.length}
                 </T>
                 <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={16} color={Palette.muted} />

@@ -11,7 +11,7 @@ export function Field({ label, multiline, ...rest }: FieldProps) {
   return (
     <View className="gap-1.5">
       {label ? (
-        <T weight="medium" className="text-[13px] text-muted">
+        <T weight="medium" className="text-[14px] text-muted">
           {label}
         </T>
       ) : null}

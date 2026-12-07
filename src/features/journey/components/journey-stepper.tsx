@@ -30,7 +30,7 @@ export function JourneyStepper({ stage }: { stage: number }) {
           <T
             key={s.label}
             weight={i === stage ? 'semibold' : 'regular'}
-            className={cn('text-[11px] leading-[14px] text-center w-16', i <= stage ? 'text-foreground' : 'text-muted')}>
+            className={cn('text-[12px] leading-[14px] text-center w-16', i <= stage ? 'text-foreground' : 'text-muted')}>
             {stageLabel(i)}
           </T>
         ))}

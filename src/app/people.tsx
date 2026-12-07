@@ -22,7 +22,7 @@ export default function PeopleScreen() {
           <T weight="bold" className="text-[26px] text-accent" accessibilityRole="header">
             {pick(`People in ${cityName(city)}`, `Gente en ${cityName(city)}`)}
           </T>
-          <T className="text-[13px] text-muted">{pick('Volunteers are verified by our team. Meet in public places the first time.', 'Nuestro equipo verifica al voluntariado. La primera vez, queda en un lugar público.')}</T>
+          <T className="text-[14px] text-muted">{pick('Volunteers are verified by our team. Meet in public places the first time.', 'Nuestro equipo verifica al voluntariado. La primera vez, queda en un lugar público.')}</T>
         </View>
       }
       renderItem={({ item }) => <PersonCard person={item} full />}

@@ -62,7 +62,7 @@ export default function DiscussionScreen() {
           <Pressable onPress={report} accessibilityLabel={pick('Report post', 'Reportar publicación')}>
             <View className="h-9 px-3 flex-row items-center gap-1.5">
               <Ionicons name="flag-outline" size={15} color={Palette.muted} />
-              <T className="text-[12px] text-muted">{pick('Report', 'Reportar')}</T>
+              <T className="text-[13px] text-muted">{pick('Report', 'Reportar')}</T>
             </View>
           </Pressable>
         }
@@ -71,16 +71,16 @@ export default function DiscussionScreen() {
       <T weight="semibold" className="text-[17px] text-accent">
         {pick('Replies', 'Respuestas')} · {comments.length}
       </T>
-      {comments.length === 0 ? <T className="text-[13px] text-muted">{pick('No replies yet. Be the first to help.', 'Aún no hay respuestas. Sé la primera persona en ayudar.')}</T> : null}
+      {comments.length === 0 ? <T className="text-[14px] text-muted">{pick('No replies yet. Be the first to help.', 'Aún no hay respuestas. Sé la primera persona en ayudar.')}</T> : null}
       {comments.map((c) => (
         <Animated.View key={c.id} entering={fadeIn}>
           <Card>
             <View className="flex-row items-center gap-2.5">
               <Avatar avatar={c.author.avatar} name={c.author.name} size="sm" />
-              <T weight="medium" className="flex-1 text-[13px]">
+              <T weight="medium" className="flex-1 text-[14px]">
                 {c.author.name}
               </T>
-              <T className="text-[11px] text-muted">{timeAgo(c.createdAt)}</T>
+              <T className="text-[12px] text-muted">{timeAgo(c.createdAt)}</T>
             </View>
             <T className="text-[14px] leading-[20px]">{commentBody(c.id, c.body)}</T>
           </Card>

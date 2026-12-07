@@ -53,7 +53,7 @@ export default function CategoryScreen() {
           return (
             <Pressable key={c.key} onPress={() => toggle(c.key)} accessibilityRole="checkbox" accessibilityState={{ checked: on }}>
               <View className={cn('h-8 px-3.5 rounded-full items-center justify-center border', on ? 'bg-accent border-accent' : 'bg-surface border-border')}>
-                <T weight="medium" className={cn('text-[12px]', on ? 'text-accent-foreground' : 'text-accent')}>
+                <T weight="medium" className={cn('text-[13px]', on ? 'text-accent-foreground' : 'text-accent')}>
                   {c.label}
                 </T>
               </View>
@@ -64,7 +64,7 @@ export default function CategoryScreen() {
       {items.length === 0 ? (
         <Card>
           <T className="text-[14px]">{pick('Nothing matches these filters yet.', 'Nada coincide con estos filtros todavía.')}</T>
-          <T className="text-[12px] text-muted">{pick('Try removing one. We add new places every month.', 'Prueba a quitar uno. Añadimos lugares nuevos cada mes.')}</T>
+          <T className="text-[13px] text-muted">{pick('Try removing one. We add new places every month.', 'Prueba a quitar uno. Añadimos lugares nuevos cada mes.')}</T>
         </Card>
       ) : null}
       {items.map((r) => {
@@ -80,7 +80,7 @@ export default function CategoryScreen() {
                     </T>
                     {r.verified ? <Ionicons name="checkmark-circle" size={14} color={Palette.teal} /> : null}
                   </View>
-                  <T className="text-[12px] leading-[17px] text-muted">{resourceDescription(r)}</T>
+                  <T className="text-[13px] leading-[17px] text-muted">{resourceDescription(r)}</T>
                 </View>
                 <Pressable onPress={() => toggleSaved(r.id)} accessibilityLabel={isSaved ? pick('Unsave', 'Quitar de guardados') : pick('Save', 'Guardar')} accessibilityState={{ selected: isSaved }}>
                   <View className="w-9 h-9 items-center justify-center">
@@ -111,7 +111,7 @@ export default function CategoryScreen() {
 function Tag({ label }: { label: string }) {
   return (
     <View className="h-6 px-2.5 rounded-full bg-sage/70 justify-center">
-      <T className="text-[11px]">{label}</T>
+      <T className="text-[12px]">{label}</T>
     </View>
   );
 }

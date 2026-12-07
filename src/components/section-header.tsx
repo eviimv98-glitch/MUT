@@ -21,7 +21,7 @@ export function SectionHeader({ title, action, onAction, pill }: SectionHeaderPr
       {action && onAction ? (
         <Pressable onPress={onAction}>
           <View className={pill ? 'h-8 px-3 rounded-full bg-sage flex-row items-center gap-1' : 'flex-row items-center gap-1 h-8'}>
-            <T weight="medium" className="text-[13px]">
+            <T weight="medium" className="text-[14px]">
               {action}
             </T>
             <PressChevron size={13} color={Palette.teal} />

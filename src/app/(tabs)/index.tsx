@@ -29,7 +29,7 @@ export default function HomeScreen() {
         <ScreenHeader title={h.title} subtitle={h.subtitle} right={<DateChip />} />
         <View className="flex-row items-center gap-3">
           <ProgressBar value={h.progress} />
-          <T className="text-[12px] text-muted">{h.progressLabel}</T>
+          <T className="text-[13px] text-muted">{h.progressLabel}</T>
         </View>
       </View>
 
@@ -44,12 +44,12 @@ export default function HomeScreen() {
         }>
         <View className="flex-row items-center gap-2">
           <IconCircle name="calendar-outline" size="sm" />
-          <T className="text-[13px] text-muted">{pick('Today’s steps', 'Los pasos de hoy')}</T>
+          <T className="text-[14px] text-muted">{pick('Today’s steps', 'Los pasos de hoy')}</T>
         </View>
         <T weight="bold" className="text-[21px] leading-[26px]" numberOfLines={4}>
           {h.next ? h.next.title : pick('You have done every step', 'Has hecho todos los pasos')}
         </T>
-        <T className="text-[13px] text-muted leading-[18px]" numberOfLines={3}>
+        <T className="text-[14px] text-muted leading-[18px]" numberOfLines={3}>
           {h.next ? h.next.sub : pick('Take a breath. Your plan is complete for now.', 'Respira. Tu plan está completo por ahora.')}
         </T>
       </HeroCard>
@@ -83,13 +83,13 @@ export default function HomeScreen() {
         <View className="gap-1">
           <View className="flex-row items-center gap-2">
             <Ionicons name="leaf-outline" size={17} color={Palette.teal} />
-            <T className="text-[13px] text-muted">{pick('Your journey', 'Tu camino')}</T>
+            <T className="text-[14px] text-muted">{pick('Your journey', 'Tu camino')}</T>
           </View>
           <T weight="bold" className="text-[19px]">
             {h.headline}
           </T>
           {h.milestone ? (
-            <T className="text-[12px] text-muted" numberOfLines={1}>
+            <T className="text-[13px] text-muted" numberOfLines={1}>
               {pick('Next milestone', 'Próximo hito')}: {h.milestone.title}
             </T>
           ) : null}

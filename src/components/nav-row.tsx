@@ -30,14 +30,14 @@ export function NavRow({ icon, iconTone, left, title, sub, badge, done, onPress 
             {title}
           </T>
           {sub ? (
-            <T className="text-[12px] text-muted leading-[16px]" numberOfLines={2}>
+            <T className="text-[13px] text-muted leading-[16px]" numberOfLines={2}>
               {sub}
             </T>
           ) : null}
         </View>
         {badge ? (
           <View className="px-2.5 h-6 rounded-full bg-sage items-center justify-center">
-            <T weight="medium" className="text-[11px]">
+            <T weight="medium" className="text-[12px]">
               {badge}
             </T>
           </View>

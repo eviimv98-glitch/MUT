@@ -17,7 +17,7 @@ export function SosFab() {
       <Pressable onPress={() => router.push('/sos')} accessibilityLabel={pick('SOS, get help now', 'SOS, pide ayuda ahora')}>
         <View className="h-9 px-3.5 rounded-full bg-rose flex-row items-center gap-1.5 shadow-md">
           <Ionicons name="call" size={13} color={Palette.white} />
-          <T weight="bold" className="text-[13px] text-accent-foreground tracking-wide">
+          <T weight="bold" className="text-[14px] text-accent-foreground tracking-wide">
             SOS
           </T>
         </View>

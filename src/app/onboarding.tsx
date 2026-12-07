@@ -5,7 +5,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import Animated from 'react-native-reanimated';
 
 import { Field } from '@/components/field';
-import { Logo } from '@/components/logo';
+import { Logo, LogoTile } from '@/components/logo';
 import { Art } from '@/components/art';
 import { OptionRow } from '@/components/option-row';
 import { PillButton } from '@/components/pill-button';
@@ -49,7 +49,7 @@ export default function OnboardingScreen() {
     return (
       <View className="flex-1 bg-background px-5 pt-safe-offset-6 pb-safe-offset-4 gap-6">
         <View className="gap-4">
-          <Logo size="lg" />
+          <Logo />
           <T weight="bold" className="text-[26px] leading-[32px] text-accent" accessibilityRole="header">
             Elige tu idioma{'\n'}Choose your language
           </T>
@@ -57,7 +57,9 @@ export default function OnboardingScreen() {
             Todo lo demás, y tu plan, aparecerá en este idioma.{'\n'}Everything else, and your plan, will be in this language.
           </T>
         </View>
-        <Art kind="welcome" size={150} />
+        <View className="items-center">
+          <LogoTile size={140} />
+        </View>
         <View className="gap-2">
           {LANGS.map((l) => (
             <OptionRow
@@ -80,7 +82,7 @@ export default function OnboardingScreen() {
     return (
       <View className="flex-1 bg-background px-5 pt-safe-offset-6 pb-safe-offset-4 gap-6 justify-between">
         <View className="gap-4">
-          <Logo size="lg" />
+          <Logo />
           <T weight="bold" className="text-[26px] leading-[32px] text-accent">
             {o.welcomeTitle}
           </T>
@@ -89,7 +91,7 @@ export default function OnboardingScreen() {
           </T>
         </View>
         <View className="items-center">
-          <Art kind="welcome" size={200} />
+          <LogoTile size={180} />
         </View>
         <PillButton label={o.start} arrow size="lg" full onPress={next} />
       </View>
@@ -114,7 +116,7 @@ export default function OnboardingScreen() {
             {first.map((t, n) => (
               <View key={t.id} className="flex-row items-center gap-3">
                 <View className="w-7 h-7 rounded-full bg-sage items-center justify-center">
-                  <T weight="semibold" className="text-[12px] text-accent">
+                  <T weight="semibold" className="text-[13px] text-accent">
                     {n + 1}
                   </T>
                 </View>
@@ -152,7 +154,7 @@ export default function OnboardingScreen() {
         </Pressable>
         <View className="flex-1 flex-row gap-1.5 justify-end">
           {STEPS.slice(2, -1).map((s, n) => (
-            <View key={s} className={cn('h-1.5 rounded-full', n + 2 <= i ? 'w-5 bg-accent' : 'w-1.5 bg-sage-strong')} />
+            <View key={s} className={cn('h-1.5 rounded-full', n + 2 === i ? 'w-5 bg-rose' : n + 2 < i ? 'w-5 bg-accent' : 'w-1.5 bg-sage-strong')} />
           ))}
         </View>
       </View>
@@ -226,7 +228,7 @@ export default function OnboardingScreen() {
           <>
             <Title text={o.ageTitle} sub={o.ageSub} />
             <OptionRow label={o.adult} check selected={adult} onPress={() => setAdult((a) => !a)} />
-            <T className="text-[12px] leading-[17px] text-muted">
+            <T className="text-[13px] leading-[17px] text-muted">
               {o.privacy}
             </T>
           </>

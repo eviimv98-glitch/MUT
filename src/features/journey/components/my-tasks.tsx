@@ -28,7 +28,7 @@ export function MyTasks() {
             <T weight="medium" className="text-[15px]">
               {pick('Only the essentials', 'Solo lo esencial')}
             </T>
-            <T className="text-[12px] text-muted">{pick('Hide the optional steps for now', 'Oculta por ahora los pasos opcionales')}</T>
+            <T className="text-[13px] text-muted">{pick('Hide the optional steps for now', 'Oculta por ahora los pasos opcionales')}</T>
           </View>
           <Switch isSelected={essentialsOnly} onSelectedChange={setEssentialsOnly} accessibilityLabel={pick('Only the essentials', 'Solo lo esencial')} />
         </View>

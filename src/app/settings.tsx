@@ -62,7 +62,7 @@ export default function SettingsScreen() {
         <T weight="semibold" className="text-[17px] text-accent">
           {pick('My details', 'Mis datos')}
         </T>
-        <T className="text-[12px] text-muted">{pick('Used to prepare your copy sheets for official forms.', 'Los usamos para preparar tus hojas para copiar en los formularios oficiales.')}</T>
+        <T className="text-[13px] text-muted">{pick('Used to prepare your copy sheets for official forms.', 'Los usamos para preparar tus hojas para copiar en los formularios oficiales.')}</T>
         <Field label={pick('Name', 'Nombre')} value={profile.name} onChangeText={(name) => updateProfile({ name })} />
         <Field label={pick('Coming from', 'Vienes de')} value={profile.origin} onChangeText={(origin) => updateProfile({ origin })} />
         <Field label={pick('Date of birth', 'Fecha de nacimiento')} value={profile.birthDate} onChangeText={(birthDate) => updateProfile({ birthDate })} placeholder={pick('DD/MM/YYYY', 'DD/MM/AAAA')} />
@@ -78,7 +78,7 @@ export default function SettingsScreen() {
           {COUNTRY_LIST.map((c) => (
             <OptionRow key={c.id} label={countryName(c.id as CountryID)} selected={profile.country === c.id} onPress={() => updateProfile({ country: c.id as CountryID, city: c.cities[0] })} />
           ))}
-          <T weight="medium" className="text-[13px] text-muted">
+          <T weight="medium" className="text-[14px] text-muted">
             {pick('City', 'Ciudad')}
           </T>
           <View className="flex-row flex-wrap gap-2">

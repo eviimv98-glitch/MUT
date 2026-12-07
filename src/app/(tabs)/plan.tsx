@@ -41,12 +41,12 @@ export default function PlanScreen() {
         <HeroCard art="plan">
           <View className="flex-row items-center gap-2">
             <IconCircle name="calendar-outline" size="sm" />
-            <T className="text-[13px] text-muted">{pick('Next milestone', 'Próximo hito')}</T>
+            <T className="text-[14px] text-muted">{pick('Next milestone', 'Próximo hito')}</T>
           </View>
           <T weight="bold" className="text-[21px] leading-[26px]" numberOfLines={3}>
             {milestone.title}
           </T>
-          <T className="text-[13px] text-muted leading-[18px]" numberOfLines={3}>
+          <T className="text-[14px] text-muted leading-[18px]" numberOfLines={3}>
             {milestone.sub}
           </T>
           <PillButton label={pick('See checklist', 'Ver lista')} arrow onPress={() => router.push(`/task/${milestone.id}`)} />

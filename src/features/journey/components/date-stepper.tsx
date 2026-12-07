@@ -23,7 +23,7 @@ export function DateStepper({ value, onChange }: DateStepperProps) {
         <T weight="bold" className="text-[26px] text-accent">
           {formatDate(value)}
         </T>
-        <T className="text-[13px] text-muted">{label(value)}</T>
+        <T className="text-[14px] text-muted">{label(value)}</T>
       </View>
       <View className="flex-row justify-center gap-2">
         <PillButton label={pick('−1 week', '−1 semana')} tone="sage" size="sm" onPress={() => onChange(addDays(value, -7))} />

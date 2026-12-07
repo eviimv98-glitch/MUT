@@ -85,7 +85,7 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
         <T weight="semibold" className="text-[15px] text-accent">
           {justDone ? pick('You did something important today.', 'Hoy hiciste algo importante.') : pick('Done', 'Hecho')}
         </T>
-        <T className="text-[12px] text-muted">{pick('Completed on', 'Completado el')} {formatDate(doneOn)}</T>
+        <T className="text-[13px] text-muted">{pick('Completed on', 'Completado el')} {formatDate(doneOn)}</T>
       </Animated.View>
       <Pressable
         onPress={() => {
@@ -95,7 +95,7 @@ export function DoneButton({ doneOn, onToggle }: DoneButtonProps) {
         accessibilityRole="button"
         accessibilityLabel={pick('Undo, mark as not done', 'Deshacer, marcar como pendiente')}>
         <View className="h-9 px-3 rounded-full items-center justify-center">
-          <T weight="medium" className="text-[13px] text-accent underline">
+          <T weight="medium" className="text-[14px] text-accent underline">
             {pick('Undo', 'Deshacer')}
           </T>
         </View>

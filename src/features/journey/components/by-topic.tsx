@@ -27,7 +27,7 @@ export function ByTopic() {
               <T weight="semibold" className="text-[15px]">
                 {topicLabel(topic.id)}
               </T>
-              <T className="text-[11px] text-muted">
+              <T className="text-[12px] text-muted">
                 {pick(`${items.filter((t) => done[t.id]).length} of ${items.length} done`, `${items.filter((t) => done[t.id]).length} de ${items.length} hechos`)}
               </T>
             </View>

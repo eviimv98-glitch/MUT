@@ -28,7 +28,7 @@ export function Avatar({ avatar, name, size = 'md' }: AvatarProps) {
     .toUpperCase();
   return (
     <View className={cn('rounded-full items-center justify-center', dim, avatar === 'you' ? 'bg-accent' : 'bg-sage')}>
-      <T weight="semibold" className={cn('text-[13px]', avatar === 'you' ? 'text-accent-foreground' : 'text-accent')}>
+      <T weight="semibold" className={cn('text-[14px]', avatar === 'you' ? 'text-accent-foreground' : 'text-accent')}>
         {initials}
       </T>
     </View>

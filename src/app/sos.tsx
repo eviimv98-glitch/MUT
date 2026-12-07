@@ -49,7 +49,7 @@ export default function SosScreen() {
             <T weight="bold" className="text-[17px] text-accent-foreground">
               {pick('Call 112', 'Llamar al 112')}
             </T>
-            <T className="text-[11px] text-accent-foreground/85">{pick('Emergency: police, ambulance, fire. Anywhere in the EU.', 'Emergencias: policía, ambulancia, bomberos. En toda la UE.')}</T>
+            <T className="text-[12px] text-accent-foreground/85">{pick('Emergency: police, ambulance, fire. Anywhere in the EU.', 'Emergencias: policía, ambulancia, bomberos. En toda la UE.')}</T>
           </View>
         </View>
       </Pressable>
@@ -73,7 +73,7 @@ export default function SosScreen() {
           {pick('People you trust', 'Personas de confianza')}
         </T>
         {contacts.length === 0 && !adding ? (
-          <T className="text-[13px] text-muted">{pick('Add someone you can call when things feel heavy: a friend, family or a volunteer.', 'Añade a alguien a quien llamar cuando todo pese: una amistad, tu familia o una persona voluntaria.')}</T>
+          <T className="text-[14px] text-muted">{pick('Add someone you can call when things feel heavy: a friend, family or a volunteer.', 'Añade a alguien a quien llamar cuando todo pese: una amistad, tu familia o una persona voluntaria.')}</T>
         ) : null}
         {contacts.length > 0 ? (
           <Card list>
@@ -84,7 +84,7 @@ export default function SosScreen() {
                   <T weight="medium" className="text-[14px]">
                     {c.name}
                   </T>
-                  <T className="text-[12px] text-muted">{c.phone}</T>
+                  <T className="text-[13px] text-muted">{c.phone}</T>
                 </View>
                 <Pressable onPress={() => call(c.phone)} accessibilityLabel={pick(`Call ${c.name}`, `Llamar a ${c.name}`)}>
                   <View className="w-9 h-9 rounded-full bg-accent items-center justify-center">
@@ -138,7 +138,7 @@ function SosRow({ icon, title, sub, onPress }: { icon: keyof typeof Ionicons.gly
           <T weight="medium" className="text-[15px]">
             {title}
           </T>
-          <T className="text-[12px] text-muted">{sub}</T>
+          <T className="text-[13px] text-muted">{sub}</T>
         </View>
         <Ionicons name="call-outline" size={17} color={Palette.teal} />
       </View>

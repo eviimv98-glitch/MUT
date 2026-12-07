@@ -23,10 +23,10 @@ export function PersonCard({ person, full }: PersonCardProps) {
       <View className="flex-row items-center gap-2.5">
         <Avatar avatar={person.author.avatar} name={person.author.name} size={full ? 'md' : 'sm'} />
         <View className="flex-1">
-          <T weight="medium" className="text-[13px]" numberOfLines={1}>
+          <T weight="medium" className="text-[14px]" numberOfLines={1}>
             {person.author.name}
           </T>
-          <T className="text-[11px] text-muted">{roleLabel(person.author.role)}</T>
+          <T className="text-[12px] text-muted">{roleLabel(person.author.role)}</T>
         </View>
         <Pressable
           onPress={() => {
@@ -42,11 +42,11 @@ export function PersonCard({ person, full }: PersonCardProps) {
       </View>
       {full ? (
         <View className="gap-1">
-          <T className="text-[13px] leading-[18px]">{personBio(person.id, person.bio)}</T>
-          <T className="text-[11px] text-muted">{pick('Speaks', 'Habla')} {person.languages.map(tongueLabel).join(', ')}</T>
+          <T className="text-[14px] leading-[18px]">{personBio(person.id, person.bio)}</T>
+          <T className="text-[12px] text-muted">{pick('Speaks', 'Habla')} {person.languages.map(tongueLabel).join(', ')}</T>
         </View>
       ) : null}
-      <T className="text-[11px] text-muted">{person.shared} {pick('shared interests', 'intereses en común')}</T>
+      <T className="text-[12px] text-muted">{person.shared} {pick('shared interests', 'intereses en común')}</T>
     </Card>
   );
 }

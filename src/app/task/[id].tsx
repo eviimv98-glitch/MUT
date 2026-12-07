@@ -93,7 +93,7 @@ export default function TaskScreen() {
           <Pressable onPress={readAloud} accessibilityRole="button" accessibilityLabel={speaking ? pick('Stop reading', 'Dejar de leer') : pick('Read aloud', 'Leer en voz alta')}>
             <View className="h-9 px-3 rounded-full bg-sage flex-row items-center gap-1.5">
               <Ionicons name={speaking ? 'stop' : 'volume-medium-outline'} size={15} color={Palette.teal} />
-              <T weight="medium" className="text-[12px] text-accent">
+              <T weight="medium" className="text-[13px] text-accent">
                 {speaking ? pick('Stop', 'Parar') : pick('Read aloud', 'Leer en voz alta')}
               </T>
             </View>
@@ -105,13 +105,13 @@ export default function TaskScreen() {
         <View className="flex-row items-center gap-2">
           <IconCircle name={task.icon.ion as keyof typeof Ionicons.glyphMap} size="sm" tone={doneOn ? 'teal' : 'sage'} />
           <View className="px-2.5 h-6 rounded-full bg-sage items-center justify-center">
-            <T weight="medium" className="text-[11px]">
+            <T weight="medium" className="text-[12px]">
               {doneOn ? pick('Done', 'Hecho') : relativeLabel(task.due)}
             </T>
           </View>
           {task.essential ? (
             <View className="px-2.5 h-6 rounded-full bg-warm items-center justify-center">
-              <T weight="medium" className="text-[11px]">
+              <T weight="medium" className="text-[12px]">
                 {pick('Essential', 'Esencial')}
               </T>
             </View>
@@ -120,7 +120,7 @@ export default function TaskScreen() {
         <T weight="bold" className="text-[24px] leading-[30px] text-accent" accessibilityRole="header">
           {task.title}
         </T>
-        {task.localName ? <T className="text-[13px] text-muted">{pick('Locally called', 'Allí se llama')} “{task.localName}”</T> : null}
+        {task.localName ? <T className="text-[14px] text-muted">{pick('Locally called', 'Allí se llama')} “{task.localName}”</T> : null}
         <T className="text-[14px] leading-[20px]">{task.why}</T>
       </View>
 
@@ -156,13 +156,13 @@ export default function TaskScreen() {
             <T weight="semibold" className="text-[17px] text-accent">
               {pick('One step at a time', 'Paso a paso')}
             </T>
-            <T className="text-[12px] text-muted">
+            <T className="text-[13px] text-muted">
               {step + 1} {pick('of', 'de')} {task.steps.length}
             </T>
           </View>
           <Card>
             <Animated.View key={step} entering={fadeIn} className="gap-2 min-h-16">
-              <T weight="medium" className="text-[12px] text-muted">
+              <T weight="medium" className="text-[13px] text-muted">
                 {pick('Step', 'Paso')} {step + 1}
               </T>
               <T className="text-[15px] leading-[21px]">{task.steps[step]}</T>
@@ -184,20 +184,20 @@ export default function TaskScreen() {
         <View className="flex-row items-center gap-3">
           <IconCircle name="cash-outline" size="sm" />
           <View className="flex-1">
-            <T weight="medium" className="text-[13px]">
+            <T weight="medium" className="text-[14px]">
               {pick('Cost', 'Coste')}
             </T>
-            <T className="text-[12px] text-muted">{task.cost}</T>
+            <T className="text-[13px] text-muted">{task.cost}</T>
           </View>
         </View>
         {task.noAppointment ? (
           <View className="flex-row gap-3">
             <IconCircle name="time-outline" size="sm" tone="warm" />
             <View className="flex-1 gap-0.5">
-              <T weight="medium" className="text-[13px]">
+              <T weight="medium" className="text-[14px]">
                 {pick('No appointment available?', '¿No hay citas disponibles?')}
               </T>
-              <T className="text-[12px] leading-[17px] text-muted">{task.noAppointment}</T>
+              <T className="text-[13px] leading-[17px] text-muted">{task.noAppointment}</T>
             </View>
           </View>
         ) : null}
@@ -218,10 +218,10 @@ export default function TaskScreen() {
         <Pressable onPress={report} accessibilityRole="button">
           <View className="flex-row items-center gap-1.5 h-9">
             <Ionicons name="flag-outline" size={14} color={Palette.muted} />
-            <T className="text-[12px] text-muted underline">{pick('This is not correct', 'Esto no es correcto')}</T>
+            <T className="text-[13px] text-muted underline">{pick('This is not correct', 'Esto no es correcto')}</T>
           </View>
         </Pressable>
-        <T className="text-[11px] text-muted text-center leading-[15px]">
+        <T className="text-[12px] text-muted text-center leading-[15px]">
           {pick('This guide is orientative. Rules change, so always confirm with the official office.', 'Esta guía es orientativa. Las normas cambian: confirma siempre con la oficina oficial.')}
         </T>
       </View>

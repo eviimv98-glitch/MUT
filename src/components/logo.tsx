@@ -1,26 +1,28 @@
 import { View } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
 
+import { Image } from '@/components/image';
 import { T } from '@/components/text';
-import { Palette } from '@/constants/theme';
-import { cn } from '@/lib/cn';
 
-type LogoProps = { size?: 'sm' | 'lg' };
+const MARK = require('../../assets/art/mut-logo.png');
+const ICON = require('../../assets/art/mut-icon.png');
 
-/** MUT's mark: a green circle with a white route rising to a small pink destination dot, beside the wordmark. */
-export function Logo({ size = 'sm' }: LogoProps) {
-  const mark = size === 'lg' ? 48 : 28;
+/** MUT's own mark (the green "m" route with the pink dot and paper plane) beside the wordmark. */
+export function Logo() {
   return (
-    <View className={cn('flex-row items-center', size === 'lg' ? 'gap-3' : 'gap-2')} accessibilityRole="image" accessibilityLabel="MUT">
-      <Svg width={mark} height={mark} viewBox="0 0 48 48">
-        <Circle cx="24" cy="24" r="24" fill={Palette.teal} />
-        <Path d="M12 34 C 18 34, 20 24, 26 22 S 32 15, 34 14" stroke={Palette.white} strokeWidth={3.2} strokeLinecap="round" fill="none" />
-        <Circle cx="12" cy="34" r="3" fill={Palette.sage} />
-        <Circle cx="35" cy="13.5" r="4.2" fill={Palette.warm} />
-      </Svg>
-      <T weight="bold" className={cn('text-accent tracking-widest', size === 'lg' ? 'text-[36px]' : 'text-[17px]')}>
+    <View className="flex-row items-center gap-2.5" accessibilityRole="image" accessibilityLabel="MUT">
+      <Image source={MARK} className="w-[57px] h-6" contentFit="contain" />
+      <T weight="bold" className="text-[18px] text-accent tracking-widest">
         MUT
       </T>
+    </View>
+  );
+}
+
+/** The app icon as a rounded tile, for the welcome screens. */
+export function LogoTile({ size }: { size: number }) {
+  return (
+    <View className="rounded-3xl overflow-hidden border border-border shadow-sm" style={{ width: size, height: size }}>
+      <Image source={ICON} className="w-full h-full" contentFit="cover" accessibilityLabel="MUT" />
     </View>
   );
 }

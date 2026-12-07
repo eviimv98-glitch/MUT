@@ -30,19 +30,19 @@ export function PostCard({ post, compact }: PostCardProps) {
           <Avatar avatar={post.author.avatar} name={post.author.name} size="sm" />
           <View className="flex-1">
             <View className="flex-row items-center gap-1">
-              <T weight="medium" className="text-[13px]" numberOfLines={1}>
+              <T weight="medium" className="text-[14px]" numberOfLines={1}>
                 {post.author.name}
               </T>
               {post.author.verified ? <Ionicons name="checkmark-circle" size={12} color={Palette.teal} /> : null}
             </View>
-            <T className="text-[11px] text-muted">{timeAgo(post.createdAt)}</T>
+            <T className="text-[12px] text-muted">{timeAgo(post.createdAt)}</T>
           </View>
         </View>
         <View className="gap-1">
           <T weight="semibold" className="text-[15px] leading-[20px] text-accent" numberOfLines={compact ? 2 : undefined}>
             {fillCity(postTitle(post.id, post.title), city)}
           </T>
-          <T className="text-[12px] leading-[17px] text-muted" numberOfLines={compact ? 3 : undefined}>
+          <T className="text-[13px] leading-[17px] text-muted" numberOfLines={compact ? 3 : undefined}>
             {fillCity(postBody(post.id, post.body), city)}
           </T>
         </View>
@@ -54,12 +54,12 @@ export function PostCard({ post, compact }: PostCardProps) {
             accessibilityState={{ selected: liked }}>
             <View className="flex-row items-center gap-1.5 h-8">
               <Ionicons name={liked ? 'heart' : 'heart-outline'} size={17} color={liked ? Palette.rose : Palette.teal} />
-              <T className="text-[12px]">{post.likes + (liked ? 1 : 0)}</T>
+              <T className="text-[13px]">{post.likes + (liked ? 1 : 0)}</T>
             </View>
           </Pressable>
           <View className="flex-row items-center gap-1.5 h-8">
             <Ionicons name="chatbubble-outline" size={16} color={Palette.teal} />
-            <T className="text-[12px]">{comments}</T>
+            <T className="text-[13px]">{comments}</T>
           </View>
         </View>
       </Card>

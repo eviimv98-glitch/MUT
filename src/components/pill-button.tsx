@@ -27,7 +27,7 @@ const TONES = {
 const SIZES = {
   lg: { box: 'h-12 px-6', text: 'text-[15px]', icon: 17 },
   md: { box: 'h-10 px-5', text: 'text-[14px]', icon: 15 },
-  sm: { box: 'h-8 px-3.5', text: 'text-[12px]', icon: 13 },
+  sm: { box: 'h-8 px-3.5', text: 'text-[13px]', icon: 13 },
 };
 
 /** The rounded teal "View details →" pill from the designs. */
