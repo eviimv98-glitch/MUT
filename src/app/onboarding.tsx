@@ -160,7 +160,7 @@ export default function OnboardingScreen() {
         </View>
       </View>
 
-      <Animated.View key={step} entering={fadeIn} className="gap-4 flex-1">
+      <Animated.View key={step} entering={fadeIn} className={cn('gap-4', step === 'name' || step === 'origin' ? null : 'flex-1')}>
         {step === 'name' ? (
           <>
             <Title text={o.nameTitle} sub={o.nameSub} />
