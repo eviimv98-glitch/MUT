@@ -2,7 +2,7 @@ import { useSegments } from 'expo-router';
 import { View } from 'react-native';
 
 // Sheets sit below the status bar, so they keep the dimmed backdrop above them.
-const SHEETS = ['sos', 'arrival-date', 'new-post', 'info'];
+const SHEETS = ['sos', 'arrival-date', 'info'];
 
 /** A solid strip behind the clock, so scrolled content never runs under the status bar. */
 export function StatusBarBackdrop() {

@@ -10,7 +10,7 @@ import { TaskCard } from '@/features/journey/components/task-card';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { PHASES } from '@/features/journey/utils/plan-data';
 import { allTasks, currentPhase, phaseStatus, phaseTitle, type PhaseStatus } from '@/features/journey/utils/schedule';
-import { fadeIn, reflow } from '@/lib/motion';
+import { itemIn, itemReflow } from '@/lib/motion';
 import { getT } from '@/lib/i18n/strings';
 
 function Node({ status }: { status: PhaseStatus }) {
@@ -49,7 +49,7 @@ export function Timeline() {
         const shown = expanded ? phaseTasks : preview ? [preview] : [];
         const doneCount = phaseTasks.filter((t) => done[t.id]).length;
         return (
-          <Animated.View key={phase.id} layout={reflow} className="gap-2 pb-3">
+          <Animated.View key={phase.id} layout={itemReflow} className="gap-2 pb-3">
             <Pressable
               onPress={() => setOpen((o) => (o.includes(phase.id) ? o.filter((p) => p !== phase.id) : [...o, phase.id]))}
               accessibilityRole="button"
@@ -68,7 +68,7 @@ export function Timeline() {
             </Pressable>
             <View className="pl-9 gap-2">
               {shown.map((t) => (
-                <Animated.View key={t.id} entering={fadeIn} layout={reflow}>
+                <Animated.View key={t.id} entering={itemIn} layout={itemReflow}>
                   <TaskCard task={t} done={!!done[t.id]} />
                 </Animated.View>
               ))}

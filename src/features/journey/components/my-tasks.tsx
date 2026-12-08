@@ -8,7 +8,7 @@ import { TaskCard } from '@/features/journey/components/task-card';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { formatShort, relativeLabel } from '@/features/journey/utils/dates';
 import { allTasks } from '@/features/journey/utils/schedule';
-import { fadeIn, fadeOut, reflow } from '@/lib/motion';
+import { itemIn, itemOut, itemReflow } from '@/lib/motion';
 import { getT } from '@/lib/i18n/strings';
 
 export function MyTasks() {
@@ -39,7 +39,7 @@ export function MyTasks() {
           {getT().plan.toDo} · {open.length}
         </T>
         {open.map((t) => (
-          <Animated.View key={t.id} entering={fadeIn} exiting={fadeOut} layout={reflow}>
+          <Animated.View key={t.id} entering={itemIn} exiting={itemOut} layout={itemReflow}>
             <TaskCard task={t} done={false} badge={relativeLabel(t.due)} />
           </Animated.View>
         ))}
@@ -51,7 +51,7 @@ export function MyTasks() {
             {getT().plan.done} · {finished.length}
           </T>
           {finished.map((t) => (
-            <Animated.View key={t.id} entering={fadeIn} exiting={fadeOut} layout={reflow}>
+            <Animated.View key={t.id} entering={itemIn} exiting={itemOut} layout={itemReflow}>
               <TaskCard task={t} done badge={formatShort(done[t.id])} />
             </Animated.View>
           ))}

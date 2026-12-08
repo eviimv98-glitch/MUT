@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { Easing, FadeIn, FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 
 /**
@@ -57,6 +58,16 @@ export const fadeOut = FadeOut.duration(durations.fast).easing(easings.exit);
 
 /** Layout preset for the rows that shift when a list adds/removes/reorders. */
 export const reflow = LinearTransition.duration(durations.gentle);
+
+/**
+ * Per-row list motion. On Android every row in a long list animating its own entrance and
+ * layout is what makes scrolling stutter, so rows there appear instantly; whole sections
+ * (a filter result, a step) still fade with `fadeIn`.
+ */
+const ROW_MOTION = Platform.OS !== 'android';
+export const itemIn = ROW_MOTION ? fadeIn : undefined;
+export const itemOut = ROW_MOTION ? fadeOut : undefined;
+export const itemReflow = ROW_MOTION ? reflow : undefined;
 
 /**
  * Staged entrance for a screen's PRIMARY list/grid. Semantics: REVEAL-ONCE ON

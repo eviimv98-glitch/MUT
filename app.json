@@ -1,15 +1,17 @@
 {
   "expo": {
     "name": "MUT",
-    "slug": "expo-base",
+    "slug": "mut",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "expobase",
+    "scheme": "mut",
     "userInterfaceStyle": "automatic",
-    "ios": {},
+    "ios": {
+      "bundleIdentifier": "com.mutapp.mut"
+    },
     "android": {
-      "package": "app.newly.preview",
+      "package": "com.mutapp.mut",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
@@ -82,7 +84,9 @@
       "revenueCatApiKeyIos": "",
       "revenueCatApiKeyAndroid": "",
       "revenueCatTestApiKey": "test_yzlzACWXTJZDgenizEBZRepqwGR",
-      "revenueCatEntitlementId": "mut_premium"
+      "revenueCatEntitlementId": "mut_premium",
+      "privacyUrl": "",
+      "termsUrl": ""
     }
   }
 }

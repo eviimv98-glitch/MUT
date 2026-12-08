@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Share, View } from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { BackHeader } from '@/components/back-header';
@@ -12,6 +13,7 @@ import { PillButton } from '@/components/pill-button';
 import { ScreenHeader } from '@/components/screen-header';
 import { T } from '@/components/text';
 import { SubscriptionCard } from '@/features/paywall/components/subscription-card';
+import { privacyURL, termsURL } from '@/features/paywall/utils/legal-links';
 import { useCommunityStore } from '@/features/community/store/community-store';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import type { CountryID } from '@/features/journey/types/journey';
@@ -23,9 +25,10 @@ import { type Lang, LANGS, useLang, useLangStore } from '@/lib/i18n/lang-store';
 import { getT } from '@/lib/i18n/strings';
 
 export default function SettingsScreen() {
-  const journey = useJourneyStore();
+  const profile = useJourneyStore((s) => s.profile);
+  const updateProfile = useJourneyStore((s) => s.updateProfile);
   const resetCommunity = useCommunityStore((s) => s.resetCommunity);
-  const { profile, updateProfile } = journey;
+  const privacy = privacyURL();
   const [showPlace, setShowPlace] = useState(false);
   const lang = useLang();
   const chooseLang = (id: Lang) => {
@@ -44,7 +47,7 @@ export default function SettingsScreen() {
       message: getT().settings.yourPlanProgressContacts,
       confirmLabel: getT().settings.deleteEverything,
       onConfirm: () => {
-        journey.resetAll();
+        useJourneyStore.getState().resetAll();
         resetCommunity();
         router.replace('/onboarding');
         useLangStore.setState({ lang: null });
@@ -102,6 +105,10 @@ export default function SettingsScreen() {
       <Card list>
         <NavRow icon="information-circle-outline" title={getT().settings.whoWeAre} onPress={() => router.push({ pathname: '/info', params: { topic: 'about' } })} />
         <NavRow icon="lock-closed-outline" title={getT().settings.weDoNotSell} onPress={() => router.push({ pathname: '/info', params: { topic: 'privacy' } })} />
+        {privacy ? (
+          <NavRow icon="shield-checkmark-outline" title={getT().paywall.privacyPolicy} onPress={() => WebBrowser.openBrowserAsync(privacy)} />
+        ) : null}
+        <NavRow icon="document-text-outline" title={getT().paywall.terms} onPress={() => WebBrowser.openBrowserAsync(termsURL())} />
         <NavRow icon="download-outline" title={getT().settings.exportMyData} sub={getT().settings.shareACopyOf} onPress={exportData} />
       </Card>
 

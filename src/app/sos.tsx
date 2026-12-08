@@ -17,7 +17,7 @@ import { Palette } from '@/constants/theme';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { COUNTRIES, cityName, countryName } from '@/features/journey/utils/countries';
 import { confirmDelete } from '@/lib/confirm';
-import { fadeIn, fadeOut, reflow } from '@/lib/motion';
+import { itemIn, itemOut, itemReflow } from '@/lib/motion';
 import { getT } from '@/lib/i18n/strings';
 
 const call = (n: string) => Linking.openURL(`tel:${n.replace(/\s/g, '')}`);
@@ -78,7 +78,7 @@ export default function SosScreen() {
         {contacts.length > 0 ? (
           <Card list>
             {contacts.map((c) => (
-              <Animated.View key={c.id} entering={fadeIn} exiting={fadeOut} layout={reflow} className="flex-row items-center gap-3 py-3">
+              <Animated.View key={c.id} entering={itemIn} exiting={itemOut} layout={itemReflow} className="flex-row items-center gap-3 py-3">
                 <IconCircle name="person-outline" size="sm" />
                 <View className="flex-1">
                   <T weight="medium" className="text-[14px]">

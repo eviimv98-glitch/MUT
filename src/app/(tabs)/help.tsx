@@ -112,7 +112,7 @@ export default function HelpScreen() {
             icon="chatbubbles-outline"
             title={getT().help.communitySupport}
             sub={getT().help.askQuestionsAndShare}
-            onPress={() => router.push("/discussions")}
+            onPress={() => router.push("/community")}
           />
         </Card>
       </View>

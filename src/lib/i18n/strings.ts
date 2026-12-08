@@ -8,7 +8,6 @@ import { uk } from '@/lib/i18n/locales/uk';
 import { assistant } from '@/lib/i18n/sections/assistant';
 import { common } from '@/lib/i18n/sections/common';
 import { community } from '@/lib/i18n/sections/community';
-import { communityContent } from '@/lib/i18n/sections/community-content';
 import { doctors } from '@/lib/i18n/sections/doctors';
 import { help } from '@/lib/i18n/sections/help';
 import { home } from '@/lib/i18n/sections/home';
@@ -48,7 +47,6 @@ const SECTIONS = {
   places,
   planContent,
   resourcesContent,
-  communityContent,
   assistant,
   paywall,
 };
@@ -72,25 +70,26 @@ function withFallback(locale: Locale): Strings {
   return out as Strings;
 }
 
-const DICTS: Record<Lang, Strings> = {
-  en: EN,
-  es: build('es'),
-  fr: withFallback(fr),
-  pt: withFallback(pt),
-  ar: withFallback(ar),
-  uk: withFallback(uk),
-  ro: withFallback(ro),
-  ru: withFallback(ru),
-};
+const LOCALES: Record<Exclude<Lang, 'en' | 'es'>, Locale> = { fr, pt, ar, uk, ro, ru };
+const DICTS: Partial<Record<Lang, Strings>> = { en: EN };
+
+/** Builds a language's dictionary the first time it is used, so launch only pays for one. */
+function dict(lang: Lang): Strings {
+  const cached = DICTS[lang];
+  if (cached) return cached;
+  const built = lang === 'es' ? build('es') : lang === 'en' ? EN : withFallback(LOCALES[lang]);
+  DICTS[lang] = built;
+  return built;
+}
 
 /** UI strings in the chosen language: `const t = useT(); t.home.title`. */
 export function useT(): Strings {
-  return DICTS[useLang()];
+  return dict(useLang());
 }
 
 /** The same strings outside React (utils). */
 export function getT(): Strings {
-  return DICTS[getLang()];
+  return dict(getLang());
 }
 
 /** A language name ("German") in the chosen language. */

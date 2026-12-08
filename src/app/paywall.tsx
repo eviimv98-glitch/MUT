@@ -16,12 +16,10 @@ import { T } from "@/components/text";
 import { Palette } from "@/constants/theme";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { PlanOption } from "@/features/paywall/components/plan-option";
+import { privacyURL, termsURL } from "@/features/paywall/utils/legal-links";
 import { chargeDate } from "@/features/paywall/utils/plan-prices";
 import { useLang } from "@/lib/i18n/lang-store";
 import { useT } from "@/lib/i18n/strings";
-
-const EULA =
-  "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
 const FALLBACK = { monthly: 9.99, annual: 95.88 };
 
@@ -33,6 +31,7 @@ function money(value: number, currency: string, lang: string): string {
 
 export default function PaywallScreen() {
   const p = useT().paywall;
+  const privacy = privacyURL();
   const lang = useLang();
   const sub = useSubscription();
   const { from } = useLocalSearchParams<{ from?: string }>();
@@ -150,6 +149,34 @@ export default function PaywallScreen() {
           ))}
         </Card>
 
+        <Card>
+          <View className="flex-row items-center justify-between gap-3">
+            <T weight="semibold" className="flex-1 text-[17px]">
+              {p.soonTitle}
+            </T>
+            <View className="rounded-full bg-rose-soft px-3 py-1">
+              <T weight="semibold" className="text-[12px] text-rose">
+                {p.comingSoon}
+              </T>
+            </View>
+          </View>
+          {p.soonFeatures.map((f) => (
+            <View key={f.title} className="flex-row items-center gap-3 opacity-80">
+              <IconCircle
+                name={f.icon as keyof typeof Ionicons.glyphMap}
+                size="sm"
+                tone="rose"
+              />
+              <View className="flex-1">
+                <T weight="semibold" className="text-[15px]">
+                  {f.title}
+                </T>
+                <T className="text-[13px] leading-[17px] text-muted">{f.sub}</T>
+              </View>
+            </View>
+          ))}
+        </Card>
+
         <View className="gap-3">
           <PlanOption
             selected={plan === "annual"}
@@ -189,23 +216,23 @@ export default function PaywallScreen() {
             </T>
           </Pressable>
           <Pressable
-            onPress={() => WebBrowser.openBrowserAsync(EULA)}
+            onPress={() => WebBrowser.openBrowserAsync(termsURL())}
             accessibilityRole="link"
           >
             <T weight="medium" className="text-[13px] text-accent underline">
               {p.terms}
             </T>
           </Pressable>
-          <Pressable
-            onPress={() =>
-              router.push({ pathname: "/info", params: { topic: "privacy" } })
-            }
-            accessibilityRole="link"
-          >
-            <T weight="medium" className="text-[13px] text-accent underline">
-              {p.privacy}
-            </T>
-          </Pressable>
+          {privacy ? (
+            <Pressable
+              onPress={() => WebBrowser.openBrowserAsync(privacy)}
+              accessibilityRole="link"
+            >
+              <T weight="medium" className="text-[13px] text-accent underline">
+                {p.privacyPolicy}
+              </T>
+            </Pressable>
+          ) : null}
         </View>
       </ScrollView>
 

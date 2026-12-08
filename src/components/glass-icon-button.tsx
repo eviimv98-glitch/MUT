@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { useThemeColor } from 'heroui-native';
 import type { ComponentProps } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { Pressable } from '@/components/pressable';
 
@@ -33,7 +33,7 @@ export function GlassIconButton({ icon, onPress, accessibilityLabel, size = 20 }
 
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress}>
-      {isLiquidGlassAvailable() ? (
+      {Platform.OS === 'ios' && isLiquidGlassAvailable() ? (
         <GlassView style={styles.circle} glassEffectStyle="regular" isInteractive>
           {inner}
         </GlassView>

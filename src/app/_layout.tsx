@@ -107,7 +107,6 @@ export default function RootLayout() {
                 <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
                 <Stack.Screen name="sos" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="arrival-date" options={{ presentation: 'modal' }} />
-                <Stack.Screen name="new-post" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="info" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="paywall" options={{ gestureEnabled: false, animation: 'fade' }} />
               </Stack>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -31,7 +31,22 @@ type ParallaxHeroProps = {
  *     {...the padded detail content...}
  *   </ParallaxHero>
  */
-export function ParallaxHero({ hero, heroHeight = 320, children }: ParallaxHeroProps) {
+export function ParallaxHero(props: ParallaxHeroProps) {
+  // Android: a still hero with no per-frame scroll work, so scrolling stays smooth.
+  if (Platform.OS === 'android') return <StillHero {...props} />;
+  return <MovingHero {...props} />;
+}
+
+function StillHero({ hero, heroHeight = 320, children }: ParallaxHeroProps) {
+  return (
+    <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={{ height: heroHeight, overflow: 'hidden' }}>{hero}</View>
+      <View className="bg-background">{children}</View>
+    </ScrollView>
+  );
+}
+
+function MovingHero({ hero, heroHeight = 320, children }: ParallaxHeroProps) {
   const y = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {
     y.set(e.contentOffset.y);
