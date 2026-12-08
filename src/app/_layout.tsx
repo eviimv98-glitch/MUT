@@ -1,3 +1,4 @@
+import { StatusBarBackdrop } from '@/components/status-bar-backdrop';
 import '@/global.css';
 
 import Constants from 'expo-constants';
@@ -110,6 +111,7 @@ export default function RootLayout() {
                 <Stack.Screen name="info" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="paywall" options={{ gestureEnabled: false, animation: 'fade' }} />
               </Stack>
+              <StatusBarBackdrop />
             </ThemeSwitchHost>
           </ThemeProvider>
           </SubscriptionProvider>
