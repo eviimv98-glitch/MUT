@@ -81,8 +81,8 @@
     "extra": {
       "revenueCatApiKeyIos": "",
       "revenueCatApiKeyAndroid": "",
-      "revenueCatTestApiKey": "",
-      "revenueCatEntitlementId": "pro"
+      "revenueCatTestApiKey": "test_yzlzACWXTJZDgenizEBZRepqwGR",
+      "revenueCatEntitlementId": "mut_premium"
     }
   }
 }
