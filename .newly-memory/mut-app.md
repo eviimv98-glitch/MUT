@@ -16,5 +16,9 @@ Languages: en, es, fr, pt, ar (right-to-left), uk, ro, ru. First launch uses the
 
 Also built (Dec 2026): an AI assistant chat (text, voice input, read-aloud, photo of an official letter explained; photos not stored; SOS on emergencies) via Newly Backend route /assistant/reply on the owner's Newly credits; a RevenueCat paywall after onboarding (monthly 9,99 €, annual 95,88 € "most chosen", 14-day trial) and a "Mi suscripción" section in Settings. SOS/emergency numbers stay free. react-native-purchases is pinned to 11.1.1 (12.1.0's iOS pod isn't available to the build server).
 
-**Why:** local-first plan data: community seeded on the device, no user accounts.
+Community (Dec 8 2026, user's request): ALL sample posts, people and avatars were removed. The Comunidad tab is a "Muy pronto en MUT Premium" screen (forums + friendship-only meetups in your city, "Avísame cuando esté lista" toggle). The people, discussions, discussion and new-post routes redirect to /community. The paywall lists community separately as "Próximamente", never as included. Nowhere may the copy say community is available yet.
+
+Identity: bundle id and package com.mutapp.mut, slug and scheme "mut". app.json extra has privacyUrl and termsUrl, both empty for now. Terms falls back to Apple's standard EULA, and the privacy link is hidden while privacyUrl is empty (paywall + Settings, via src/features/paywall/utils/legal-links.ts). Android performance: per-row list entering animations are off on Android (ROW_MOTION in src/lib/motion.ts), there is no glass/parallax on Android, and translations are built lazily per language.
+
+**Why:** local-first plan data, no user accounts; community postponed until it can be done for real and safely.
 **How to apply:** new UI copy goes into every locale file (root Stack remounts on language change); stored values stay English keys and are translated for display. Ask before adding accounts or a shared community.
