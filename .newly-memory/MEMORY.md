@@ -1,3 +1,2 @@
 - [MUT app](mut-app.md): what MUT is, the look, 8 languages + RTL, assistant, paywall, local-first scope
 - [Housing, health & official links](housing-health-links.md): where real portal/doctor/form links live and caveats
-- [Pending: job offers](pending-jobs-feature.md): next task queued by the user — jobs section like housing

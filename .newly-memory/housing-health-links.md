@@ -13,3 +13,6 @@ Housing search (/housing, filters saved), doctors & psychologists (/doctors) and
 **Why:** the user wants real outside links (portals, Doctolib/Doctoralia/Zorgkaart, official forms like EX-15/EX-17) so moving abroad is as easy as possible.
 
 **How to apply:** add new cities/countries to the SLUG map and TASKS there. Idealista, Leboncoin, ImmoScout24 and Pararius block bots, so they can't be checked with curl but are real. Doctolib's German psychologist slug didn't work, so therapie.de is used instead. The user wants an outside review ("Claude") before publishing; the app has no public web link, only the project source download, TestFlight, or the store readiness check.
+
+
+Jobs (built Dec 2026): src/app/jobs.tsx + src/features/links/utils/jobs.ts. Per-country portals (Indeed, LinkedIn, InfoJobs/SEPE, Arbeitsagentur/StepStone/Make it in Germany, France Travail/WTTJ, Net-Empregos/IEFP, Nationale Vacaturebank/werk.nl), EURES for all Europe, labour-rights links + Europass. Filter all/part-time/English. Reached from Home, Help and the 'employment' task.
