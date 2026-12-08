@@ -79,6 +79,12 @@ export default function HomeScreen() {
             onPress={() => router.push('/housing')}
           />
           <NavRow
+            icon="briefcase-outline"
+            title={getT().jobs.jobsIn(cityName(h.profile.city))}
+            sub={getT().jobs.entrySub}
+            onPress={() => router.push('/jobs')}
+          />
+          <NavRow
             icon="medkit-outline"
             title={getT().home.doctorsAndPsychologists}
             sub={getT().home.nearYouOrOnline}

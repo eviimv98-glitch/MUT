@@ -56,6 +56,7 @@ export default function TaskScreen() {
   const country = COUNTRIES[profile.country];
   const links = taskLinks(task.id, profile.country, profile.city);
   const isHousing = task.id === 'accommodation' || task.id === 'first-night';
+  const isJobs = task.id === 'employment';
   const readAloud = () => {
     if (speaking) {
       Speech.stop();
@@ -207,7 +208,7 @@ export default function TaskScreen() {
         ) : null}
       </Card>
 
-      {links.length > 0 || isHousing ? (
+      {links.length > 0 || isHousing || isJobs ? (
         <View className="gap-2">
           <T weight="semibold" className="text-[17px] text-accent">
             {getT().task.documentsAndOfficialLinks}
@@ -215,6 +216,11 @@ export default function TaskScreen() {
           {isHousing ? (
             <Card list>
               <NavRow icon="search-outline" iconTone="teal" title={getT().task.searchHomesIn(cityName(profile.city))} sub={getT().task.realListingsFilteredBy} onPress={() => router.push('/housing')} />
+            </Card>
+          ) : null}
+          {isJobs ? (
+            <Card list>
+              <NavRow icon="briefcase-outline" iconTone="teal" title={getT().jobs.jobsIn(cityName(profile.city))} sub={getT().jobs.entrySub} onPress={() => router.push('/jobs')} />
             </Card>
           ) : null}
           {links.length > 0 ? <LinkList links={links} /> : null}

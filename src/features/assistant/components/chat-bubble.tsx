@@ -12,6 +12,11 @@ import { cn } from '@/lib/cn';
 import { durations, easings } from '@/lib/motion';
 import { useT } from '@/lib/i18n/strings';
 
+const RTL_SCRIPT = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+
+// Each message reads in its own script's direction, so Latin replies stay intact in Arabic.
+const textDirection = (text: string) => ({ writingDirection: RTL_SCRIPT.test(text) ? ('rtl' as const) : ('ltr' as const) });
+
 type ChatBubbleProps = {
   message: ChatMessage;
   speaking: boolean;
@@ -36,7 +41,7 @@ export function ChatBubble({ message, speaking, onRead, onShare, onRetry }: Chat
             </T>
           </View>
         ) : null}
-        <T className={cn('text-[16px] leading-[23px]', mine ? 'text-accent-foreground' : 'text-foreground')} selectable>
+        <T className={cn('text-[16px] leading-[23px]', mine ? 'text-accent-foreground' : 'text-foreground')} style={textDirection(message.text)} selectable>
           {message.text}
         </T>
       </View>

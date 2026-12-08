@@ -17,3 +17,10 @@ export interface HousingState {
   setType: (type: HousingType) => void;
   setBudget: (budget: Budget) => void;
 }
+
+export type JobKind = 'all' | 'part' | 'english';
+
+export interface JobsState {
+  kind: JobKind;
+  setKind: (kind: JobKind) => void;
+}

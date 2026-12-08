@@ -97,6 +97,12 @@ export default function HelpScreen() {
             onPress={() => router.push("/housing")}
           />
           <NavRow
+            icon="briefcase-outline"
+            title={getT().jobs.findWork}
+            sub={getT().jobs.entrySub}
+            onPress={() => router.push("/jobs")}
+          />
+          <NavRow
             icon="people-outline"
             title={getT().help.trustedOrganisations}
             sub={getT().help.verifiedSupportServicesIn(country)}

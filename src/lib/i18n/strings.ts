@@ -14,6 +14,7 @@ import { help } from '@/lib/i18n/sections/help';
 import { home } from '@/lib/i18n/sections/home';
 import { housing } from '@/lib/i18n/sections/housing';
 import { info } from '@/lib/i18n/sections/info';
+import { jobs } from '@/lib/i18n/sections/jobs';
 import { journey } from '@/lib/i18n/sections/journey';
 import { links } from '@/lib/i18n/sections/links';
 import { onboarding } from '@/lib/i18n/sections/onboarding';
@@ -41,6 +42,7 @@ const SECTIONS = {
   settings,
   info,
   housing,
+  jobs,
   doctors,
   links,
   places,

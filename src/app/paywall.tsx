@@ -1,54 +1,65 @@
 // @newly-subscriptions
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
-import { useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, View } from 'react-native';
-import { Presets } from 'react-native-pulsar';
-import type { PurchasesPackage } from 'react-native-purchases';
+import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
+import { useState } from "react";
+import { ActivityIndicator, Alert, ScrollView, View } from "react-native";
+import { Presets } from "react-native-pulsar";
+import type { PurchasesPackage } from "react-native-purchases";
 
-import { Card } from '@/components/card';
-import { IconCircle } from '@/components/icon-circle';
-import { Logo } from '@/components/logo';
-import { PillButton } from '@/components/pill-button';
-import { Pressable } from '@/components/pressable';
-import { T } from '@/components/text';
-import { Palette } from '@/constants/theme';
-import { useSubscription } from '@/contexts/SubscriptionContext';
-import { PlanOption } from '@/features/paywall/components/plan-option';
-import { chargeDate } from '@/features/paywall/utils/plan-prices';
-import { useLang } from '@/lib/i18n/lang-store';
-import { useT } from '@/lib/i18n/strings';
+import { Card } from "@/components/card";
+import { IconCircle } from "@/components/icon-circle";
+import { Logo } from "@/components/logo";
+import { PillButton } from "@/components/pill-button";
+import { Pressable } from "@/components/pressable";
+import { T } from "@/components/text";
+import { Palette } from "@/constants/theme";
+import { useSubscription } from "@/contexts/SubscriptionContext";
+import { PlanOption } from "@/features/paywall/components/plan-option";
+import { chargeDate } from "@/features/paywall/utils/plan-prices";
+import { useLang } from "@/lib/i18n/lang-store";
+import { useT } from "@/lib/i18n/strings";
 
-const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const EULA =
+  "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
 const FALLBACK = { monthly: 9.99, annual: 95.88 };
 
 function money(value: number, currency: string, lang: string): string {
-  return new Intl.NumberFormat(lang, { style: 'currency', currency }).format(value);
+  return new Intl.NumberFormat(lang, { style: "currency", currency }).format(
+    value,
+  );
 }
 
 export default function PaywallScreen() {
   const p = useT().paywall;
   const lang = useLang();
   const sub = useSubscription();
-  const [plan, setPlan] = useState<'annual' | 'monthly'>('annual');
+  const [plan, setPlan] = useState<"annual" | "monthly">("annual");
   const [busy, setBusy] = useState(false);
 
   const annualPkg = sub.offering?.annual ?? null;
   const monthlyPkg = sub.offering?.monthly ?? null;
-  const currency = annualPkg?.product.currencyCode ?? monthlyPkg?.product.currencyCode ?? 'EUR';
+  const currency =
+    annualPkg?.product.currencyCode ??
+    monthlyPkg?.product.currencyCode ??
+    "EUR";
   const annualPrice = annualPkg?.product.price ?? FALLBACK.annual;
   const monthlyPrice = monthlyPkg?.product.price ?? FALLBACK.monthly;
-  const annualLabel = annualPkg?.product.priceString ?? money(FALLBACK.annual, 'EUR', lang);
-  const monthlyLabel = monthlyPkg?.product.priceString ?? money(FALLBACK.monthly, 'EUR', lang);
-  const perMonth = annualPkg?.product.pricePerMonthString ?? money(annualPrice / 12, currency, lang);
+  const annualLabel =
+    annualPkg?.product.priceString ?? money(FALLBACK.annual, "EUR", lang);
+  const monthlyLabel =
+    monthlyPkg?.product.priceString ?? money(FALLBACK.monthly, "EUR", lang);
+  const perMonth =
+    annualPkg?.product.pricePerMonthString ??
+    money(annualPrice / 12, currency, lang);
   const savePct = Math.round((1 - annualPrice / (monthlyPrice * 12)) * 100);
-  const selectedPkg: PurchasesPackage | null = plan === 'annual' ? annualPkg : monthlyPkg;
-  const selectedLabel = plan === 'annual' ? annualLabel : monthlyLabel;
+  const selectedPkg: PurchasesPackage | null =
+    plan === "annual" ? annualPkg : monthlyPkg;
+  const selectedLabel = plan === "annual" ? annualLabel : monthlyLabel;
 
   function leave() {
-    router.replace('/');
+    router.replace("/");
   }
 
   async function buy() {
@@ -60,13 +71,13 @@ export default function PaywallScreen() {
     setBusy(true);
     const outcome = await sub.purchase(selectedPkg);
     setBusy(false);
-    if (outcome === 'success') {
+    if (outcome === "success") {
       Presets.System.notificationSuccess();
       Alert.alert(p.welcome);
       leave();
       return;
     }
-    if (outcome === 'failed') Alert.alert(p.purchaseFailed);
+    if (outcome === "failed") Alert.alert(p.purchaseFailed);
   }
 
   async function restore() {
@@ -79,24 +90,35 @@ export default function PaywallScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <ScrollView className="flex-1" contentContainerClassName="px-5 pt-safe-offset-2 pb-6 gap-6">
-        <View className="flex-row items-center justify-between h-10">
-          <Logo />
-          <Pressable onPress={leave} accessibilityRole="button" accessibilityLabel={p.close}>
-            <View className="flex-row items-center gap-1 h-10 px-3 rounded-full bg-sage">
-              <Ionicons name="close" size={18} color={Palette.teal} />
-              <T weight="medium" className="text-[14px] text-accent">
-                {p.close}
-              </T>
-            </View>
-          </Pressable>
-        </View>
+      <View className="px-5 pt-safe-offset-2 pb-2 flex-row items-center justify-between bg-background">
+        <Logo />
+        <Pressable
+          onPress={leave}
+          accessibilityRole="button"
+          accessibilityLabel={p.close}
+        >
+          <View className="flex-row items-center gap-1 h-10 px-3 rounded-full bg-sage">
+            <Ionicons name="close" size={18} color={Palette.teal} />
+            <T weight="medium" className="text-[14px] text-accent">
+              {p.close}
+            </T>
+          </View>
+        </Pressable>
+      </View>
 
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-5 pt-3 pb-6 gap-6"
+      >
         <View className="gap-2">
           <T weight="medium" className="text-[14px] text-rose">
             {p.kicker}
           </T>
-          <T weight="bold" className="text-[30px] leading-[35px] text-accent" accessibilityRole="header">
+          <T
+            weight="bold"
+            className="text-[30px] leading-[35px] text-accent"
+            accessibilityRole="header"
+          >
             {p.title}
           </T>
           <T className="text-[16px] leading-[22px] text-muted">{p.sub}</T>
@@ -108,7 +130,10 @@ export default function PaywallScreen() {
           </T>
           {p.features.map((f) => (
             <View key={f.title} className="flex-row items-center gap-3">
-              <IconCircle name={f.icon as keyof typeof Ionicons.glyphMap} size="sm" />
+              <IconCircle
+                name={f.icon as keyof typeof Ionicons.glyphMap}
+                size="sm"
+              />
               <View className="flex-1">
                 <T weight="semibold" className="text-[15px]">
                   {f.title}
@@ -121,8 +146,8 @@ export default function PaywallScreen() {
 
         <View className="gap-3">
           <PlanOption
-            selected={plan === 'annual'}
-            onPress={() => setPlan('annual')}
+            selected={plan === "annual"}
+            onPress={() => setPlan("annual")}
             title={p.annual}
             price={p.perYear(annualLabel)}
             note={p.equivalent(perMonth)}
@@ -131,8 +156,8 @@ export default function PaywallScreen() {
             save={savePct > 0 ? p.save(savePct) : undefined}
           />
           <PlanOption
-            selected={plan === 'monthly'}
-            onPress={() => setPlan('monthly')}
+            selected={plan === "monthly"}
+            onPress={() => setPlan("monthly")}
             title={p.monthly}
             price={p.perMonth(monthlyLabel)}
             trial={p.trialLine(monthlyLabel, p.periodMonth)}
@@ -145,7 +170,9 @@ export default function PaywallScreen() {
         </View>
 
         <View className="gap-2">
-          <T className="text-[13px] leading-[18px] text-muted">{p.whenCharged(chargeDate(lang), selectedLabel)}</T>
+          <T className="text-[13px] leading-[18px] text-muted">
+            {p.whenCharged(chargeDate(lang), selectedLabel)}
+          </T>
           <T className="text-[13px] leading-[18px] text-muted">{p.renews}</T>
         </View>
 
@@ -155,12 +182,20 @@ export default function PaywallScreen() {
               {p.restore}
             </T>
           </Pressable>
-          <Pressable onPress={() => WebBrowser.openBrowserAsync(EULA)} accessibilityRole="link">
+          <Pressable
+            onPress={() => WebBrowser.openBrowserAsync(EULA)}
+            accessibilityRole="link"
+          >
             <T weight="medium" className="text-[13px] text-accent underline">
               {p.terms}
             </T>
           </Pressable>
-          <Pressable onPress={() => router.push({ pathname: '/info', params: { topic: 'privacy' } })} accessibilityRole="link">
+          <Pressable
+            onPress={() =>
+              router.push({ pathname: "/info", params: { topic: "privacy" } })
+            }
+            accessibilityRole="link"
+          >
             <T weight="medium" className="text-[13px] text-accent underline">
               {p.privacy}
             </T>
@@ -174,7 +209,13 @@ export default function PaywallScreen() {
             <ActivityIndicator color={Palette.teal} />
           </View>
         ) : (
-          <PillButton label={p.start} size="lg" full onPress={buy} disabled={!sub.ready} />
+          <PillButton
+            label={p.start}
+            size="lg"
+            full
+            onPress={buy}
+            disabled={!sub.ready}
+          />
         )}
         <T className="text-[12px] text-muted text-center">{p.reminder}</T>
       </View>
