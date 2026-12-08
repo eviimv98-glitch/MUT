@@ -1,6 +1,6 @@
 // @newly-subscriptions
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import { ActivityIndicator, Alert, ScrollView, View } from "react-native";
@@ -35,6 +35,7 @@ export default function PaywallScreen() {
   const p = useT().paywall;
   const lang = useLang();
   const sub = useSubscription();
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const [plan, setPlan] = useState<"annual" | "monthly">("annual");
   const [busy, setBusy] = useState(false);
 
@@ -59,6 +60,11 @@ export default function PaywallScreen() {
   const selectedLabel = plan === "annual" ? annualLabel : monthlyLabel;
 
   function leave() {
+    // Opened from Settings, closing goes back there; after onboarding it goes home.
+    if (from === "settings") {
+      router.back();
+      return;
+    }
     router.replace("/");
   }
 

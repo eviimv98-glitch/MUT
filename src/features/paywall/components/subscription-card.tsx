@@ -46,7 +46,7 @@ export function SubscriptionCard() {
             onPress={() => Linking.openURL(sub.managementURL ?? STORE_MANAGE)}
           />
         ) : (
-          <PillButton label={p.seePlans} icon="sparkles" full onPress={() => router.push('/paywall')} />
+          <PillButton label={p.seePlans} icon="sparkles" full onPress={() => router.push({ pathname: '/paywall', params: { from: 'settings' } })} />
         )}
       </Card>
     </View>
