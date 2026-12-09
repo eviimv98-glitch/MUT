@@ -8,6 +8,7 @@ import { Pressable } from '@/components/pressable';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import type { ChatMessage } from '@/features/assistant/types/assistant';
+import { formatDate } from '@/features/journey/utils/dates';
 import { cn } from '@/lib/cn';
 import { durations, easings } from '@/lib/motion';
 import { useT } from '@/lib/i18n/strings';
@@ -23,10 +24,12 @@ type ChatBubbleProps = {
   onRead: () => void;
   onShare: () => void;
   onRetry?: () => void;
+  onAdd?: () => void;
 };
 
-export function ChatBubble({ message, speaking, onRead, onShare, onRetry }: ChatBubbleProps) {
+export function ChatBubble({ message, speaking, onRead, onShare, onRetry, onAdd }: ChatBubbleProps) {
   const a = useT().assistant;
+  const l = useT().local;
   const mine = message.role === 'user';
   return (
     <Animated.View
@@ -51,6 +54,33 @@ export function ChatBubble({ message, speaking, onRead, onShare, onRetry }: Chat
             {a.sosTitle}
           </T>
           <PillButton label={a.sosOpen} icon="call" tone="rose" onPress={() => router.push('/sos')} />
+        </View>
+      ) : null}
+      {message.noted ? (
+        <View className="flex-row items-center gap-1.5">
+          <Ionicons name="bookmark" size={14} color={Palette.teal} />
+          <T className="text-[13px] text-accent">{l.noted}</T>
+        </View>
+      ) : null}
+      {message.deadline ? (
+        <View className="gap-2 self-stretch rounded-3xl bg-sage p-4">
+          <View className="flex-row items-center gap-2">
+            <Ionicons name="calendar" size={16} color={Palette.teal} />
+            <T weight="semibold" className="flex-1 text-[15px] text-accent">
+              {message.deadline.title}
+            </T>
+          </View>
+          <T className="text-[14px] text-muted">{l.dueOn(formatDate(message.deadline.date))}</T>
+          {message.added ? (
+            <View className="flex-row items-center gap-1.5">
+              <Ionicons name="checkmark-circle" size={16} color={Palette.teal} />
+              <T weight="medium" className="text-[14px] text-accent">
+                {l.addedToPlan}
+              </T>
+            </View>
+          ) : onAdd ? (
+            <PillButton label={l.addToPlan} icon="add" size="sm" onPress={onAdd} />
+          ) : null}
         </View>
       ) : null}
       {!mine && !message.error ? (

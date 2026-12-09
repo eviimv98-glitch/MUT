@@ -16,6 +16,8 @@ import { PillButton } from '@/components/pill-button';
 import { Pressable } from '@/components/pressable';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
+import { useSubscription } from '@/contexts/SubscriptionContext';
+import { useAssistantStore } from '@/features/assistant/store/assistant-store';
 import { DoneButton } from '@/features/journey/components/done-button';
 import { PhaseCelebration } from '@/features/journey/components/phase-celebration';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
@@ -24,6 +26,8 @@ import { LinkList } from '@/features/links/components/link-list';
 import { taskLinks } from '@/features/links/utils/links';
 import { formatDate, relativeLabel } from '@/features/journey/utils/dates';
 import { findTask, phaseTaskIDs } from '@/features/journey/utils/schedule';
+import { openPaywall } from '@/features/premium/utils/gate';
+import { officeMapsURL } from '@/features/search/utils/search-config';
 import { getT, useT } from '@/lib/i18n/strings';
 import { fadeIn } from '@/lib/motion';
 
@@ -38,6 +42,8 @@ export default function TaskScreen() {
   const toggleDoc = useJourneyStore((s) => s.toggleDoc);
   const reportIssue = useJourneyStore((s) => s.reportIssue);
   const t = useT();
+  const l = t.local;
+  const { isPro } = useSubscription();
   const [step, setStep] = useState(0);
   const [speaking, setSpeaking] = useState(false);
   const task = findTask(id, profile);
@@ -57,6 +63,17 @@ export default function TaskScreen() {
   const links = taskLinks(task.id, profile.country, profile.city);
   const isHousing = task.id === 'accommodation' || task.id === 'first-night';
   const isJobs = task.id === 'employment';
+  const place = profile.place || cityName(profile.city);
+  const locked = !isPro && task.phase !== 'before';
+  const askMUT = () => {
+    useAssistantStore.getState().setFocus({ title: task.title, text: `${task.title}. ${task.why} ${task.documents.join(', ')}` });
+    router.push('/mut');
+  };
+  const openOffice = () => {
+    if (!task.office) return;
+    if (!isPro) return openPaywall('offices', 'task');
+    void WebBrowser.openBrowserAsync(officeMapsURL(task.office, profile));
+  };
   const readAloud = () => {
     if (speaking) {
       Speech.stop();
@@ -127,8 +144,30 @@ export default function TaskScreen() {
         </T>
         {task.localName ? <T className="text-[14px] text-muted">{getT().task.locallyCalled} “{task.localName}”</T> : null}
         <T className="text-[14px] leading-[20px]">{task.why}</T>
+        <View className="flex-row items-center gap-2">
+          <Ionicons name="time-outline" size={15} color={Palette.muted} />
+          <T className="text-[13px] text-muted">{l.time(task.time.n, task.time.unit)}</T>
+        </View>
+        {task.legalLimit?.includes(profile.country) ? (
+          <View className="flex-row gap-2 rounded-2xl bg-rose-soft p-3">
+            <Ionicons name="alert-circle-outline" size={16} color={Palette.rose} />
+            <T className="flex-1 text-[13px] leading-[18px] text-rose">{l.legalLimit}</T>
+          </View>
+        ) : null}
       </View>
 
+      {locked ? (
+        <Card>
+          <View className="flex-row items-center gap-3">
+            <IconCircle name="lock-closed-outline" size="sm" tone="rose" />
+            <T className="flex-1 text-[15px] leading-[21px]">{l.lockedTask}</T>
+          </View>
+          <PillButton label={l.lockCTA} icon="sparkles" full onPress={() => openPaywall('plan', 'task')} />
+        </Card>
+      ) : null}
+
+      {locked ? null : (
+      <>
       <DoneButton doneOn={doneOn} onToggle={() => toggleDone(task.id, task.phase, phaseTaskIDs(task.phase, profile))} />
       <PhaseCelebration />
 
@@ -147,6 +186,9 @@ export default function TaskScreen() {
                       {on ? <Ionicons name="checkmark" size={14} color={Palette.white} /> : null}
                     </View>
                     <T className={on ? 'flex-1 text-[14px] text-muted line-through' : 'flex-1 text-[14px]'}>{d}</T>
+                    <T weight="medium" className={on ? 'text-[12px] text-accent' : 'text-[12px] text-muted'}>
+                      {l.iHaveIt}
+                    </T>
                   </View>
                 </Pressable>
               );
@@ -215,12 +257,13 @@ export default function TaskScreen() {
           </T>
           {isHousing ? (
             <Card list>
-              <NavRow icon="search-outline" iconTone="teal" title={getT().task.searchHomesIn(cityName(profile.city))} sub={getT().task.realListingsFilteredBy} onPress={() => router.push('/housing')} />
+              <NavRow icon="search-outline" iconTone="teal" title={l.searchHome(place)} sub={l.searchSub} onPress={() => router.push('/search/housing')} />
             </Card>
           ) : null}
           {isJobs ? (
             <Card list>
-              <NavRow icon="briefcase-outline" iconTone="teal" title={getT().jobs.jobsIn(cityName(profile.city))} sub={getT().jobs.entrySub} onPress={() => router.push('/jobs')} />
+              <NavRow icon="briefcase-outline" iconTone="teal" title={l.searchJob(place)} sub={l.searchSub} onPress={() => router.push('/search/jobs')} />
+              <NavRow icon="document-text-outline" iconTone="teal" title={l.createCV(countryName(profile.country))} onPress={() => router.push('/cv')} />
             </Card>
           ) : null}
           {links.length > 0 ? <LinkList links={links} /> : null}
@@ -228,6 +271,8 @@ export default function TaskScreen() {
       ) : null}
 
       <View className="gap-2">
+        <PillButton label={l.askMUT} icon="chatbubbles" full onPress={askMUT} />
+        {task.office ? <PillButton label={l.officeIn(place)} icon="location" tone="sage" full onPress={openOffice} /> : null}
         {task.copySheet ? <PillButton label={getT().task.copyMyDetailsFor} icon="copy-outline" tone="sage" full onPress={copySheet} /> : null}
         <PillButton
           label={getT().task.officialInformationFor(countryName(profile.country))}
@@ -237,6 +282,9 @@ export default function TaskScreen() {
           onPress={() => WebBrowser.openBrowserAsync(country.govURL)}
         />
       </View>
+
+      </>
+      )}
 
       <View className="gap-2 items-center">
         <Pressable onPress={report} accessibilityRole="button">

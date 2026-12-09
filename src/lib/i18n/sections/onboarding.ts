@@ -11,8 +11,6 @@ const en = {
   arrivalTitle: 'When do you arrive?',
   arrivalSub: 'Already there? Choose the day you arrived.',
   adult: 'I am 18 or older',
-  readyTitle: (name: string) => `Your plan is ready, ${name}.`,
-  readyBody: (date: string, city: string) => `We built it around ${date} and ${city}. Your first steps:`,
   open: 'Open my plan',
 };
 
@@ -29,8 +27,6 @@ const es: typeof en = {
   arrivalTitle: '¿Cuándo llegas?',
   arrivalSub: '¿Ya estás allí? Elige el día en que llegaste.',
   adult: 'Tengo 18 años o más',
-  readyTitle: (name) => `Tu plan está listo, ${name}.`,
-  readyBody: (date, city) => `Lo hicimos a partir del ${date} y de ${city}. Tus primeros pasos:`,
   open: 'Abrir mi plan',
 };
 

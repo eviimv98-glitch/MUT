@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import Animated from 'react-native-reanimated';
 
@@ -19,6 +19,9 @@ import type { CountryID, Profile } from '@/features/journey/types/journey';
 import { COUNTRY_LIST, countryLanguage, countryName } from '@/features/journey/utils/countries';
 import { formatDate } from '@/features/journey/utils/dates';
 import { allTasks } from '@/features/journey/utils/schedule';
+import { platforms, searchQuery } from '@/features/search/utils/search-config';
+import { IconCircle } from '@/components/icon-circle';
+import { track } from '@/lib/track';
 import { AnalyticsToggle } from '@/features/profile/components/analytics-toggle';
 import { type PickedPlace, PlaceSearch } from '@/features/place/components/place-search';
 import { applyDirection } from '@/lib/i18n/direction';
@@ -57,6 +60,7 @@ export default function OnboardingScreen() {
   const o = t.onboarding;
   const m = t.me;
   const w = t.world;
+  const l = t.local;
   const [i, setI] = useState(lang ? 1 : 0);
   const [p, setP] = useState<Profile>(EMPTY_PROFILE);
   const [place, setPlace] = useState<PickedPlace | null>(null);
@@ -80,7 +84,8 @@ export default function OnboardingScreen() {
       reason: reasonFor(p.work),
       motherTongue: TONGUE[current] ?? 'Other',
     });
-    router.replace('/paywall');
+    track('onboarding_completed', { country: p.country, townSize: p.nearest ? 'town' : 'city' });
+    router.replace({ pathname: '/paywall', params: { from: 'onboarding' } });
   };
 
   if (step === 'language') {
@@ -133,17 +138,31 @@ export default function OnboardingScreen() {
   }
 
   if (step === 'ready') {
-    const first = allTasks(p).slice(0, 3);
+    const tasks = allTasks(p);
+    const month1 = tasks.filter((x) => x.phase === 'week1' || x.phase === 'month1');
+    const limited = month1.filter((x) => x.legalLimit?.includes(p.country)).length;
+    const first = tasks.slice(0, 3);
+    const q = searchQuery(p, current);
+    const names = (kind: 'housing' | 'jobs') =>
+      platforms(kind, q)
+        .slice(0, 3)
+        .map((x) => x.name)
+        .join(' · ');
     return (
-      <View className="flex-1 bg-background px-5 pt-safe-offset-6 pb-safe-offset-4 gap-5">
-        <Animated.View entering={fadeIn} className="flex-1 gap-4">
+      <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-6 pb-safe-offset-4 gap-5">
+        <Animated.View entering={fadeIn} className="gap-4">
           <View className="items-center">
-            <Art kind="ready" size={160} />
+            <Art kind="ready" size={130} />
           </View>
-          <T weight="bold" className="text-[26px] leading-[32px] text-accent">
-            {o.readyTitle(p.name.trim().split(' ')[0])}
+          <T weight="bold" className="text-[26px] leading-[32px] text-accent" accessibilityRole="header">
+            {l.pathReady}
           </T>
-          <T className="text-[15px] leading-[21px] text-muted">{o.readyBody(formatDate(p.arrival), p.place)}</T>
+          <T className="text-[15px] leading-[21px]">{l.pathFacts(p.place, month1.length, limited)}</T>
+          {first[0] ? (
+            <T weight="semibold" className="text-[15px] leading-[21px] text-accent">
+              {l.firstStep(first[0].title)}
+            </T>
+          ) : null}
           <View className="gap-2">
             {first.map((task, n) => (
               <View key={task.id} className="flex-row items-center gap-3">
@@ -156,9 +175,22 @@ export default function OnboardingScreen() {
               </View>
             ))}
           </View>
+          <View className="gap-2 rounded-3xl bg-sage p-4">
+            <T weight="semibold" className="text-[15px] text-accent">
+              {l.searchesNear(p.place)}
+            </T>
+            <View className="flex-row items-center gap-3">
+              <IconCircle name="home-outline" size="sm" tone="teal" />
+              <T className="flex-1 text-[13px] text-muted">{names('housing')}</T>
+            </View>
+            <View className="flex-row items-center gap-3">
+              <IconCircle name="briefcase-outline" size="sm" tone="teal" />
+              <T className="flex-1 text-[13px] text-muted">{names('jobs')}</T>
+            </View>
+          </View>
         </Animated.View>
         <PillButton label={o.open} arrow size="lg" full onPress={finish} />
-      </View>
+      </ScrollView>
     );
   }
 

@@ -1,4 +1,4 @@
-import type { CountryID, Profile } from '@/features/journey/types/journey';
+import type { CountryID, OfficeKind, Profile } from '@/features/journey/types/journey';
 import type { LinkMode, Platform, PlatformDef, SearchKind, SearchQuery } from '@/features/search/types/search';
 
 /*
@@ -251,8 +251,6 @@ export function platforms(kind: SearchKind, q: SearchQuery): Platform[] {
 }
 
 /* ---------- Offices near you: Google Maps searches in the person's town ---------- */
-
-export type OfficeKind = 'registration' | 'immigration' | 'social' | 'employment' | 'gp' | 'doctorLang' | 'tax' | 'bank';
 
 export const OFFICE_LIST: OfficeKind[] = ['registration', 'immigration', 'social', 'employment', 'gp', 'doctorLang'];
 

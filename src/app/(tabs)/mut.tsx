@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useRef } from 'react';
 import { ActivityIndicator, ScrollView, TextInput, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
@@ -13,10 +14,14 @@ import { ChatBubble } from '@/features/assistant/components/chat-bubble';
 import { useAssistantScreen } from '@/features/assistant/hooks/use-assistant-screen';
 import { cn } from '@/lib/cn';
 import { confirmDelete } from '@/lib/confirm';
+import { useJourneyStore } from '@/features/journey/store/journey-store';
+import { countryName } from '@/features/journey/utils/countries';
 import { useT } from '@/lib/i18n/strings';
 
 export default function AssistantScreen() {
   const a = useT().assistant;
+  const l = useT().local;
+  const country = useJourneyStore((st) => st.profile.country);
   const s = useAssistantScreen();
   const scroll = useRef<ScrollView>(null);
   const last = s.messages.at(-1);
@@ -52,6 +57,9 @@ export default function AssistantScreen() {
         <View className="self-start max-w-[88%] rounded-3xl px-4 py-3 bg-sage">
           <T className="text-[16px] leading-[23px]">{a.hello(s.name)}</T>
         </View>
+        {s.messages.length === 0 ? (
+          <PillButton label={l.createCV(countryName(country))} icon="briefcase" tone="sage" onPress={() => router.push('/cv')} />
+        ) : null}
         {s.messages.map((m) => (
           <ChatBubble
             key={m.id}
@@ -60,6 +68,7 @@ export default function AssistantScreen() {
             onRead={() => s.toggleRead(m)}
             onShare={() => s.shareWhatsApp(m.text)}
             onRetry={m.id === last?.id ? s.retry : undefined}
+            onAdd={() => s.addToPlan(m)}
           />
         ))}
         {s.busy ? (
@@ -93,9 +102,21 @@ export default function AssistantScreen() {
             tone="rose"
             full
             disabled={!!s.busy}
-            onPress={() => s.setPhotoSheet(true)}
+            onPress={s.openPhotoSheet}
           />
         )}
+        {s.focus ? (
+          <View className="flex-row items-center gap-2 self-start rounded-full bg-sage ps-3 pe-1 h-9">
+            <T weight="medium" numberOfLines={1} className="shrink text-[13px] text-accent">
+              {l.focusOn(s.focus.title)}
+            </T>
+            <Pressable onPress={s.clearFocus} accessibilityRole="button" accessibilityLabel={a.cancel}>
+              <View className="w-7 h-7 rounded-full items-center justify-center">
+                <Ionicons name="close" size={16} color={Palette.teal} />
+              </View>
+            </Pressable>
+          </View>
+        ) : null}
         {s.listening ? <T className="text-[13px] text-accent">{a.listening}</T> : null}
         <View className="flex-row items-end gap-2">
           <TextInput
@@ -113,12 +134,23 @@ export default function AssistantScreen() {
               <Ionicons name={s.listening ? 'stop' : 'mic'} size={22} color={s.listening ? Palette.white : Palette.teal} />
             </View>
           </Pressable>
-          <Pressable onPress={s.sendText} isDisabled={!canSend} accessibilityRole="button" accessibilityLabel={a.send}>
+          <Pressable onPress={() => void s.sendText()} isDisabled={!canSend} accessibilityRole="button" accessibilityLabel={a.send}>
             <View className={cn('w-12 h-12 rounded-full items-center justify-center bg-accent', canSend ? '' : 'opacity-40')}>
               <Ionicons name="arrow-up" size={22} color={Palette.white} />
             </View>
           </Pressable>
         </View>
+        {s.busy ? null : (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2" keyboardShouldPersistTaps="handled">
+            {s.suggestions.map((q) => (
+              <Pressable key={q} onPress={() => void s.sendText(q)} accessibilityRole="button" accessibilityLabel={q}>
+                <View className="h-9 px-3 rounded-full border border-border bg-surface justify-center">
+                  <T className="text-[13px] text-accent">{q}</T>
+                </View>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
       </View>
     </KeyboardAvoidingView>
   );

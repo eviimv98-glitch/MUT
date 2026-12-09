@@ -14,7 +14,13 @@ import { AnalyticsToggle } from '@/features/profile/components/analytics-toggle'
 import { useJourneyStore } from '@/features/journey/store/journey-store';
 import { SubscriptionCard } from '@/features/paywall/components/subscription-card';
 import { privacyURL, termsURL } from '@/features/paywall/utils/legal-links';
+import { useAssistantStore } from '@/features/assistant/store/assistant-store';
+import { useCVStore } from '@/features/cv/store/cv-store';
+import { useDeadlinesStore } from '@/features/deadlines/store/deadlines-store';
+import { useTipsStore } from '@/features/search/store/tips-store';
+import { useWellbeingStore } from '@/features/wellbeing/store/wellbeing-store';
 import { confirmDelete } from '@/lib/confirm';
+import { cancelNotifications } from '@/lib/notifications';
 import { applyDirection } from '@/lib/i18n/direction';
 import { type Lang, LANGS, useLang, useLangStore } from '@/lib/i18n/lang-store';
 import { getT } from '@/lib/i18n/strings';
@@ -43,6 +49,14 @@ export default function SettingsScreen() {
       message: s.yourPlanProgressContacts,
       confirmLabel: s.deleteEverything,
       onConfirm: () => {
+        const { items } = useDeadlinesStore.getState();
+        const { reminderID } = useWellbeingStore.getState();
+        void cancelNotifications([...items.flatMap((d) => d.notifIDs), ...(reminderID ? [reminderID] : [])]);
+        useDeadlinesStore.getState().clear();
+        useWellbeingStore.getState().clear();
+        useCVStore.getState().clear();
+        useTipsStore.getState().clear();
+        useAssistantStore.getState().clear();
         useJourneyStore.getState().resetAll();
         resetCommunity();
         router.replace('/onboarding');

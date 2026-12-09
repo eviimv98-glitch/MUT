@@ -4,7 +4,8 @@ import '@/global.css';
 import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
 import { useEffect } from 'react';
-import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import { HeroUINativeProvider } from 'heroui-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -18,6 +19,8 @@ import generatedAnalytics from '@/lib/newly-analytics.json';
 import { applyDirection, isRTLLang } from '@/lib/i18n/direction';
 import { useLangStore } from '@/lib/i18n/lang-store';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
+import '@/lib/notifications';
+import { markAnalyticsStarted } from '@/lib/track';
 
 type NewlyAnalyticsExtra = {
   newlyAnalyticsEnabled?: unknown;
@@ -74,6 +77,7 @@ function startAnalytics() {
     apiUrl: newlyApiUrl,
     sampling: newlyAnalyticsSampling,
   });
+  markAnalyticsStarted();
 }
 
 // Color scheme is driven by app.json `userInterfaceStyle` (automatic / light / dark) —
@@ -103,6 +107,14 @@ export default function RootLayout() {
   useEffect(() => {
     if (allowAnalytics) startAnalytics();
   }, [allowAnalytics]);
+  // A tapped reminder opens its deadline or the weekly check-in.
+  useEffect(() => {
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => {
+      const url = r.notification.request.content.data?.url;
+      if (typeof url === 'string') router.push(url as never);
+    });
+    return () => sub.remove();
+  }, []);
   if (!fontsLoaded) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1, direction: isRTLLang(lang ?? undefined) ? 'rtl' : 'ltr' }}>

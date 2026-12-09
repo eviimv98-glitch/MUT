@@ -11,7 +11,7 @@ type PlanOptionProps = {
   onPress: () => void;
   title: string;
   price: string;
-  trial: string;
+  trial?: string;
   note?: string;
   badge?: string;
   save?: string;
@@ -57,7 +57,7 @@ export function PlanOption({ selected, onPress, title, price, trial, note, badge
             {note ? <T className="text-[13px] text-accent">{note}</T> : null}
           </View>
         </View>
-        <T className="text-[13px] leading-[17px] text-muted">{trial}</T>
+        {trial ? <T className="text-[13px] leading-[17px] text-muted">{trial}</T> : null}
       </View>
     </Pressable>
   );

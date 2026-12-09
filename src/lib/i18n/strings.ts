@@ -8,15 +8,13 @@ import { uk } from '@/lib/i18n/locales/uk';
 import { assistant } from '@/lib/i18n/sections/assistant';
 import { common } from '@/lib/i18n/sections/common';
 import { community } from '@/lib/i18n/sections/community';
-import { doctors } from '@/lib/i18n/sections/doctors';
 import { home } from '@/lib/i18n/sections/home';
-import { housing } from '@/lib/i18n/sections/housing';
-import { jobs } from '@/lib/i18n/sections/jobs';
 import { journey } from '@/lib/i18n/sections/journey';
 import { links } from '@/lib/i18n/sections/links';
 import { me } from '@/lib/i18n/sections/me';
 import { onboarding } from '@/lib/i18n/sections/onboarding';
 import { paywall } from '@/lib/i18n/sections/paywall';
+import { local } from '@/lib/i18n/sections/local';
 import { places } from '@/lib/i18n/sections/places';
 import { plan } from '@/lib/i18n/sections/plan';
 import { planContent } from '@/lib/i18n/sections/plan-content';
@@ -38,15 +36,13 @@ const SECTIONS = {
   sos,
   resources,
   settings,
-  housing,
-  jobs,
-  doctors,
   links,
   places,
   planContent,
   resourcesContent,
   assistant,
   paywall,
+  local,
   world,
   me,
 };

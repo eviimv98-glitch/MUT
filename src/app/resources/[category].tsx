@@ -53,12 +53,12 @@ export default function CategoryScreen() {
           <ScreenHeader title={categoryLabel(cat.id, cat.label)} subtitle={categorySub(cat.id, cat.sub)} />
           {cat.id === 'housing' ? (
             <Card list>
-              <NavRow icon="search-outline" iconTone="teal" title={getT().resources.searchHomesIn(cityName(profile.city))} sub={getT().resources.realListingsOnTrusted} onPress={() => router.push('/housing')} />
+              <NavRow icon="search-outline" iconTone="teal" title={getT().local.searchHome(profile.place || cityName(profile.city))} sub={getT().local.searchSub} onPress={() => router.push('/search/housing')} />
             </Card>
           ) : null}
           {cat.id === 'health' || cat.id === 'mental' ? (
             <Card list>
-              <NavRow icon="medkit-outline" iconTone="teal" title={getT().resources.doctorsAndPsychologistsNear} sub={getT().resources.bookNearbyOrTalk} onPress={() => router.push('/doctors')} />
+              <NavRow icon="medkit-outline" iconTone="teal" title={getT().local.officesTitle} sub={getT().local.officesSub(profile.place || cityName(profile.city))} onPress={() => router.push('/offices')} />
             </Card>
           ) : null}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-5" contentContainerClassName="px-5 gap-2">

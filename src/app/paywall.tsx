@@ -2,10 +2,10 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, ScrollView, View } from "react-native";
 import { Presets } from "react-native-pulsar";
-import type { PurchasesPackage } from "react-native-purchases";
+import type { PurchasesIntroPrice, PurchasesPackage } from "react-native-purchases";
 
 import { Card } from "@/components/card";
 import { IconCircle } from "@/components/icon-circle";
@@ -15,13 +15,25 @@ import { Pressable } from "@/components/pressable";
 import { T } from "@/components/text";
 import { Palette } from "@/constants/theme";
 import { useSubscription } from "@/contexts/SubscriptionContext";
+import { useJourneyStore } from "@/features/journey/store/journey-store";
+import { cityName } from "@/features/journey/utils/countries";
+import { allTasks } from "@/features/journey/utils/schedule";
 import { PlanOption } from "@/features/paywall/components/plan-option";
 import { privacyURL, termsURL } from "@/features/paywall/utils/legal-links";
 import { chargeDate } from "@/features/paywall/utils/plan-prices";
 import { useLang } from "@/lib/i18n/lang-store";
+import type { PremiumReason } from "@/features/premium/utils/gate";
 import { useT } from "@/lib/i18n/strings";
+import { track } from "@/lib/track";
 
-const FALLBACK = { monthly: 9.99, annual: 95.88 };
+const FALLBACK = { monthly: 9.99, annual: 94.99 };
+const UNIT_DAYS: Record<string, number> = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
+
+/** A free introductory period, if the store offers one. */
+function freeTrial(intro: PurchasesIntroPrice | null | undefined) {
+  if (!intro || intro.price > 0) return null;
+  return { n: intro.periodNumberOfUnits, unit: intro.periodUnit, days: intro.periodNumberOfUnits * (UNIT_DAYS[intro.periodUnit] ?? 1) };
+}
 
 function money(value: number, currency: string, lang: string): string {
   return new Intl.NumberFormat(lang, { style: "currency", currency }).format(
@@ -30,11 +42,22 @@ function money(value: number, currency: string, lang: string): string {
 }
 
 export default function PaywallScreen() {
-  const p = useT().paywall;
+  const t = useT();
+  const p = t.paywall;
+  const l = t.local;
+  const profile = useJourneyStore((st) => st.profile);
+  const done = useJourneyStore((st) => st.done);
   const privacy = privacyURL();
   const lang = useLang();
   const sub = useSubscription();
-  const { from } = useLocalSearchParams<{ from?: string }>();
+  const { from, reason } = useLocalSearchParams<{ from?: string; reason?: PremiumReason }>();
+  const place = profile.place || cityName(profile.city);
+  const left = allTasks(profile).filter((x) => x.phase !== "before" && !done[x.id]).length;
+  const why = reason && l.reasons[reason] ? l.reasons[reason](place, left) : null;
+
+  useEffect(() => {
+    track("paywall_viewed", { from: from ?? "unknown", reason: reason ?? "none" });
+  }, [from, reason]);
   const [plan, setPlan] = useState<"annual" | "monthly">("annual");
   const [busy, setBusy] = useState(false);
 
@@ -57,10 +80,18 @@ export default function PaywallScreen() {
   const selectedPkg: PurchasesPackage | null =
     plan === "annual" ? annualPkg : monthlyPkg;
   const selectedLabel = plan === "annual" ? annualLabel : monthlyLabel;
+  const annualTrial = freeTrial(annualPkg?.product.introPrice);
+  const monthlyTrial = freeTrial(monthlyPkg?.product.introPrice);
+  const trial = plan === "annual" ? annualTrial : monthlyTrial;
+  const trialText = (x: ReturnType<typeof freeTrial>) =>
+    x ? l.trial(x.n, l.trialUnit[x.unit] ?? x.unit) : null;
+  const annualTrialText = trialText(annualTrial);
+  const monthlyTrialText = trialText(monthlyTrial);
+  const selectedTrialText = trialText(trial);
 
   function leave() {
-    // Opened from Settings, closing goes back there; after onboarding it goes home.
-    if (from === "settings") {
+    // After onboarding it goes home; from anywhere else it goes back where it was.
+    if (from !== "onboarding" && router.canGoBack()) {
       router.back();
       return;
     }
@@ -77,6 +108,8 @@ export default function PaywallScreen() {
     const outcome = await sub.purchase(selectedPkg);
     setBusy(false);
     if (outcome === "success") {
+      if (trial) track("trial_started", { plan, from: from ?? "unknown" });
+      track("purchase", { plan, from: from ?? "unknown" });
       Presets.System.notificationSuccess();
       Alert.alert(p.welcome);
       leave();
@@ -116,66 +149,20 @@ export default function PaywallScreen() {
         contentContainerClassName="px-5 pt-3 pb-6 gap-6"
       >
         <View className="gap-2">
-          <T weight="medium" className="text-[14px] text-rose">
-            {p.kicker}
-          </T>
+          {why ? (
+            <T weight="medium" className="text-[15px] leading-[20px] text-rose">
+              {why}
+            </T>
+          ) : null}
           <T
             weight="bold"
             className="text-[30px] leading-[35px] text-accent"
             accessibilityRole="header"
           >
-            {p.title}
+            {l.payTitle}
           </T>
           <T className="text-[16px] leading-[22px] text-muted">{p.sub}</T>
         </View>
-
-        <Card>
-          <T weight="semibold" className="text-[17px]">
-            {p.includesTitle}
-          </T>
-          {p.features.map((f) => (
-            <View key={f.title} className="flex-row items-center gap-3">
-              <IconCircle
-                name={f.icon as keyof typeof Ionicons.glyphMap}
-                size="sm"
-              />
-              <View className="flex-1">
-                <T weight="semibold" className="text-[15px]">
-                  {f.title}
-                </T>
-                <T className="text-[13px] leading-[17px] text-muted">{f.sub}</T>
-              </View>
-            </View>
-          ))}
-        </Card>
-
-        <Card>
-          <View className="flex-row items-center justify-between gap-3">
-            <T weight="semibold" className="flex-1 text-[17px]">
-              {p.soonTitle}
-            </T>
-            <View className="rounded-full bg-rose-soft px-3 py-1">
-              <T weight="semibold" className="text-[12px] text-rose">
-                {p.comingSoon}
-              </T>
-            </View>
-          </View>
-          {p.soonFeatures.map((f) => (
-            <View key={f.title} className="flex-row items-center gap-3 opacity-80">
-              <IconCircle
-                name={f.icon as keyof typeof Ionicons.glyphMap}
-                size="sm"
-                tone="rose"
-              />
-              <View className="flex-1">
-                <T weight="semibold" className="text-[15px]">
-                  {f.title}
-                </T>
-                <T className="text-[13px] leading-[17px] text-muted">{f.sub}</T>
-              </View>
-            </View>
-          ))}
-        </Card>
 
         <View className="gap-3">
           <PlanOption
@@ -184,8 +171,8 @@ export default function PaywallScreen() {
             title={p.annual}
             price={p.perYear(annualLabel)}
             note={p.equivalent(perMonth)}
-            trial={p.trialLine(annualLabel, p.periodYear)}
-            badge={p.popular}
+            trial={annualTrialText ? l.thenPrice(annualTrialText, p.perYear(annualLabel)) : undefined}
+            badge={l.annualBadge}
             save={savePct > 0 ? p.save(savePct) : undefined}
           />
           <PlanOption
@@ -193,8 +180,35 @@ export default function PaywallScreen() {
             onPress={() => setPlan("monthly")}
             title={p.monthly}
             price={p.perMonth(monthlyLabel)}
-            trial={p.trialLine(monthlyLabel, p.periodMonth)}
+            trial={monthlyTrialText ? l.thenPrice(monthlyTrialText, p.perMonth(monthlyLabel)) : undefined}
           />
+        </View>
+
+        <Card>
+          <T weight="semibold" className="text-[17px]">
+            MUT Premium
+          </T>
+          {l.includes.map((f) => (
+            <View key={f.title} className="flex-row items-center gap-3">
+              <IconCircle name={f.icon as keyof typeof Ionicons.glyphMap} size="sm" />
+              <View className="flex-1">
+                <T weight="semibold" className="text-[15px]">
+                  {f.title}
+                </T>
+                <T className="text-[13px] leading-[17px] text-muted">{f.sub}</T>
+              </View>
+            </View>
+          ))}
+        </Card>
+
+        <View className="flex-row items-center gap-3 rounded-2xl border border-border px-4 py-3">
+          <IconCircle name="people" size="sm" tone="rose" />
+          <T className="flex-1 text-[14px] leading-[19px]">{l.soonCommunity}</T>
+          <View className="rounded-full bg-rose-soft px-3 py-1">
+            <T weight="semibold" className="text-[12px] text-rose">
+              {p.comingSoon}
+            </T>
+          </View>
         </View>
 
         <View className="flex-row items-center gap-2 rounded-2xl bg-rose-soft px-4 py-3">
@@ -204,7 +218,7 @@ export default function PaywallScreen() {
 
         <View className="gap-2">
           <T className="text-[13px] leading-[18px] text-muted">
-            {p.whenCharged(chargeDate(lang), selectedLabel)}
+            {trial ? p.whenCharged(chargeDate(lang, trial.days), selectedLabel) : l.chargedToday(selectedLabel)}
           </T>
           <T className="text-[13px] leading-[18px] text-muted">{p.renews}</T>
         </View>
@@ -243,7 +257,7 @@ export default function PaywallScreen() {
           </View>
         ) : (
           <PillButton
-            label={p.start}
+            label={selectedTrialText ? l.startTrial(selectedTrialText) : l.subscribe}
             size="lg"
             full
             onPress={buy}
