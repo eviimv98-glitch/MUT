@@ -140,11 +140,13 @@ export const COUNTRIES: Record<CountryID, Country> = {
 export const COUNTRY_LIST: Country[] = Object.values(COUNTRIES);
 
 export function countryName(id: CountryID): string {
-  return getT().places.countries[id]?.name ?? COUNTRIES[id].name;
+  const t = getT();
+  return t.places.countries[id]?.name ?? t.world.countries[id]?.name ?? COUNTRIES[id].name;
 }
 
 export function countryLanguage(id: CountryID): string {
-  return getT().places.countries[id]?.language ?? COUNTRIES[id].language;
+  const t = getT();
+  return t.places.countries[id]?.language ?? t.world.countries[id]?.language ?? COUNTRIES[id].language;
 }
 
 export function cityName(city: string): string {

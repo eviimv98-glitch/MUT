@@ -1,8 +1,6 @@
 const en = {
   title: 'Your MUT helper',
   subtitle: 'Ask anything about your move. I answer in simple words.',
-  openLabel: 'Talk to your helper',
-  openSub: 'Write, speak or send a photo of a letter',
   hello: (name: string) =>
     `Hi${name ? ` ${name}` : ''}! I'm here with you. Ask me anything about your new life here: papers, home, doctor, bank… You can also send me a photo of a letter and I'll explain it.`,
   disclaimer: 'This is guidance only. It does not replace a lawyer or an official office.',
@@ -42,8 +40,6 @@ const en = {
 const es: typeof en = {
   title: 'Tu ayudante MUT',
   subtitle: 'Pregunta lo que quieras sobre tu mudanza. Te respondo con palabras sencillas.',
-  openLabel: 'Habla con tu ayudante',
-  openSub: 'Escribe, habla o manda una foto de una carta',
   hello: (name: string) =>
     `¡Hola${name ? ` ${name}` : ''}! Estoy aquí contigo. Pregúntame lo que quieras sobre tu nueva vida aquí: papeles, casa, médico, banco… También puedes mandarme una foto de una carta y te la explico.`,
   disclaimer: 'Es una ayuda orientativa. No sustituye a un abogado ni a un trámite oficial.',

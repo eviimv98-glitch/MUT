@@ -9,13 +9,12 @@ import { assistant } from '@/lib/i18n/sections/assistant';
 import { common } from '@/lib/i18n/sections/common';
 import { community } from '@/lib/i18n/sections/community';
 import { doctors } from '@/lib/i18n/sections/doctors';
-import { help } from '@/lib/i18n/sections/help';
 import { home } from '@/lib/i18n/sections/home';
 import { housing } from '@/lib/i18n/sections/housing';
-import { info } from '@/lib/i18n/sections/info';
 import { jobs } from '@/lib/i18n/sections/jobs';
 import { journey } from '@/lib/i18n/sections/journey';
 import { links } from '@/lib/i18n/sections/links';
+import { me } from '@/lib/i18n/sections/me';
 import { onboarding } from '@/lib/i18n/sections/onboarding';
 import { paywall } from '@/lib/i18n/sections/paywall';
 import { places } from '@/lib/i18n/sections/places';
@@ -26,6 +25,7 @@ import { resourcesContent } from '@/lib/i18n/sections/resources-content';
 import { settings } from '@/lib/i18n/sections/settings';
 import { sos } from '@/lib/i18n/sections/sos';
 import { task } from '@/lib/i18n/sections/task';
+import { world } from '@/lib/i18n/sections/world';
 
 const SECTIONS = {
   common,
@@ -35,11 +35,9 @@ const SECTIONS = {
   task,
   journey,
   community,
-  help,
   sos,
   resources,
   settings,
-  info,
   housing,
   jobs,
   doctors,
@@ -49,6 +47,8 @@ const SECTIONS = {
   resourcesContent,
   assistant,
   paywall,
+  world,
+  me,
 };
 
 export type Strings = { [K in keyof typeof SECTIONS]: (typeof SECTIONS)[K]['en'] };
@@ -60,13 +60,14 @@ function build(lang: 'en' | 'es'): Strings {
 }
 
 /** A translation: any key it leaves out (brand names, links) falls back to English. */
-export type Locale = { [K in keyof Strings]: Partial<Strings[K]> };
+export type Locale = { [K in keyof Strings]?: Partial<Strings[K]> };
 
 const EN = build('en');
 
-function withFallback(locale: Locale): Strings {
+function withFallback(lang: Exclude<Lang, 'en' | 'es'>): Strings {
   const out = {} as Record<string, unknown>;
-  for (const k of Object.keys(EN) as (keyof Strings)[]) out[k] = { ...EN[k], ...locale[k] };
+  const inline = SECTIONS as unknown as Record<string, Record<string, object | undefined>>;
+  for (const k of Object.keys(EN) as (keyof Strings)[]) out[k] = { ...EN[k], ...inline[k][lang], ...LOCALES[lang][k] };
   return out as Strings;
 }
 
@@ -77,7 +78,7 @@ const DICTS: Partial<Record<Lang, Strings>> = { en: EN };
 function dict(lang: Lang): Strings {
   const cached = DICTS[lang];
   if (cached) return cached;
-  const built = lang === 'es' ? build('es') : lang === 'en' ? EN : withFallback(LOCALES[lang]);
+  const built = lang === 'es' ? build('es') : lang === 'en' ? EN : withFallback(lang);
   DICTS[lang] = built;
   return built;
 }

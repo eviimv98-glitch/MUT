@@ -3,6 +3,7 @@ import '@/global.css';
 
 import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
+import { useEffect } from 'react';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { HeroUINativeProvider } from 'heroui-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -16,6 +17,7 @@ import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import generatedAnalytics from '@/lib/newly-analytics.json';
 import { applyDirection, isRTLLang } from '@/lib/i18n/direction';
 import { useLangStore } from '@/lib/i18n/lang-store';
+import { useJourneyStore } from '@/features/journey/store/journey-store';
 
 type NewlyAnalyticsExtra = {
   newlyAnalyticsEnabled?: unknown;
@@ -63,7 +65,10 @@ hideExpoDeveloperUi();
 // Arabic lays out right-to-left; match the saved language before the first screen draws.
 applyDirection();
 
-if (analytics.enabled !== false && newlyIngestKey && newlyApiUrl) {
+// Nothing is sent until the person turns on anonymous usage data (welcome or Settings).
+// The SDK has no off switch once started, so turning it off takes effect on the next launch.
+function startAnalytics() {
+  if (analytics.enabled === false || !newlyIngestKey || !newlyApiUrl) return;
   Newly.init({
     ingestKey: newlyIngestKey,
     apiUrl: newlyApiUrl,
@@ -94,6 +99,10 @@ export default function RootLayout() {
     'DMSans-Bold': require('@/assets/fonts/DMSans-Bold.ttf'),
   });
   const lang = useLangStore((s) => s.lang);
+  const allowAnalytics = useJourneyStore((s) => s.analytics);
+  useEffect(() => {
+    if (allowAnalytics) startAnalytics();
+  }, [allowAnalytics]);
   if (!fontsLoaded) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1, direction: isRTLLang(lang ?? undefined) ? 'rtl' : 'ltr' }}>
@@ -107,7 +116,6 @@ export default function RootLayout() {
                 <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
                 <Stack.Screen name="sos" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="arrival-date" options={{ presentation: 'modal' }} />
-                <Stack.Screen name="info" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="paywall" options={{ gestureEnabled: false, animation: 'fade' }} />
               </Stack>
               <StatusBarBackdrop />

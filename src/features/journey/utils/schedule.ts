@@ -1,5 +1,5 @@
 import type { Phase, PhaseID, Profile, TaskTemplate, TopicID } from '@/features/journey/types/journey';
-import { cityName, COUNTRIES } from '@/features/journey/utils/countries';
+import { cityName, linkCity, localName as localTerm } from '@/features/journey/utils/countries';
 import { addDays, daysBetween, formatDate, todayISO } from '@/features/journey/utils/dates';
 import { JOURNEY_STAGES, PHASES, TASKS, TOPICS } from '@/features/journey/utils/plan-data';
 import { getT } from '@/lib/i18n/strings';
@@ -10,12 +10,11 @@ export interface ResolvedTask extends TaskTemplate {
 }
 
 export function resolveTask(t: TaskTemplate, profile: Profile): ResolvedTask {
-  const country = COUNTRIES[profile.country];
   const due = addDays(profile.arrival, t.offset);
-  const localName = t.localKey ? country.local[t.localKey] : undefined;
+  const localName = t.localKey ? localTerm(profile.country, t.localKey) : undefined;
   const fill = (s: string) =>
     s
-      .replaceAll('{city}', cityName(profile.city))
+      .replaceAll('{city}', cityName(linkCity(profile)))
       .replaceAll('{date}', formatDate(profile.arrival))
       .replaceAll('{local}', localName ?? '');
   const tr = getT().planContent.tasks[t.id];

@@ -4,48 +4,84 @@ import { View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import Animated from 'react-native-reanimated';
 
+import { Art } from '@/components/art';
 import { Field } from '@/components/field';
 import { Logo, LogoTile } from '@/components/logo';
-import { Art } from '@/components/art';
 import { OptionRow } from '@/components/option-row';
 import { PillButton } from '@/components/pill-button';
 import { Pressable } from '@/components/pressable';
+import { ProgressBar } from '@/components/progress-bar';
 import { T } from '@/components/text';
+import { Choices } from '@/features/journey/components/choices';
 import { DateStepper } from '@/features/journey/components/date-stepper';
 import { EMPTY_PROFILE, useJourneyStore } from '@/features/journey/store/journey-store';
 import type { CountryID, Profile } from '@/features/journey/types/journey';
-import { cityName, COUNTRIES, COUNTRY_LIST, countryLanguage, countryName } from '@/features/journey/utils/countries';
+import { COUNTRY_LIST, countryLanguage, countryName } from '@/features/journey/utils/countries';
 import { formatDate } from '@/features/journey/utils/dates';
 import { allTasks } from '@/features/journey/utils/schedule';
-import { cn } from '@/lib/cn';
+import { AnalyticsToggle } from '@/features/profile/components/analytics-toggle';
+import { type PickedPlace, PlaceSearch } from '@/features/place/components/place-search';
 import { applyDirection } from '@/lib/i18n/direction';
-import { LANGS, useLang, useLangStore } from '@/lib/i18n/lang-store';
+import { LANGS, type Lang, useLang, useLangStore } from '@/lib/i18n/lang-store';
 import { useT } from '@/lib/i18n/strings';
 import { fadeIn } from '@/lib/motion';
 
-const REASONS = ['Work', 'Study', 'Family', 'Seeking protection', 'Other'];
-const TONGUES = ['Spanish', 'English', 'Portuguese', 'French', 'Arabic', 'Ukrainian', 'Romanian', 'Russian', 'Other'];
-const STEPS = ['language', 'welcome', 'name', 'origin', 'country', 'city', 'arrival', 'reason', 'tongue', 'age', 'ready'] as const;
+const STEPS = ['language', 'welcome', 'about', 'country', 'place', 'arrival', 'situation', 'last', 'ready'] as const;
+const FIRST_FORM = 2;
+const LAST_FORM = STEPS.length - 2;
+
+const TONGUE: Record<Lang, string> = {
+  en: 'English',
+  es: 'Spanish',
+  fr: 'French',
+  pt: 'Portuguese',
+  ar: 'Arabic',
+  uk: 'Ukrainian',
+  ro: 'Romanian',
+  ru: 'Russian',
+};
+
+const reasonFor = (work: Profile['work']): string => {
+  if (work === 'study') return 'Study';
+  if (work === 'contract' || work === 'looking') return 'Work';
+  return 'Other';
+};
 
 export default function OnboardingScreen() {
   const complete = useJourneyStore((s) => s.completeOnboarding);
+  const setAnalytics = useJourneyStore((s) => s.setAnalytics);
   const lang = useLangStore((s) => s.lang);
   const setLang = useLangStore((s) => s.setLang);
   const current = useLang();
   const t = useT();
   const o = t.onboarding;
+  const m = t.me;
+  const w = t.world;
   const [i, setI] = useState(lang ? 1 : 0);
   const [p, setP] = useState<Profile>(EMPTY_PROFILE);
+  const [place, setPlace] = useState<PickedPlace | null>(null);
   const [adult, setAdult] = useState(false);
+  const [share, setShare] = useState(false);
   const step = STEPS[i];
   const set = (patch: Partial<Profile>) => setP((x) => ({ ...x, ...patch }));
   const next = () => setI((n) => Math.min(STEPS.length - 1, n + 1));
 
   const canContinue =
-    (step === 'name' && p.name.trim().length > 0) ||
-    (step === 'origin' && p.origin.trim().length > 0) ||
-    (step === 'age' && adult) ||
-    ['country', 'city', 'arrival', 'reason', 'tongue'].includes(step);
+    (step === 'about' && p.name.trim().length > 0 && p.origin.trim().length > 0 && adult) ||
+    (step === 'place' && place !== null) ||
+    ['country', 'arrival', 'situation', 'last'].includes(step);
+
+  const finish = () => {
+    setAnalytics(share);
+    complete({
+      ...p,
+      name: p.name.trim(),
+      origin: p.origin.trim(),
+      reason: reasonFor(p.work),
+      motherTongue: TONGUE[current] ?? 'Other',
+    });
+    router.replace('/paywall');
+  };
 
   if (step === 'language') {
     return (
@@ -55,9 +91,7 @@ export default function OnboardingScreen() {
           <T weight="bold" className="text-[26px] leading-[32px] text-accent" accessibilityRole="header">
             {o.chooseLanguage}
           </T>
-          <T className="text-[15px] leading-[21px] text-muted">
-            {o.chooseLanguageSub}
-          </T>
+          <T className="text-[15px] leading-[21px] text-muted">{o.chooseLanguageSub}</T>
         </View>
         <View className="items-center">
           <LogoTile size={140} />
@@ -88,9 +122,7 @@ export default function OnboardingScreen() {
           <T weight="bold" className="text-[26px] leading-[32px] text-accent">
             {o.welcomeTitle}
           </T>
-          <T className="text-[15px] leading-[21px] text-muted">
-            {o.welcomeBody}
-          </T>
+          <T className="text-[15px] leading-[21px] text-muted">{o.welcomeBody}</T>
         </View>
         <View className="items-center">
           <LogoTile size={180} />
@@ -109,37 +141,28 @@ export default function OnboardingScreen() {
             <Art kind="ready" size={160} />
           </View>
           <T weight="bold" className="text-[26px] leading-[32px] text-accent">
-            {o.readyTitle(p.name.split(' ')[0])}
+            {o.readyTitle(p.name.trim().split(' ')[0])}
           </T>
-          <T className="text-[15px] leading-[21px] text-muted">
-            {o.readyBody(formatDate(p.arrival), cityName(p.city))}
-          </T>
+          <T className="text-[15px] leading-[21px] text-muted">{o.readyBody(formatDate(p.arrival), p.place)}</T>
           <View className="gap-2">
-            {first.map((t, n) => (
-              <View key={t.id} className="flex-row items-center gap-3">
+            {first.map((task, n) => (
+              <View key={task.id} className="flex-row items-center gap-3">
                 <View className="w-7 h-7 rounded-full bg-sage items-center justify-center">
                   <T weight="semibold" className="text-[13px] text-accent">
                     {n + 1}
                   </T>
                 </View>
-                <T className="flex-1 text-[14px]">{t.title}</T>
+                <T className="flex-1 text-[14px]">{task.title}</T>
               </View>
             ))}
           </View>
         </Animated.View>
-        <PillButton
-          label={o.open}
-          arrow
-          size="lg"
-          full
-          onPress={() => {
-            complete({ ...p, name: p.name.trim(), origin: p.origin.trim() });
-            router.replace('/paywall');
-          }}
-        />
+        <PillButton label={o.open} arrow size="lg" full onPress={finish} />
       </View>
     );
   }
+
+  const progress = (i - FIRST_FORM + 1) / (LAST_FORM - FIRST_FORM + 1);
 
   return (
     <KeyboardAwareScrollView
@@ -154,24 +177,18 @@ export default function OnboardingScreen() {
             </T>
           </View>
         </Pressable>
-        <View className="flex-1 flex-row gap-1.5 justify-end">
-          {STEPS.slice(2, -1).map((s, n) => (
-            <View key={s} className={cn('h-1.5 rounded-full', n + 2 === i ? 'w-5 bg-rose' : n + 2 < i ? 'w-5 bg-accent' : 'w-1.5 bg-sage-strong')} />
-          ))}
+        <View className="flex-1">
+          <ProgressBar value={progress} />
         </View>
       </View>
 
-      <Animated.View key={step} entering={fadeIn} className={cn('gap-4', step === 'name' || step === 'origin' ? null : 'flex-1')}>
-        {step === 'name' ? (
+      <Animated.View key={step} entering={fadeIn} className="flex-1 gap-5">
+        {step === 'about' ? (
           <>
-            <Title text={o.nameTitle} sub={o.nameSub} />
-            <Field value={p.name} onChangeText={(name) => set({ name })} placeholder={o.namePlaceholder} autoCapitalize="words" autoFocus returnKeyType="next" onSubmitEditing={() => (p.name.trim() ? next() : null)} />
-          </>
-        ) : null}
-        {step === 'origin' ? (
-          <>
-            <Title text={o.originTitle} sub={o.originSub} />
-            <Field value={p.origin} onChangeText={(origin) => set({ origin })} placeholder={o.originPlaceholder} autoCapitalize="words" autoFocus />
+            <Title text={m.aboutTitle} />
+            <Field label={m.nameLabel} value={p.name} onChangeText={(name) => set({ name })} placeholder={o.namePlaceholder} autoCapitalize="words" returnKeyType="next" />
+            <Field label={m.originLabel} value={p.origin} onChangeText={(origin) => set({ origin })} placeholder={o.originPlaceholder} autoCapitalize="words" />
+            <OptionRow label={o.adult} check selected={adult} onPress={() => setAdult((a) => !a)} />
           </>
         ) : null}
         {step === 'country' ? (
@@ -182,22 +199,28 @@ export default function OnboardingScreen() {
                 <OptionRow
                   key={c.id}
                   label={countryName(c.id)}
-                  sub={o.languageLabel(countryLanguage(c.id))}
+                  sub={c.id === 'eu' ? w.generalGuide : o.languageLabel(countryLanguage(c.id))}
                   selected={p.country === c.id}
-                  onPress={() => set({ country: c.id as CountryID, city: c.cities[0] })}
+                  onPress={() => {
+                    if (c.id !== p.country) setPlace(null);
+                    set({ country: c.id as CountryID });
+                  }}
                 />
               ))}
             </View>
           </>
         ) : null}
-        {step === 'city' ? (
+        {step === 'place' ? (
           <>
-            <Title text={o.cityTitle(countryName(p.country))} />
-            <View className="gap-2">
-              {COUNTRIES[p.country].cities.map((c) => (
-                <OptionRow key={c} label={cityName(c)} selected={p.city === c} onPress={() => set({ city: c })} />
-              ))}
-            </View>
+            <Title text={w.placeTitle(countryName(p.country))} sub={w.placeSub} />
+            <PlaceSearch
+              country={p.country}
+              value={place}
+              onChange={(picked) => {
+                setPlace(picked);
+                if (picked) set(picked);
+              }}
+            />
           </>
         ) : null}
         {step === 'arrival' ? (
@@ -206,38 +229,25 @@ export default function OnboardingScreen() {
             <DateStepper value={p.arrival} onChange={(arrival) => set({ arrival })} />
           </>
         ) : null}
-        {step === 'reason' ? (
+        {step === 'situation' ? (
           <>
-            <Title text={o.reasonTitle} />
-            <View className="gap-2">
-              {REASONS.map((r) => (
-                <OptionRow key={r} label={t.common.reasons[r] ?? r} selected={p.reason === r} onPress={() => set({ reason: r })} />
-              ))}
-            </View>
+            <Title text={m.situationTitle} />
+            <Choices label={m.housingQ} options={m.housing} value={p.housing} skip={m.skip} onChange={(housing) => set({ housing })} />
+            <Choices label={m.workQ} options={m.work} value={p.work} skip={m.skip} onChange={(work) => set({ work })} />
           </>
         ) : null}
-        {step === 'tongue' ? (
+        {step === 'last' ? (
           <>
-            <Title text={o.tongueTitle} sub={o.tongueSub} />
-            <View className="gap-2">
-              {TONGUES.map((r) => (
-                <OptionRow key={r} label={t.common.tongues[r] ?? r} selected={p.motherTongue === r} onPress={() => set({ motherTongue: r })} />
-              ))}
-            </View>
-          </>
-        ) : null}
-        {step === 'age' ? (
-          <>
-            <Title text={o.ageTitle} sub={o.ageSub} />
-            <OptionRow label={o.adult} check selected={adult} onPress={() => setAdult((a) => !a)} />
-            <T className="text-[13px] leading-[17px] text-muted">
-              {o.privacy}
-            </T>
+            <Title text={m.lastTitle} />
+            <Choices label={m.budgetQ} options={m.budget} value={p.budget} skip={m.skip} onChange={(budget) => set({ budget })} />
+            <Choices label={m.langQ(countryLanguage(p.country))} options={m.langLevel} value={p.langLevel} skip={m.skip} onChange={(langLevel) => set({ langLevel })} />
+            <AnalyticsToggle value={share} onChange={setShare} />
+            <T className="text-[13px] text-muted">{m.privacyLine}</T>
           </>
         ) : null}
       </Animated.View>
 
-      <PillButton label={step === 'age' ? o.build : t.common.continue} arrow size="lg" full disabled={!canContinue} onPress={next} />
+      <PillButton label={t.common.continue} arrow size="lg" full disabled={!canContinue} onPress={next} />
     </KeyboardAwareScrollView>
   );
 }

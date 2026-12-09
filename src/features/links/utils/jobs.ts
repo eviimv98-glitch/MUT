@@ -8,11 +8,10 @@ const LOCAL: Record<string, string> = {
   Munich: 'München',
   Cologne: 'Köln',
   Frankfurt: 'Frankfurt am Main',
-  Lisbon: 'Lisboa',
   'The Hague': 'Den Haag',
 };
 
-const COUNTRY_EN: Record<CountryID, string> = { es: 'Spain', de: 'Germany', fr: 'France', pt: 'Portugal', nl: 'Netherlands' };
+const COUNTRY_EN: Record<CountryID, string> = { es: 'Spain', de: 'Germany', fr: 'France', ie: 'Ireland', eu: 'Europe', nl: 'Netherlands' };
 
 const slug = (city: string) =>
   city
@@ -30,7 +29,7 @@ export function jobPortals(country: CountryID, cityID: string, kind: JobKind): P
   const indeed: Portal = {
     name: 'Indeed',
     sub: t.indeed,
-    url: `https://${country}.indeed.com/jobs?q=${q}&l=${enc(city)}${kind === 'part' ? '&jt=parttime' : ''}`,
+    url: `https://${country === 'eu' ? 'www' : country}.indeed.com/jobs?q=${q}&l=${enc(city)}${kind === 'part' ? '&jt=parttime' : ''}`,
   };
   const linkedin: Portal = {
     name: 'LinkedIn',
@@ -65,13 +64,14 @@ export function jobPortals(country: CountryID, cityID: string, kind: JobKind): P
       linkedin,
     ];
 
-  if (country === 'pt')
+  if (country === 'ie')
     return [
-      { name: 'Net-Empregos', sub: t.netEmpregos, url: `https://www.net-empregos.com/pesquisa-empregos.asp?chaves=${enc(kind === 'english' ? 'inglês' : kind === 'part' ? 'part-time' : '')}&cidade=&categoria=0&zona=0&tipo=0` },
+      { name: 'JobsIreland', sub: getT().world.jobsIreland, url: 'https://jobsireland.ie' },
       indeed,
       linkedin,
-      { name: 'IEFP', sub: t.iefp, url: 'https://iefponline.iefp.pt' },
     ];
+
+  if (country === 'eu') return [{ name: 'EURES', sub: t.eures, url: 'https://eures.europa.eu/jobs-and-recruitment/search-jobs_en' }, indeed, linkedin];
 
   return [
     indeed,
@@ -93,7 +93,8 @@ export function workHelp(country: CountryID): OutLink[] {
     es: out(t.rightsES, 'https://www.mites.gob.es/itss/web/'),
     de: out(t.rightsDE, 'https://www.faire-integration.de'),
     fr: out(t.rightsFR, 'https://code.travail.gouv.fr'),
-    pt: out(t.rightsPT, 'https://portal.act.gov.pt'),
+    ie: out(getT().world.wrc, 'https://www.workplacerelations.ie'),
+    eu: out(getT().world.yourEuropeWork, 'https://europa.eu/youreurope/citizens/work/index_en.htm'),
     nl: out(t.rightsNL, 'https://www.fairwork.nu'),
   };
   return [map[country], out(t.europass, 'https://europass.europa.eu/en', t.europassSub)];

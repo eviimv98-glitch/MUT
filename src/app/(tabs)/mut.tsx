@@ -3,7 +3,6 @@ import { useRef } from 'react';
 import { ActivityIndicator, ScrollView, TextInput, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
-import { BackHeader } from '@/components/back-header';
 import { Card } from '@/components/card';
 import { IconCircle } from '@/components/icon-circle';
 import { PillButton } from '@/components/pill-button';
@@ -25,29 +24,23 @@ export default function AssistantScreen() {
 
   return (
     <KeyboardAvoidingView behavior="padding" className="flex-1 bg-background">
-      <View className="px-5 pt-safe-offset-2 gap-3">
-        <BackHeader
-          right={
-            s.messages.length ? (
-              <PillButton
-                label={a.newChat}
-                icon="add"
-                size="sm"
-                tone="ghost"
-                onPress={() => confirmDelete({ title: a.newChat, confirmLabel: a.newChat, onConfirm: s.clear })}
-              />
-            ) : null
-          }
-        />
+      <View className="px-5 pt-safe-offset-2 gap-2">
         <View className="flex-row items-center gap-3">
           <IconCircle name="chatbubbles" tone="teal" />
-          <View className="flex-1">
-            <T weight="bold" className="text-[22px] text-accent" accessibilityRole="header">
-              {a.title}
-            </T>
-            <T className="text-[13px] text-muted leading-[17px]">{a.disclaimer}</T>
-          </View>
+          <T weight="bold" className="flex-1 text-[24px] text-accent" accessibilityRole="header">
+            {a.title}
+          </T>
+          {s.messages.length ? (
+            <PillButton
+              label={a.newChat}
+              icon="add"
+              size="sm"
+              tone="ghost"
+              onPress={() => confirmDelete({ title: a.newChat, confirmLabel: a.newChat, onConfirm: s.clear })}
+            />
+          ) : null}
         </View>
+        <T className="text-[13px] text-muted leading-[17px]">{a.disclaimer}</T>
       </View>
 
       <ScrollView
@@ -77,7 +70,7 @@ export default function AssistantScreen() {
         ) : null}
       </ScrollView>
 
-      <View className="px-5 pt-2 pb-safe-offset-2 gap-2 border-t border-border bg-background">
+      <View className="px-5 pt-2 pb-safe-offset-20 gap-2 border-t border-border bg-background">
         {s.notice ? <T className="text-[13px] text-rose leading-[17px]">{s.notice}</T> : null}
         {s.photoSheet ? (
           <Card>

@@ -11,23 +11,23 @@ import { Pressable, Text, View } from 'react-native';
 import { useT } from '@/lib/i18n/strings';
 
 export default function AppTabs() {
-  const t = useT().common.tabs;
+  const t = useT().me.tabs;
   return (
     <Tabs>
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="index" href="/" asChild>
-            <TabButton>{t.home}</TabButton>
+            <TabButton>{t.today}</TabButton>
           </TabTrigger>
           <TabTrigger name="plan" href="/plan" asChild>
-            <TabButton>{t.plan}</TabButton>
+            <TabButton>{t.path}</TabButton>
+          </TabTrigger>
+          <TabTrigger name="mut" href="/mut" asChild>
+            <TabButton>{t.mut}</TabButton>
           </TabTrigger>
           <TabTrigger name="community" href="/community" asChild>
             <TabButton>{t.community}</TabButton>
-          </TabTrigger>
-          <TabTrigger name="help" href="/help" asChild>
-            <TabButton>{t.help}</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>

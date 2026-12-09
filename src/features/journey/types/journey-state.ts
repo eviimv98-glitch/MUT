@@ -11,6 +11,7 @@ export interface JourneyState {
   celebrated: PhaseID[];
   pendingCelebration: PhaseID | null;
   reports: number;
+  analytics: boolean;
   completeOnboarding: (profile: Profile) => void;
   updateProfile: (patch: Partial<Profile>) => void;
   toggleDone: (taskID: string, phase: PhaseID, phaseTaskIDs: string[]) => void;
@@ -21,5 +22,7 @@ export interface JourneyState {
   toggleSaved: (resourceID: string) => void;
   dismissCelebration: () => void;
   reportIssue: () => void;
+  setAnalytics: (value: boolean) => void;
+  clearAnswers: () => void;
   resetAll: () => void;
 }

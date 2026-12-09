@@ -16,9 +16,22 @@ const l = (kind: LinkKind, title: LinkText, url: string, sub?: LinkText): OutLin
   url,
 });
 
+type WorldText = { [K in keyof Strings['world']]: Strings['world'][K] extends string ? K : never }[keyof Strings['world']];
+
+const w = (kind: LinkKind, title: WorldText, url: string, sub?: WorldText): OutLink => ({
+  kind,
+  get title() {
+    return getT().world[title];
+  },
+  get sub() {
+    return sub ? getT().world[sub] : undefined;
+  },
+  url,
+});
+
 /* ---------- City slugs per portal ---------- */
 
-const SLUG: Record<string, { idealista?: string; fotocasa?: string; pisos?: string; spot?: string; wg?: string; immowelt?: string; is24?: string; leboncoin?: string; doctolib?: string; ptCity?: string; uniplaces?: string; nl?: string; ha: string; meetup: string; doctoralia?: string }> = {
+const SLUG: Record<string, { idealista?: string; fotocasa?: string; pisos?: string; spot?: string; wg?: string; immowelt?: string; is24?: string; leboncoin?: string; doctolib?: string; nl?: string; ha: string; meetup: string; doctoralia?: string }> = {
   Madrid: { idealista: 'madrid-madrid', fotocasa: 'madrid-capital', pisos: 'madrid_capital', spot: 'madrid', doctoralia: 'madrid', ha: 'Madrid--Spain', meetup: 'es--Madrid' },
   Barcelona: { idealista: 'barcelona-barcelona', fotocasa: 'barcelona-capital', pisos: 'barcelona_capital', spot: 'barcelona', doctoralia: 'barcelona', ha: 'Barcelona--Spain', meetup: 'es--Barcelona' },
   Valencia: { idealista: 'valencia-valencia', fotocasa: 'valencia-capital', pisos: 'valencia_capital', spot: 'valencia', doctoralia: 'valencia', ha: 'Valencia--Spain', meetup: 'es--Valencia' },
@@ -34,11 +47,10 @@ const SLUG: Record<string, { idealista?: string; fotocasa?: string; pisos?: stri
   Marseille: { leboncoin: 'Marseille', doctolib: 'marseille', ha: 'Marseille--France', meetup: 'fr--Marseille' },
   Toulouse: { leboncoin: 'Toulouse', doctolib: 'toulouse', ha: 'Toulouse--France', meetup: 'fr--Toulouse' },
   Lille: { leboncoin: 'Lille', doctolib: 'lille', ha: 'Lille--France', meetup: 'fr--Lille' },
-  Lisbon: { ptCity: 'lisboa', uniplaces: 'lisbon', ha: 'Lisbon--Portugal', meetup: 'pt--Lisbon' },
-  Porto: { ptCity: 'porto', uniplaces: 'porto', ha: 'Porto--Portugal', meetup: 'pt--Porto' },
-  Braga: { ptCity: 'braga', uniplaces: 'braga', ha: 'Braga--Portugal', meetup: 'pt--Braga' },
-  Coimbra: { ptCity: 'coimbra', uniplaces: 'coimbra', ha: 'Coimbra--Portugal', meetup: 'pt--Coimbra' },
-  Faro: { ptCity: 'faro', uniplaces: 'faro', ha: 'Faro--Portugal', meetup: 'pt--Faro' },
+  Dublin: { ha: 'Dublin--Ireland', meetup: 'ie--Dublin' },
+  Cork: { ha: 'Cork--Ireland', meetup: 'ie--Cork' },
+  Galway: { ha: 'Galway--Ireland', meetup: 'ie--Galway' },
+  Limerick: { ha: 'Limerick--Ireland', meetup: 'ie--Limerick' },
   Amsterdam: { nl: 'amsterdam', ha: 'Amsterdam--Netherlands', meetup: 'nl--Amsterdam' },
   Rotterdam: { nl: 'rotterdam', ha: 'Rotterdam--Netherlands', meetup: 'nl--Rotterdam' },
   'The Hague': { nl: 'den-haag', ha: 'The-Hague--Netherlands', meetup: 'nl--The Hague' },
@@ -123,21 +135,16 @@ export function housingPortals(country: CountryID, city: string, type: HousingTy
     ];
   }
 
-  if (country === 'pt') {
-    const ide = (path: string) => `https://www.idealista.pt/${path}/${s.ptCity}/${max ? `com-preco-max_${max}/` : ''}`;
-    if (type === 'room')
-      return [
-        { name: 'Idealista', sub: getT().links.roomsInSharedFlats2, url: ide('arrendar-quartos') },
-        { name: 'Uniplaces', sub: getT().links.verifiedRoomsBookOnline, url: `https://www.uniplaces.com/accommodation/${s.uniplaces}` },
-        ha,
-      ];
-    if (type === 'short') return [{ name: 'Uniplaces', sub: getT().links.furnishedByTheMonth, url: `https://www.uniplaces.com/accommodation/${s.uniplaces}` }, ha];
+  if (country === 'ie') {
+    if (type === 'short') return [ha, { name: 'Daft', sub: getT().world.daft, url: 'https://www.daft.ie' }];
     return [
-      { name: 'Idealista', sub: getT().links.theBiggestPortalIn4, url: ide('arrendar-casas') },
-      { name: 'Imovirtual', sub: getT().links.flatsFromAgenciesAnd, url: 'https://www.imovirtual.com' },
+      { name: 'Daft', sub: getT().world.daft, url: type === 'room' ? 'https://www.daft.ie/sharing/ireland' : 'https://www.daft.ie/property-for-rent/ireland' },
+      { name: 'Rent.ie', sub: getT().links.flatsFromAgenciesAnd, url: 'https://www.rent.ie' },
       ha,
     ];
   }
+
+  if (country === 'eu') return [ha];
 
   if (type === 'room')
     return [
@@ -157,7 +164,8 @@ export function housingHelp(country: CountryID): OutLink[] {
     es: [l('info', 'tenantsUnionFreeAdvice', 'https://www.inquilinato.org')],
     de: [l('info', 'berlinTenantsAssociation', 'https://www.mieterverein-berlin.de')],
     fr: [l('info', 'anilFreeHousingAdvice', 'https://www.anil.org')],
-    pt: [l('info', 'portalDaHabitacA', 'https://www.portaldahabitacao.pt')],
+    ie: [w('info', 'threshold', 'https://www.threshold.ie')],
+    eu: [w('info', 'yourEurope', 'https://europa.eu/youreurope/citizens/index_en.htm')],
     nl: [l('info', 'huurcommissieCheckYourRent', 'https://www.huurcommissie.nl')],
   };
   return map[country];
@@ -168,7 +176,6 @@ export function housingHelp(country: CountryID): OutLink[] {
 export function nearbyCare(country: CountryID, city: string): OutLink[] {
   const s = slugFor(city);
   const nl = s.nl ?? 'amsterdam';
-  const pt = s.ptCity ?? 'lisboa';
   const doc = s.doctoralia ?? 'madrid';
   const map: Record<CountryID, OutLink[]> = {
     es: [
@@ -184,10 +191,8 @@ export function nearbyCare(country: CountryID, city: string): OutLink[] {
       l('doctor', 'gpsNearYouMe', `https://www.doctolib.fr/medecin-generaliste/${s.doctolib ?? 'paris'}`, 'doctolibBookOnline'),
       l('psych', 'psychologistsNearYou', `https://www.doctolib.fr/psychologue/${s.doctolib ?? 'paris'}`, 'doctolibSomeByVideo'),
     ],
-    pt: [
-      l('doctor', 'familyDoctorsNearYou2', `https://www.doctoralia.pt/medico-de-familia/${pt}`, 'doctoraliaBookOnline'),
-      l('psych', 'psychologistsNearYou', `https://www.doctoralia.pt/psicologo/${pt}`, 'doctoralia'),
-    ],
+    ie: [w('doctor', 'findGP', 'https://www2.hse.ie/services/find-a-gp/')],
+    eu: [w('info', 'yourEuropeHealth', 'https://europa.eu/youreurope/citizens/health/index_en.htm')],
     nl: [
       l('doctor', 'gpsNearYouHuisarts', `https://www.zorgkaartnederland.nl/huisarts/${nl}`, 'registerWithOneSoon'),
       l('psych', 'psychologistsNearYou', `https://www.zorgkaartnederland.nl/psycholoog/${nl}`, 'zorgkaartWithReviews'),
@@ -204,7 +209,8 @@ export function onlineCare(country: CountryID): OutLink[] {
       l('video', 'qareDoctorByVideo', 'https://www.qare.fr', 'reimbursedLikeANormal'),
       l('psych', 'monSoutienPsy12', 'https://monsoutienpsy.ameli.fr', 'publicSchemeByAmeli'),
     ],
-    pt: [l('video', 'sns24HealthAdvice', 'https://www.sns24.gov.pt', 'publicAndFree')],
+    ie: [w('info', 'citizensInfo', 'https://www.citizensinformation.ie/en/health/')],
+    eu: [],
     nl: [
       l('info', 'thuisartsWhatToDo', 'https://www.thuisarts.nl', 'writtenByDutchGps'),
       l('psych', 'k113OnlineChatWith', 'https://www.113.nl', 'freeAnonymous24H'),
@@ -227,7 +233,8 @@ export function careLines(country: CountryID): CareLine[] {
     es: [{ label: getT().links.feelingVeryLow24, phone: '024' }],
     de: [{ label: getT().links.doctorOnCallAt, phone: '116117' }],
     fr: [{ label: getT().links.sosMeDecinsHome, phone: '3624' }],
-    pt: [{ label: getT().links.sns24NurseLine, phone: '808 24 24 24' }],
+    ie: [{ label: getT().world.samaritans, phone: '116 123' }],
+    eu: [],
     nl: [{ label: getT().links.k113FeelingVeryLow, phone: '0800 0113' }],
   };
   return [{ label: getT().links.emergencyAnywhereInThe, phone: '112' }, ...extra[country]];
@@ -272,17 +279,19 @@ const PERMIT: TaskLinks = {
     l('appointment', 'anefApplyForYour', 'https://administration-etrangers-en-france.interieur.gouv.fr', 'officialOnlineApplication'),
     l('info', 'ofiiWelcomeAndIntegration', 'https://www.ofii.fr'),
   ],
-  pt: [l('appointment', 'aimaResidencePermits', 'https://aima.gov.pt', 'formsAndAppointments')],
+  ie: [w('appointment', 'irp', 'https://www.irishimmigration.ie/registering-your-immigration-permission/', 'irpSub')],
+  eu: [EU_DOCS],
   nl: [l('info', 'indResidencePermits', 'https://ind.nl/en', 'formsFeesAndAppointments')],
 };
 
 const TASKS: Record<string, TaskLinks> = {
-  'docs-ready': { es: [APOSTILLE, EU_DOCS], de: [APOSTILLE, EU_DOCS], fr: [APOSTILLE, EU_DOCS], pt: [APOSTILLE, EU_DOCS], nl: [APOSTILLE, EU_DOCS] },
-  translate: { es: [APOSTILLE], de: [APOSTILLE], fr: [APOSTILLE], pt: [APOSTILLE], nl: [APOSTILLE, l('info', 'legalisingDocuments', 'https://www.netherlandsworldwide.nl')] },
+  'docs-ready': { es: [APOSTILLE, EU_DOCS], de: [APOSTILLE, EU_DOCS], fr: [APOSTILLE, EU_DOCS], ie: [APOSTILLE, EU_DOCS], eu: [APOSTILLE, EU_DOCS], nl: [APOSTILLE, EU_DOCS] },
+  translate: { es: [APOSTILLE], de: [APOSTILLE], fr: [APOSTILLE], ie: [APOSTILLE], eu: [APOSTILLE], nl: [APOSTILLE, l('info', 'legalisingDocuments', 'https://www.netherlandsworldwide.nl')] },
   address: {
     de: [l('info', 'howTheAnmeldungWorks', 'https://www.make-it-in-germany.com/en/living-in-germany/housing-mobility/registration')],
     fr: [l('info', 'proofOfAddressJustificatif', 'https://www.service-public.fr')],
-    pt: [l('info', 'atestadoDeResideNcia', 'https://eportugal.gov.pt', 'askAtYourJunta')],
+    ie: [w('info', 'citizensInfo', 'https://www.citizensinformation.ie')],
+    eu: [EU_DOCS],
     nl: [l('info', 'registerAtTheTown', 'https://www.government.nl/topics/personal-data/citizen-service-number-bsn')],
   },
   tax: {
@@ -293,7 +302,7 @@ const TASKS: Record<string, TaskLinks> = {
     ],
     de: [l('info', 'taxIdSteuerId', 'https://www.bzst.de/EN/Private_individuals/Tax_identification_number/tax_identification_number_node.html', 'itArrivesByPost')],
     fr: [l('info', 'impotsGouvFr', 'https://www.impots.gouv.fr')],
-    pt: [l('info', 'portalDasFinancAs', 'https://www.portaldasfinancas.gov.pt')],
+    ie: [w('info', 'revenue', 'https://www.revenue.ie/en/online-services/services/manage-your-record/myaccount.aspx')],
     nl: [l('info', 'belastingdienst', 'https://www.belastingdienst.nl')],
   },
   permit: PERMIT,
@@ -302,54 +311,63 @@ const TASKS: Record<string, TaskLinks> = {
     es: [l('form', 'tieFormEx17', 'https://www.inclusion.gob.es/documents/410169/2156469/17-Formulario_TIE.pdf', 'forYourForeignerId'), ES_TASA, ES_CITA],
     de: PERMIT.de,
     fr: PERMIT.fr,
-    pt: PERMIT.pt,
+    ie: PERMIT.ie,
+    eu: PERMIT.eu,
     nl: PERMIT.nl,
   },
   health: {
     es: [l('appointment', 'socialSecurityOnlineImportas', 'https://portal.seg-social.gob.es/wps/portal/importass/importass', 'checkIfYouAre')],
     de: [l('info', 'healthInsuranceInGermany', 'https://www.make-it-in-germany.com/en/living-in-germany/discover-germany/health-insurance')],
     fr: [l('info', 'pumaPublicHealthCover', 'https://www.ameli.fr/assure/droits-demarches/principes/protection-universelle-maladie'), l('appointment', 'ameliOpenYourAccount', 'https://www.ameli.fr')],
-    pt: [l('info', 'sns24GetYour', 'https://www.sns24.gov.pt')],
+    ie: [w('doctor', 'findGP', 'https://www2.hse.ie/services/find-a-gp/')],
+    eu: [w('info', 'yourEuropeHealth', 'https://europa.eu/youreurope/citizens/health/index_en.htm')],
     nl: [l('info', 'healthInsuranceIsCompulsory', 'https://www.government.nl/topics/health-insurance')],
   },
   social: {
     es: [l('appointment', 'getYourSocialSecurity', 'https://portal.seg-social.gob.es/wps/portal/importass/importass')],
     de: [l('info', 'deutscheRentenversicherung', 'https://www.deutsche-rentenversicherung.de', 'yourEmployerUsuallyRequests')],
     fr: [l('info', 'ameliSocialSecurityNumber', 'https://www.ameli.fr')],
-    pt: [l('info', 'segurancASocialNiss', 'https://www.seg-social.pt')],
+    ie: [
+      w('info', 'ppsNumber', 'https://www.citizensinformation.ie/en/social-welfare/irish-social-welfare-system/personal-public-service-number/'),
+      w('appointment', 'myWelfare', 'https://www.mywelfare.ie'),
+    ],
     nl: [l('info', 'yourBsnDoesBoth', 'https://www.government.nl/topics/personal-data/citizen-service-number-bsn')],
   },
   bank: {
     es: [l('info', 'bankOfSpainBasic', 'https://clientebancario.bde.es', 'youHaveTheRight')],
     de: [l('info', 'basicAccountBasiskontoAdvice', 'https://www.verbraucherzentrale.de')],
     fr: [l('info', 'rightToABank', 'https://www.service-public.fr')],
-    pt: [l('info', 'bancoDePortugalBasic', 'https://clientebancario.bportugal.pt')],
+    ie: [w('info', 'bankIE', 'https://www.ccpc.ie/consumers/money/banking/')],
+    eu: [w('info', 'yourEuropeBank', 'https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/bank-accounts-eu/index_en.htm')],
   },
   employment: {
     es: [l('appointment', 'sepeRegisterAsA', 'https://www.sepe.es')],
     de: [l('appointment', 'agenturFuRArbeit', 'https://www.arbeitsagentur.de')],
     fr: [l('appointment', 'franceTravail', 'https://www.francetravail.fr')],
-    pt: [l('appointment', 'iefp', 'https://www.iefp.pt')],
+    ie: [w('info', 'intreo', 'https://www.gov.ie/en/organisation-information/intreo/')],
+    eu: [w('info', 'eures', 'https://eures.europa.eu')],
     nl: [l('appointment', 'werkNlUwv', 'https://www.werk.nl')],
   },
   language: {
     es: [l('info', 'spanishCoursesInstitutoCerva', 'https://ave.cervantes.es')],
     de: [l('info', 'integrationCourseBamf', 'https://www.bamf.de/EN')],
     fr: [l('info', 'freeFrenchWithOfii', 'https://www.ofii.fr')],
-    pt: [l('info', 'iefpLanguageCourses', 'https://www.iefp.pt')],
+    ie: [w('info', 'etb', 'https://www.etbi.ie')],
     nl: [l('info', 'inburgerenCivicIntegration', 'https://www.inburgeren.nl')],
   },
   recognition: {
     es: [l('form', 'recogniseYourDegreeHomologac', 'https://www.universidades.gob.es/homologacion-y-equivalencia-de-titulos-extranjeros/', 'formsAndSteps')],
     de: [l('info', 'anerkennungInDeutschland', 'https://www.anerkennung-in-deutschland.de/html/en/index.php')],
     fr: [l('form', 'enicNaricFrance', 'https://www.france-education-international.fr/enic-naric-france')],
-    pt: [l('info', 'dgesRecognition', 'https://www.dges.gov.pt')],
+    ie: [w('info', 'qqi', 'https://www.qqi.ie')],
+    eu: [w('info', 'yourEuropeRecognition', 'https://europa.eu/youreurope/citizens/education/university/recognition/index_en.htm')],
     nl: [l('info', 'idwDiplomaEvaluation', 'https://www.idw.nl/en')],
   },
   licence: {
     es: [l('appointment', 'dgtExchangeYourLicence', 'https://sede.dgt.gob.es/es/permisos-de-conducir/canje-de-permisos/')],
     fr: [l('appointment', 'antsExchangeYourLicence', 'https://ants.gouv.fr')],
-    pt: [l('info', 'imtExchangeYourLicence', 'https://www.imt-ip.pt')],
+    ie: [w('appointment', 'ndls', 'https://www.ndls.ie')],
+    eu: [w('info', 'yourEuropeLicence', 'https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-recognition-validity/index_en.htm')],
     nl: [l('info', 'rdwExchangeYourLicence', 'https://www.rdw.nl')],
   },
 };

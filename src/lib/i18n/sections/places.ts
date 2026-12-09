@@ -12,7 +12,6 @@ const COUNTRIES_ES: PlacesContent['countries'] = {
   de: { name: 'Alemania', language: 'Alemán' },
   es: { name: 'España', language: 'Español' },
   fr: { name: 'Francia', language: 'Francés' },
-  pt: { name: 'Portugal', language: 'Portugués' },
   nl: { name: 'Países Bajos', language: 'Neerlandés' },
 };
 

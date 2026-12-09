@@ -16,7 +16,20 @@ export const EMPTY_PROFILE: Profile = {
   motherTongue: 'Spanish',
   birthDate: '',
   address: '',
+  place: 'Berlin',
+  region: '',
+  lat: null,
+  lon: null,
+  nearest: '',
+  budget: '',
+  housing: '',
+  work: '',
+  langLevel: '',
+  sector: '',
+  worry: '',
 };
+
+const NO_ANSWERS: Partial<Profile> = { budget: '', housing: '', work: '', langLevel: '', sector: '', worry: '' };
 
 const initial = {
   onboarded: false,
@@ -29,6 +42,7 @@ const initial = {
   celebrated: [],
   pendingCelebration: null,
   reports: 0,
+  analytics: false,
 };
 
 export const useJourneyStore = create<JourneyState>()(
@@ -64,11 +78,21 @@ export const useJourneyStore = create<JourneyState>()(
         })),
       dismissCelebration: () => set({ pendingCelebration: null }),
       reportIssue: () => set((s) => ({ reports: s.reports + 1 })),
+      setAnalytics: (analytics) => set({ analytics }),
+      clearAnswers: () => set((s) => ({ profile: { ...s.profile, ...NO_ANSWERS } })),
       resetAll: () => set({ ...initial, profile: { ...EMPTY_PROFILE, arrival: addDays(todayISO(), 30) } }),
     }),
     {
       name: 'journey',
       storage: createJSONStorage(() => zustandStorage),
+      version: 1,
+      // v0 had Portugal and no exact place or answers.
+      migrate: (old) => {
+        const state = old as Partial<JourneyState> & { profile?: Partial<Profile> & { country?: string } };
+        const profile = { ...EMPTY_PROFILE, place: state.profile?.city ?? EMPTY_PROFILE.place, ...state.profile } as Profile;
+        if ((profile.country as string) === 'pt') Object.assign(profile, { country: 'eu', nearest: '' });
+        return { ...initial, ...state, profile } as JourneyState;
+      },
     },
   ),
 );

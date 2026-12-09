@@ -54,7 +54,6 @@ const en = {
   yourEuropeLicence: 'Your Europe: your driving licence',
   yourEuropeBank: 'Your Europe: your right to a bank account',
   eures: 'EURES: jobs across Europe',
-  befrienders: 'Befrienders: find a helpline in your country',
 };
 
 type World = typeof en;
@@ -112,7 +111,6 @@ const es: World = {
   yourEuropeLicence: 'Tu Europa: tu carné de conducir',
   yourEuropeBank: 'Tu Europa: tu derecho a una cuenta bancaria',
   eures: 'EURES: empleo en toda Europa',
-  befrienders: 'Befrienders: una línea de ayuda en tu país',
 };
 
 const fr: World = {
@@ -168,7 +166,6 @@ const fr: World = {
   yourEuropeLicence: 'L’Europe est à vous : ton permis de conduire',
   yourEuropeBank: 'L’Europe est à vous : ton droit à un compte bancaire',
   eures: 'EURES : l’emploi dans toute l’Europe',
-  befrienders: 'Befrienders : une ligne d’écoute dans ton pays',
 };
 
 const pt: World = {
@@ -224,7 +221,6 @@ const pt: World = {
   yourEuropeLicence: 'A sua Europa: a tua carta de condução',
   yourEuropeBank: 'A sua Europa: o teu direito a uma conta bancária',
   eures: 'EURES: emprego em toda a Europa',
-  befrienders: 'Befrienders: uma linha de apoio no teu país',
 };
 
 const ar: World = {
@@ -280,7 +276,6 @@ const ar: World = {
   yourEuropeLicence: 'أوروبا الخاصة بك: رخصة القيادة',
   yourEuropeBank: 'أوروبا الخاصة بك: حقك في حساب بنكي',
   eures: 'EURES: وظائف في كل أوروبا',
-  befrienders: 'Befrienders: خط مساعدة في بلدك',
 };
 
 const uk: World = {
@@ -336,7 +331,6 @@ const uk: World = {
   yourEuropeLicence: 'Твоя Європа: посвідчення водія',
   yourEuropeBank: 'Твоя Європа: право на банківський рахунок',
   eures: 'EURES: робота по всій Європі',
-  befrienders: 'Befrienders: лінія підтримки у твоїй країні',
 };
 
 const ro: World = {
@@ -392,7 +386,6 @@ const ro: World = {
   yourEuropeLicence: 'Europa ta: permisul de conducere',
   yourEuropeBank: 'Europa ta: dreptul la un cont bancar',
   eures: 'EURES: joburi în toată Europa',
-  befrienders: 'Befrienders: o linie de sprijin în țara ta',
 };
 
 const ru: World = {
@@ -448,7 +441,6 @@ const ru: World = {
   yourEuropeLicence: 'Твоя Европа: водительские права',
   yourEuropeBank: 'Твоя Европа: право на банковский счёт',
   eures: 'EURES: работа по всей Европе',
-  befrienders: 'Befrienders: линия поддержки в твоей стране',
 };
 
 export const world = { en, es, fr, pt, ar, uk, ro, ru };
