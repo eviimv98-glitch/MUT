@@ -1,4 +1,4 @@
-import type { Country, CountryID } from '@/features/journey/types/journey';
+import type { Country, CountryID, LocalKey } from '@/features/journey/types/journey';
 import { getT } from '@/lib/i18n/strings';
 
 export const COUNTRIES: Record<CountryID, Country> = {
@@ -68,26 +68,26 @@ export const COUNTRIES: Record<CountryID, Country> = {
       localid: 'Carte de séjour',
     },
   },
-  pt: {
-    id: 'pt',
-    name: 'Portugal',
-    cities: ['Lisbon', 'Porto', 'Braga', 'Coimbra', 'Faro'],
-    language: 'Portuguese',
-    govURL: 'https://eportugal.gov.pt',
-    crisisName: 'SNS 24',
-    crisisPhone: '808 24 24 24',
+  ie: {
+    id: 'ie',
+    name: 'Ireland',
+    cities: ['Dublin', 'Cork', 'Galway', 'Limerick', 'Waterford'],
+    language: 'English',
+    govURL: 'https://www.citizensinformation.ie',
+    crisisName: 'Samaritans',
+    crisisPhone: '116 123',
     local: {
-      address: 'Atestado de residência',
-      tax: 'NIF',
-      permit: 'Autorização de residência',
-      health: 'Número de utente',
-      bank: 'Conta bancária',
-      social: 'NISS',
-      employment: 'IEFP',
-      language: 'Português Língua de Acolhimento',
-      recognition: 'Reconhecimento de diplomas',
-      licence: 'Troca de carta de condução',
-      localid: 'Cartão de residência',
+      address: 'Proof of address',
+      tax: 'Revenue myAccount',
+      permit: 'IRP',
+      health: 'GP',
+      bank: 'Bank account',
+      social: 'PPS number',
+      employment: 'Intreo',
+      language: 'English course (ETB)',
+      recognition: 'QQI',
+      licence: 'NDLS',
+      localid: 'IRP card',
     },
   },
   nl: {
@@ -112,6 +112,29 @@ export const COUNTRIES: Record<CountryID, Country> = {
       localid: 'Verblijfsdocument',
     },
   },
+  eu: {
+    id: 'eu',
+    name: 'Other European country',
+    cities: ['Brussels', 'Vienna', 'Milan', 'Copenhagen', 'Warsaw'],
+    language: 'Local language',
+    govURL: 'https://europa.eu/youreurope/citizens/index_en.htm',
+    crisisName: 'Befrienders Worldwide',
+    crisisPhone: '112',
+    // Generic names, translated through t.world.local when shown.
+    local: {
+      address: 'Address registration',
+      tax: 'Tax number',
+      permit: 'Residence permit',
+      health: 'Health insurance',
+      bank: 'Bank account',
+      social: 'Social security number',
+      employment: 'Public employment service',
+      language: 'Language course',
+      recognition: 'Degree recognition',
+      licence: 'Licence exchange',
+      localid: 'Residence card',
+    },
+  },
 };
 
 export const COUNTRY_LIST: Country[] = Object.values(COUNTRIES);
@@ -126,4 +149,15 @@ export function countryLanguage(id: CountryID): string {
 
 export function cityName(city: string): string {
   return getT().places.cities[city] ?? city;
+}
+
+/** The local name of a step ("Anmeldung"); the general guide uses translated generic names. */
+export function localName(id: CountryID, key: LocalKey): string {
+  if (id === 'eu') return getT().world.local[key];
+  return COUNTRIES[id].local[key];
+}
+
+/** The city the links and portals are built for: the place itself, or its nearest big city. */
+export function linkCity(p: { city: string; nearest: string }): string {
+  return p.nearest || p.city;
 }
