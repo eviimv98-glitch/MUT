@@ -439,14 +439,13 @@ export const ro: Locale = {
   },
   planContent: {
     phases: {
-      before30: '30 de zile înainte de plecare',
-      before7: 'O săptămână înainte de plecare',
-      arrive: 'Drumul și sosirea',
-      settle: 'Instalarea (primele 3 luni)',
-      build: 'Îți construiești viața (3–12 luni)',
-      beyond: '12 luni și mai departe',
+      before: 'Înainte să pleci',
+      week1: 'Prima săptămână',
+      month1: 'Prima lună',
+      months23: 'Lunile 2 și 3',
+      year1: 'Până la primul an',
     },
-    stages: ['Înainte\nde plecare', 'Drum\nși sosire', 'Insta-\nlare', 'Viața\nnouă', 'Un an\nși mai mult'],
+    stages: ['Înainte\nde plecare', 'Prima\nsăptămână', 'Prima\nlună', 'Lunile\n2 și 3', 'Primul\nan'],
     topics: { documents: 'Acte', housing: 'Casă', health: 'Sănătate', money: 'Bani', work: 'Muncă', language: 'Limbă', everyday: 'Zi de zi' },
     tasks: {
       'docs-ready': {
@@ -531,7 +530,7 @@ export const ro: Locale = {
       },
       address: {
         title: 'Înregistrează-ți adresa',
-        sub: 'Fă {local} în 14 zile',
+        sub: '{local} al tău',
         why: 'Înregistrarea adresei îți deschide codul fiscal, contul bancar și asigurarea de sănătate.',
         documents: ['Pașaport', 'Contract de închiriere sau confirmare de la gazdă', 'Formularul de înregistrare'],
         steps: [

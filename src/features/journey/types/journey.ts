@@ -1,6 +1,6 @@
 export type CountryID = 'es' | 'de' | 'fr' | 'ie' | 'nl' | 'eu';
 
-export type PhaseID = 'before30' | 'before7' | 'arrive' | 'settle' | 'build' | 'beyond';
+export type PhaseID = 'before' | 'week1' | 'month1' | 'months23' | 'year1';
 
 export type TopicID = 'documents' | 'housing' | 'health' | 'money' | 'work' | 'language' | 'everyday';
 
@@ -40,9 +40,17 @@ export interface Phase {
   to: number;
 }
 
+/** About how long a step takes, shown as "about 2 hours". */
+export interface TaskTime {
+  n: number;
+  unit: 'min' | 'h' | 'd' | 'w';
+}
+
+/** An office the person can look up on Google Maps in their own town. */
+export type OfficeKind = 'registration' | 'immigration' | 'social' | 'employment' | 'gp' | 'doctorLang' | 'tax' | 'bank';
+
 export interface TaskTemplate {
   id: string;
-  phase: PhaseID;
   topic: TopicID;
   offset: number;
   essential: boolean;
@@ -56,6 +64,14 @@ export interface TaskTemplate {
   cost: string;
   noAppointment?: string;
   copySheet?: boolean;
+  time: TaskTime;
+  office?: OfficeKind;
+  /** Countries where the law sets a time limit for this step (no figure is shown). */
+  legalLimit?: CountryID[];
+  /** Hidden when it does not fit the person (already has a home, a contract, an EU passport). */
+  show?: (p: Profile) => boolean;
+  /** Moved earlier or later for this person. */
+  offsetFor?: (p: Profile) => number;
 }
 
 export interface Profile {
@@ -81,6 +97,8 @@ export interface Profile {
   langLevel: Answer<LangLevelID>;
   sector: string;
   worry: Answer<WorryID>;
+  /** Has a passport from an EU/EEA country or Switzerland. */
+  eu: Answer<'yes' | 'no'>;
 }
 
 /** '' = not asked yet, 'skip' = prefers not to say. */

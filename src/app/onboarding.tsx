@@ -236,6 +236,7 @@ export default function OnboardingScreen() {
             <Title text={m.situationTitle} />
             <Choices label={m.housingQ} options={m.housing} value={p.housing} skip={m.skip} onChange={(housing) => set({ housing })} />
             <Choices label={m.workQ} options={m.work} value={p.work} skip={m.skip} onChange={(work) => set({ work })} />
+            <Choices label={m.euQ} options={m.eu} value={p.eu} skip={m.skip} onChange={(eu) => set({ eu })} />
           </>
         ) : null}
         {step === 'last' ? (

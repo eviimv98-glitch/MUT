@@ -129,7 +129,7 @@ export default function TaskScreen() {
         <T className="text-[14px] leading-[20px]">{task.why}</T>
       </View>
 
-      <DoneButton doneOn={doneOn} onToggle={() => toggleDone(task.id, task.phase, phaseTaskIDs(task.phase))} />
+      <DoneButton doneOn={doneOn} onToggle={() => toggleDone(task.id, task.phase, phaseTaskIDs(task.phase, profile))} />
       <PhaseCelebration />
 
       {task.documents.length > 0 ? (

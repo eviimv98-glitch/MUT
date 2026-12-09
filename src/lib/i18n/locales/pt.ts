@@ -426,14 +426,13 @@ export const pt: Locale = {
   },
   planContent: {
     phases: {
-      before30: '30 dias antes de partir',
-      before7: '1 semana antes de partir',
-      arrive: 'Viagem e chegada',
-      settle: 'Instalar-te (primeiros 3 meses)',
-      build: 'Construir a tua vida (3 a 12 meses)',
-      beyond: '12 meses ou mais',
+      before: 'Antes de partires',
+      week1: 'Primeira semana',
+      month1: 'Primeiro mês',
+      months23: 'Meses 2 e 3',
+      year1: 'Até ao teu primeiro ano',
     },
-    stages: ['Antes\nde partir', 'Viagem\ne chegada', 'Instalar-te', 'Construir\na tua vida', '1 ano\nou mais'],
+    stages: ['Antes\nde partir', 'Primeira\nsemana', 'Primeiro\nmês', 'Meses\n2 e 3', 'Primeiro\nano'],
     topics: { documents: 'Papéis', housing: 'Casa', health: 'Saúde', money: 'Dinheiro', work: 'Trabalho', language: 'Língua', everyday: 'Dia a dia' },
     tasks: {
       'docs-ready': {
@@ -518,7 +517,7 @@ export const pt: Locale = {
       },
       address: {
         title: 'Regista a tua morada',
-        sub: 'Faz o teu {local} em 14 dias',
+        sub: 'O teu {local}',
         why: 'Registar a morada abre a porta ao número fiscal, à conta no banco e ao seguro de saúde.',
         documents: ['Passaporte', 'Contrato de arrendamento ou confirmação de quem te recebe', 'Formulário de registo'],
         steps: [

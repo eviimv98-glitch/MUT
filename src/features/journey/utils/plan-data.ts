@@ -1,20 +1,12 @@
-import type { Phase, TaskTemplate, TopicID } from '@/features/journey/types/journey';
+import type { Phase, Profile, TaskTemplate, TopicID } from '@/features/journey/types/journey';
 
+/** The 13 months, one stage each: a month before you go, then up to your first year. */
 export const PHASES: Phase[] = [
-  { id: 'before30', title: '30 days before you go', from: -30, to: -8 },
-  { id: 'before7', title: '1 week before you go', from: -7, to: -1 },
-  { id: 'arrive', title: 'Travel & arrive', from: 0, to: 6 },
-  { id: 'settle', title: 'Settle in (first 3 months)', from: 7, to: 90 },
-  { id: 'build', title: 'Build your life (3–12 months)', from: 91, to: 364 },
-  { id: 'beyond', title: '12 months and beyond', from: 365, to: 100000 },
-];
-
-export const JOURNEY_STAGES = [
-  { label: 'Before\nyou go', phases: ['before30', 'before7'] },
-  { label: 'Travel\n& arrive', phases: ['arrive'] },
-  { label: 'Settle in', phases: ['settle'] },
-  { label: 'Build\nyour life', phases: ['build'] },
-  { label: '1 year\n& beyond', phases: ['beyond'] },
+  { id: 'before', title: 'Before you go', from: -30, to: -1 },
+  { id: 'week1', title: 'First week', from: 0, to: 6 },
+  { id: 'month1', title: 'First month', from: 7, to: 30 },
+  { id: 'months23', title: 'Months 2 and 3', from: 31, to: 90 },
+  { id: 'year1', title: 'Up to your first year', from: 91, to: 100000 },
 ];
 
 export const TOPICS: { id: TopicID; label: string; sf: string; ion: string }[] = [
@@ -28,13 +20,14 @@ export const TOPICS: { id: TopicID; label: string; sf: string; ion: string }[] =
 ];
 
 const doc = { sf: 'doc.text', ion: 'document-text-outline' };
+const lookingForWork = (p: Profile) => p.work !== 'contract';
 const OFFICE_TIP =
   'Check the official website early in the morning, when new slots often appear. Ask for the cancellation list, and say: "I have just arrived and I need this for my registration. Is there any earlier date?"';
 
 export const TASKS: TaskTemplate[] = [
   {
     id: 'docs-ready',
-    phase: 'before30',
+    time: { n: 2, unit: 'h' },
     topic: 'documents',
     offset: -30,
     essential: true,
@@ -52,7 +45,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'translate',
-    phase: 'before30',
+    time: { n: 2, unit: 'w' },
     topic: 'documents',
     offset: -24,
     essential: false,
@@ -70,7 +63,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'paper-suitcase',
-    phase: 'before30',
+    time: { n: 1, unit: 'h' },
     topic: 'documents',
     offset: -18,
     essential: true,
@@ -84,7 +77,8 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'accommodation',
-    phase: 'before30',
+    time: { n: 1, unit: 'w' },
+    show: (p) => p.housing !== 'yes',
     topic: 'housing',
     offset: -14,
     essential: true,
@@ -102,7 +96,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'move-prep',
-    phase: 'before7',
+    time: { n: 2, unit: 'h' },
     topic: 'health',
     offset: -7,
     essential: true,
@@ -116,7 +110,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'first-night',
-    phase: 'before7',
+    time: { n: 30, unit: 'min' },
     topic: 'everyday',
     offset: -3,
     essential: false,
@@ -134,7 +128,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'arrive',
-    phase: 'arrive',
+    time: { n: 1, unit: 'd' },
     topic: 'everyday',
     offset: 0,
     essential: true,
@@ -148,7 +142,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'sim',
-    phase: 'arrive',
+    time: { n: 30, unit: 'min' },
     topic: 'everyday',
     offset: 1,
     essential: false,
@@ -161,14 +155,55 @@ export const TASKS: TaskTemplate[] = [
     cost: '€5 to €20 per month',
   },
   {
+    id: 'find-home',
+    topic: 'housing',
+    offset: 4,
+    essential: true,
+    icon: { sf: 'house', ion: 'home-outline' },
+    title: 'Find a home in {city}',
+    sub: 'Search real listings near you',
+    why: 'A fixed address opens almost every other step. A rental contract in your name is also what offices ask for.',
+    documents: ['Passport', 'Proof of income or savings', 'A short message about you'],
+    steps: [
+      'Open the home search for your town and save the listings you like.',
+      'Write to several at once with a short, friendly message.',
+      'Never pay a deposit before you have seen the home and signed a contract.',
+    ],
+    cost: 'Usually a deposit and the first month',
+    time: { n: 2, unit: 'w' },
+    show: (p) => p.housing !== 'yes',
+  },
+  {
+    id: 'find-job',
+    topic: 'work',
+    offset: 10,
+    essential: true,
+    icon: { sf: 'briefcase', ion: 'briefcase-outline' },
+    title: 'Look for work in {city}',
+    sub: 'Job offers near you and a CV for this country',
+    why: 'Work gives you income, routine and people to talk to. A CV in the local format gets more answers.',
+    documents: ['CV in the local format', 'Copies of your diplomas', 'References, if you have them'],
+    steps: [
+      'Create your CV for this country with MUT.',
+      'Open the job search for your town and apply to a few offers each day.',
+      'Register with the public employment service: it is free.',
+    ],
+    cost: 'Free',
+    time: { n: 3, unit: 'w' },
+    office: 'employment',
+    show: lookingForWork,
+  },
+  {
     id: 'address',
-    phase: 'settle',
+    time: { n: 2, unit: 'h' },
+    office: 'registration',
+    legalLimit: ['de', 'nl'],
     topic: 'documents',
     offset: 7,
     essential: true,
     icon: { sf: 'house', ion: 'home-outline' },
     title: 'Register your address',
-    sub: 'Get your {local} within 14 days',
+    sub: 'Your {local}',
     localKey: 'address',
     why: 'Registering your address unlocks the tax number, bank account and health insurance.',
     documents: ['Passport', 'Rental contract or host confirmation', 'Registration form'],
@@ -183,7 +218,8 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'health',
-    phase: 'settle',
+    time: { n: 1, unit: 'h' },
+    office: 'gp',
     topic: 'health',
     offset: 10,
     essential: true,
@@ -199,7 +235,8 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'tax',
-    phase: 'settle',
+    time: { n: 1, unit: 'h' },
+    office: 'tax',
     topic: 'money',
     offset: 14,
     essential: true,
@@ -216,7 +253,8 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'bank',
-    phase: 'settle',
+    time: { n: 1, unit: 'h' },
+    office: 'bank',
     topic: 'money',
     offset: 20,
     essential: true,
@@ -232,7 +270,8 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'social',
-    phase: 'settle',
+    time: { n: 1, unit: 'h' },
+    office: 'social',
     topic: 'work',
     offset: 25,
     essential: false,
@@ -248,7 +287,8 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'language',
-    phase: 'settle',
+    time: { n: 1, unit: 'h' },
+    offsetFor: (p) => (p.langLevel === 'none' || p.langLevel === 'basic' ? 3 : 30),
     topic: 'language',
     offset: 30,
     essential: false,
@@ -263,7 +303,10 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'permit',
-    phase: 'settle',
+    time: { n: 3, unit: 'h' },
+    office: 'immigration',
+    legalLimit: ['es', 'fr', 'ie'],
+    show: (p) => p.eu !== 'yes',
     topic: 'documents',
     offset: 40,
     essential: true,
@@ -284,7 +327,9 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'employment',
-    phase: 'settle',
+    time: { n: 2, unit: 'h' },
+    office: 'employment',
+    show: lookingForWork,
     topic: 'work',
     offset: 45,
     essential: false,
@@ -300,7 +345,9 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'localid',
-    phase: 'build',
+    time: { n: 2, unit: 'h' },
+    office: 'immigration',
+    show: (p) => p.eu !== 'yes',
     topic: 'documents',
     offset: 100,
     essential: true,
@@ -316,7 +363,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'recognition',
-    phase: 'build',
+    time: { n: 4, unit: 'w' },
     topic: 'work',
     offset: 120,
     essential: false,
@@ -331,7 +378,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'licence',
-    phase: 'build',
+    time: { n: 2, unit: 'h' },
     topic: 'everyday',
     offset: 150,
     essential: false,
@@ -346,7 +393,9 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'permanent',
-    phase: 'beyond',
+    time: { n: 3, unit: 'h' },
+    office: 'immigration',
+    show: (p) => p.eu !== 'yes',
     topic: 'documents',
     offset: 365,
     essential: false,
@@ -360,7 +409,7 @@ export const TASKS: TaskTemplate[] = [
   },
   {
     id: 'look-back',
-    phase: 'beyond',
+    time: { n: 15, unit: 'min' },
     topic: 'everyday',
     offset: 365,
     essential: false,

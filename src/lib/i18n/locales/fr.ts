@@ -425,14 +425,13 @@ export const fr: Locale = {
   },
   planContent: {
     phases: {
-      before30: '30 jours avant le départ',
-      before7: '1 semaine avant le départ',
-      arrive: 'Voyage et arrivée',
-      settle: 'S’installer (3 premiers mois)',
-      build: 'Construire ta vie (3 à 12 mois)',
-      beyond: '12 mois et plus',
+      before: 'Avant de partir',
+      week1: 'Première semaine',
+      month1: 'Premier mois',
+      months23: 'Mois 2 et 3',
+      year1: 'Jusqu’à ta première année',
     },
-    stages: ['Avant\nle départ', 'Voyage\net arrivée', 'S’installer', 'Construire\nta vie', '1 an\net plus'],
+    stages: ['Avant\nde partir', 'Première\nsemaine', 'Premier\nmois', 'Mois\n2 et 3', 'Première\nannée'],
     topics: { documents: 'Papiers', housing: 'Logement', health: 'Santé', money: 'Argent', work: 'Travail', language: 'Langue', everyday: 'Au quotidien' },
     tasks: {
       'docs-ready': {
@@ -517,7 +516,7 @@ export const fr: Locale = {
       },
       address: {
         title: 'Déclare ton adresse',
-        sub: 'Fais ton {local} sous 14 jours',
+        sub: 'Ton {local}',
         why: 'Déclarer ton adresse t’ouvre le numéro fiscal, le compte bancaire et l’assurance maladie.',
         documents: ['Passeport', 'Bail ou confirmation de ton hôte', 'Formulaire d’inscription'],
         steps: [

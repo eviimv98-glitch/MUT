@@ -1,16 +1,31 @@
 import type { Phase, PhaseID, Profile, TaskTemplate, TopicID } from '@/features/journey/types/journey';
 import { cityName, linkCity, localName as localTerm } from '@/features/journey/utils/countries';
 import { addDays, daysBetween, formatDate, todayISO } from '@/features/journey/utils/dates';
-import { JOURNEY_STAGES, PHASES, TASKS, TOPICS } from '@/features/journey/utils/plan-data';
+import { PHASES, TASKS, TOPICS } from '@/features/journey/utils/plan-data';
 import { getT } from '@/lib/i18n/strings';
 
 export interface ResolvedTask extends TaskTemplate {
   due: string;
+  phase: PhaseID;
   localName?: string;
 }
 
+function phaseForDay(d: number): PhaseID {
+  return (PHASES.find((p) => d >= p.from && d <= p.to) ?? (d < 0 ? PHASES[0] : PHASES[PHASES.length - 1])).id;
+}
+
+function taskOffset(t: TaskTemplate, profile: Profile): number {
+  return t.offsetFor ? t.offsetFor(profile) : t.offset;
+}
+
+/** Templates that apply to this person: no "find a home" when they have one, and so on. */
+function tasksFor(profile: Profile): TaskTemplate[] {
+  return TASKS.filter((t) => !t.show || t.show(profile));
+}
+
 export function resolveTask(t: TaskTemplate, profile: Profile): ResolvedTask {
-  const due = addDays(profile.arrival, t.offset);
+  const offset = taskOffset(t, profile);
+  const due = addDays(profile.arrival, offset);
   const localName = t.localKey ? localTerm(profile.country, t.localKey) : undefined;
   const fill = (s: string) =>
     s
@@ -20,11 +35,11 @@ export function resolveTask(t: TaskTemplate, profile: Profile): ResolvedTask {
   const tr = getT().planContent.tasks[t.id];
   const text = tr ? { ...tr, noAppointment: t.noAppointment ? (tr.noAppointment ?? t.noAppointment) : undefined } : {};
   const base = { ...t, ...text };
-  return { ...base, title: fill(base.title), sub: fill(base.sub), due, localName };
+  return { ...base, offset, phase: phaseForDay(offset), title: fill(base.title), sub: fill(base.sub), due, localName };
 }
 
 export function allTasks(profile: Profile): ResolvedTask[] {
-  return TASKS.map((t) => resolveTask(t, profile)).sort((a, b) => a.offset - b.offset);
+  return tasksFor(profile).map((t) => resolveTask(t, profile)).sort((a, b) => a.offset - b.offset);
 }
 
 export function findTask(id: string, profile: Profile): ResolvedTask | undefined {
@@ -41,14 +56,14 @@ export function currentPhase(profile: Profile): Phase {
   return PHASES.find((p) => d >= p.from && d <= p.to) ?? PHASES[0];
 }
 
-export function phaseTaskIDs(phase: PhaseID): string[] {
-  return TASKS.filter((t) => t.phase === phase).map((t) => t.id);
+export function phaseTaskIDs(phase: PhaseID, profile: Profile): string[] {
+  return allTasks(profile).filter((t) => t.phase === phase).map((t) => t.id);
 }
 
 export type PhaseStatus = 'done' | 'current' | 'later';
 
 export function phaseStatus(phase: Phase, profile: Profile, done: Record<string, string>): PhaseStatus {
-  const ids = phaseTaskIDs(phase.id);
+  const ids = phaseTaskIDs(phase.id, profile);
   if (ids.every((id) => done[id])) return 'done';
   const d = daysSinceArrival(profile);
   if (d > phase.to) return 'current';
@@ -58,7 +73,7 @@ export function phaseStatus(phase: Phase, profile: Profile, done: Record<string,
 
 export function stageIndex(profile: Profile): number {
   const phase = currentPhase(profile).id;
-  return JOURNEY_STAGES.findIndex((s) => s.phases.includes(phase));
+  return PHASES.findIndex((p) => p.id === phase);
 }
 
 export function journeyHeadline(profile: Profile): string {
@@ -83,5 +98,5 @@ export function topicLabel(id: TopicID): string {
 }
 
 export function stageLabel(i: number): string {
-  return getT().planContent.stages[i] ?? JOURNEY_STAGES[i]?.label ?? '';
+  return getT().planContent.stages[i] ?? PHASES[i]?.title.replace(' ', '\n') ?? '';
 }

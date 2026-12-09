@@ -7,17 +7,24 @@ import { useEffect, useRef, useState } from 'react';
 import { Linking, Platform } from 'react-native';
 import { Presets } from 'react-native-pulsar';
 
+import { useSubscription } from '@/contexts/SubscriptionContext';
 import { useAssistantStore } from '@/features/assistant/store/assistant-store';
 import type { ChatMessage } from '@/features/assistant/types/assistant';
 import { askAssistant } from '@/features/assistant/utils/ask-assistant';
 import { deleteQuietly, prepareLetterPhoto } from '@/features/assistant/utils/letter-photo';
+import { profilePatch } from '@/features/assistant/utils/profile-patch';
+import { suggestions } from '@/features/assistant/utils/suggestions';
 import { VOICE_LOCALE } from '@/features/assistant/utils/voice';
+import { addDeadline } from '@/features/deadlines/utils/reminders';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { cityName, countryName } from '@/features/journey/utils/countries';
-import { allTasks } from '@/features/journey/utils/schedule';
+import { checkLimit, useUsageStore } from '@/features/premium/store/usage-store';
+import type { UsageKind } from '@/features/premium/types/usage';
+import { openPaywall } from '@/features/premium/utils/gate';
 import { ApiError } from '@/lib/api';
 import { useLang } from '@/lib/i18n/lang-store';
 import { getT } from '@/lib/i18n/strings';
+import { isOnline } from '@/lib/online';
+import { track } from '@/lib/track';
 
 function errorText(err: unknown): string {
   const a = getT().assistant;
@@ -34,8 +41,13 @@ export function useAssistantScreen() {
   const add = useAssistantStore((s) => s.add);
   const dropErrors = useAssistantStore((s) => s.dropErrors);
   const clear = useAssistantStore((s) => s.clear);
+  const markAdded = useAssistantStore((s) => s.markAdded);
+  const focus = useAssistantStore((s) => s.focus);
+  const setFocus = useAssistantStore((s) => s.setFocus);
   const profile = useJourneyStore((s) => s.profile);
   const done = useJourneyStore((s) => s.done);
+  const updateProfile = useJourneyStore((s) => s.updateProfile);
+  const { isPro } = useSubscription();
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState<'text' | 'photo' | null>(null);
   const [listening, setListening] = useState(false);
@@ -54,21 +66,36 @@ export function useAssistantScreen() {
   useSpeechRecognitionEvent('end', () => setListening(false));
   useSpeechRecognitionEvent('error', () => setListening(false));
 
-  const nextStep = allTasks(profile).find((t) => !done[t.id]);
+  /** Free: 3 questions and 1 letter in total. Premium: a quiet daily fair-use cap. */
+  async function allowed(kind: UsageKind): Promise<boolean> {
+    setNotice(null);
+    if (!(await isOnline())) {
+      setNotice(getT().local.offlineAssistant);
+      return false;
+    }
+    const limit = checkLimit(kind, isPro);
+    if (limit === 'free') {
+      openPaywall(kind === 'letters' ? 'letters' : 'assistant', 'assistant');
+      return false;
+    }
+    if (limit === 'fair') {
+      setNotice(getT().local.fairUse);
+      return false;
+    }
+    return true;
+  }
 
   async function send(history: ChatMessage[], photo?: File) {
     setBusy(photo ? 'photo' : 'text');
     try {
-      const reply = await askAssistant({
-        lang,
-        country: countryName(profile.country),
-        city: cityName(profile.city),
-        step: nextStep ? nextStep.title : '',
-        history,
-        photo,
-      });
+      const reply = await askAssistant({ history, photo, focus: focus?.text });
       Presets.System.notificationSuccess();
-      add({ role: 'assistant', text: reply.text, sos: reply.sos });
+      useUsageStore.getState().count(photo ? 'letters' : 'questions');
+      if (photo) track('letter_explained', { deadline: !!reply.deadline });
+      const patch = profilePatch(reply.profile);
+      if (patch) updateProfile(patch);
+      const text = patch ? `${reply.text}\n\n${getT().local.noted}` : reply.text;
+      add({ role: 'assistant', text, sos: reply.sos, deadline: reply.deadline ?? undefined, noted: !!patch });
       if (reply.sos) router.push('/sos');
     } catch (err) {
       add({ role: 'assistant', text: errorText(err), error: true });
@@ -78,9 +105,10 @@ export function useAssistantScreen() {
     }
   }
 
-  function sendText() {
-    const text = draft.trim();
+  async function sendText(preset?: string) {
+    const text = (preset ?? draft).trim();
     if (!text || busy) return;
+    if (!(await allowed('questions'))) return;
     if (listening) ExpoSpeechRecognitionModule.stop();
     dropErrors();
     setDraft('');
@@ -128,6 +156,10 @@ export function useAssistantScreen() {
     });
   }
 
+  async function openPhotoSheet() {
+    if (await allowed('letters')) setPhotoSheet(true);
+  }
+
   async function pickPhoto(source: 'camera' | 'library') {
     setPhotoSheet(false);
     setNotice(null);
@@ -161,6 +193,19 @@ export function useAssistantScreen() {
     Linking.openURL(`whatsapp://send?text=${encoded}`).catch(() => Linking.openURL(`https://wa.me/?text=${encoded}`));
   }
 
+  /** "Añadir a Mi camino": Premium, since deadlines and reminders are. */
+  async function addToPlan(message: ChatMessage) {
+    if (!message.deadline || message.added) return;
+    if (!isPro) {
+      openPaywall('deadlines', 'assistant');
+      return;
+    }
+    const { reminders } = await addDeadline(message.deadline);
+    markAdded(message.id);
+    Presets.System.notificationSuccess();
+    setNotice(reminders ? getT().local.deadlineAdded : getT().local.deadlineAddedNoReminders);
+  }
+
   function retry() {
     const history = useAssistantStore.getState().messages.filter((m) => !m.error);
     dropErrors();
@@ -175,6 +220,11 @@ export function useAssistantScreen() {
   return {
     name: profile.name,
     messages,
+    focus,
+    clearFocus: () => setFocus(null),
+    suggestions: suggestions(profile, done, focus?.title),
+    openPhotoSheet,
+    addToPlan,
     draft,
     setDraft,
     busy,

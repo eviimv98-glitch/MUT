@@ -21,6 +21,7 @@ export const EMPTY_PROFILE: Profile = {
   lat: null,
   lon: null,
   nearest: '',
+  eu: '',
   budget: '',
   housing: '',
   work: '',
@@ -29,7 +30,7 @@ export const EMPTY_PROFILE: Profile = {
   worry: '',
 };
 
-const NO_ANSWERS: Partial<Profile> = { budget: '', housing: '', work: '', langLevel: '', sector: '', worry: '' };
+const NO_ANSWERS: Partial<Profile> = { eu: '', budget: '', housing: '', work: '', langLevel: '', sector: '', worry: '' };
 
 const initial = {
   onboarded: false,
@@ -85,13 +86,14 @@ export const useJourneyStore = create<JourneyState>()(
     {
       name: 'journey',
       storage: createJSONStorage(() => zustandStorage),
-      version: 1,
-      // v0 had Portugal and no exact place or answers.
-      migrate: (old) => {
+      version: 2,
+      // v0 had Portugal and no exact place or answers; v1 had six phases with other ids.
+      migrate: (old, version) => {
         const state = old as Partial<JourneyState> & { profile?: Partial<Profile> & { country?: string } };
         const profile = { ...EMPTY_PROFILE, place: state.profile?.city ?? EMPTY_PROFILE.place, ...state.profile } as Profile;
         if ((profile.country as string) === 'pt') Object.assign(profile, { country: 'eu', nearest: '' });
-        return { ...initial, ...state, profile } as JourneyState;
+        const phases = version < 2 ? { celebrated: [], pendingCelebration: null } : {};
+        return { ...initial, ...state, profile, ...phases } as JourneyState;
       },
     },
   ),

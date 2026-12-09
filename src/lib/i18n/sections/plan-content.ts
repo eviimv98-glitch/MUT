@@ -13,15 +13,14 @@ export interface PlanContent {
 const en: PlanContent = { phases: {}, stages: [], topics: {}, tasks: {} };
 
 const PHASES_ES: PlanContent['phases'] = {
-  before30: '30 días antes de irte',
-  before7: '1 semana antes de irte',
-  arrive: 'Viaje y llegada',
-  settle: 'Instálate (primeros 3 meses)',
-  build: 'Construye tu vida (3–12 meses)',
-  beyond: '12 meses y más',
+  before: 'Antes de irte',
+  week1: 'Primera semana',
+  month1: 'Primer mes',
+  months23: 'Meses 2 y 3',
+  year1: 'Hasta tu primer año',
 };
 
-const STAGES_ES: string[] = ['Antes\nde irte', 'Viaje\ny llegada', 'Instálate', 'Construye\ntu vida', '1 año\ny más'];
+const STAGES_ES: string[] = ['Antes\nde irte', 'Primera\nsemana', 'Primer\nmes', 'Meses\n2 y 3', 'Primer\naño'];
 
 const TOPICS_ES: PlanContent['topics'] = {
   documents: 'Documentos',
@@ -119,7 +118,7 @@ const TASKS_ES: PlanContent['tasks'] = {
   },
   address: {
     title: 'Registra tu dirección',
-    sub: 'Haz tu {local} en 14 días',
+    sub: 'Tu {local}',
     why: 'Registrar tu dirección te abre el número fiscal, la cuenta bancaria y el seguro médico.',
     documents: ['Pasaporte', 'Contrato de alquiler o confirmación de quien te aloja', 'Formulario de registro'],
     steps: [

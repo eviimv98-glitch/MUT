@@ -31,7 +31,7 @@ function Node({ status }: { status: PhaseStatus }) {
   return <View className="w-6 h-6 rounded-full border-2 border-sage-strong bg-background" />;
 }
 
-/** The six phases on one vertical line; each opens to show its steps. */
+/** The five stages on one vertical line; each opens to show its steps. */
 export function Timeline() {
   const profile = useJourneyStore((s) => s.profile);
   const done = useJourneyStore((s) => s.done);

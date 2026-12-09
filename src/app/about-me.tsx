@@ -74,6 +74,7 @@ export default function AboutMeScreen() {
       <View className="gap-5">
         <Choices label={m.housingQ} options={m.housing} value={p.housing} skip={m.skip} onChange={(housing) => updateProfile({ housing })} />
         <Choices label={m.workQ} options={m.work} value={p.work} skip={m.skip} onChange={(work) => updateProfile({ work })} />
+        <Choices label={m.euQ} options={m.eu} value={p.eu} skip={m.skip} onChange={(eu) => updateProfile({ eu })} />
         <Choices label={m.budgetQ} options={m.budget} value={p.budget} skip={m.skip} onChange={(budget) => updateProfile({ budget })} />
         <Choices label={m.langQ(countryLanguage(p.country))} options={m.langLevel} value={p.langLevel} skip={m.skip} onChange={(langLevel) => updateProfile({ langLevel })} />
         <Field label={m.sectorQ} value={p.sector} onChangeText={(sector) => updateProfile({ sector })} placeholder={m.sectorPlaceholder} />
