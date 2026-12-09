@@ -102,3 +102,41 @@ const HUBS: [string, string][] = [
   ['Vorpommern-Rügen', 'Stralsund'],
   ['Vorpommern-Greifswald', 'Greifswald'],
 ];
+
+interface NominatimPlace {
+  name: string;
+  lat: string;
+  lon: string;
+  addresstype: string;
+  address: { county?: string; state?: string; country?: string; country_code?: string };
+}
+
+/**
+ * One lookup in Nominatim (also OpenStreetMap), used only when Photon is down.
+ * Its rules forbid search-as-you-type, so this runs on an explicit tap.
+ */
+export async function lookUpPlace(text: string, country: CountryID, signal: AbortSignal): Promise<PlaceHit[]> {
+  const cc = country === 'eu' ? '' : `&countrycodes=${country}`;
+  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(text.trim())}&format=jsonv2&addressdetails=1&limit=10&featureType=settlement&accept-language=en${cc}`;
+  const res = await fetch(url, { signal, headers: { 'User-Agent': 'MUT-app/1.0 (place search)' } });
+  if (!res.ok) throw new Error(`nominatim ${res.status}`);
+  const data = (await res.json()) as NominatimPlace[];
+  const seen = new Set<string>();
+  const hits: PlaceHit[] = [];
+  for (const p of data) {
+    const code = (p.address.country_code ?? '').toUpperCase();
+    if (!p.name || !KEEP.has(p.addresstype)) continue;
+    if (country === 'eu' && !GENERAL.has(code)) continue;
+    const region = [p.address.county, p.address.state].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ');
+    const key = `${p.name}|${region}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hits.push({
+      name: p.name,
+      region: country === 'eu' && p.address.country ? [region, p.address.country].filter(Boolean).join(', ') : region,
+      lat: Number(p.lat),
+      lon: Number(p.lon),
+    });
+  }
+  return hits.slice(0, 6);
+}

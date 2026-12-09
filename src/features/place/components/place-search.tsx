@@ -8,9 +8,10 @@ import { PillButton } from '@/components/pill-button';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import type { CountryID } from '@/features/journey/types/journey';
+import { cityName } from '@/features/journey/utils/countries';
 import type { PlaceHit } from '@/features/place/types/place';
 import { bigCities } from '@/features/place/utils/big-cities';
-import { resolvePlace, searchPlaces } from '@/features/place/utils/photon';
+import { lookUpPlace, resolvePlace, searchPlaces } from '@/features/place/utils/photon';
 import { useT } from '@/lib/i18n/strings';
 
 export interface PickedPlace {
@@ -28,7 +29,7 @@ interface PlaceSearchProps {
   onChange: (place: PickedPlace | null) => void;
 }
 
-type Status = 'idle' | 'searching' | 'done' | 'offline';
+type Status = 'idle' | 'searching' | 'done' | 'offline' | 'unreachable';
 
 const pick = (country: CountryID, hit: PlaceHit): PickedPlace => {
   const { city, nearest } = resolvePlace(country, hit);
@@ -74,6 +75,21 @@ export function PlaceSearch({ country, value, onChange }: PlaceSearchProps) {
     };
   }, [text, country]);
 
+  const lookUp = () => {
+    const q = text.trim();
+    if (q.length < 2 || status !== 'offline') return;
+    setStatus('searching');
+    const ctrl = new AbortController();
+    const giveUp = setTimeout(() => ctrl.abort(), 8000);
+    lookUpPlace(q, country, ctrl.signal)
+      .then((found) => {
+        setHits(found);
+        setStatus('done');
+      })
+      .catch(() => setStatus('unreachable'))
+      .finally(() => clearTimeout(giveUp));
+  };
+
   if (value) {
     return (
       <View className="gap-3">
@@ -101,7 +117,7 @@ export function PlaceSearch({ country, value, onChange }: PlaceSearchProps) {
 
   return (
     <View className="gap-3">
-      <Field value={text} onChangeText={setText} placeholder={w.placeSearch} autoCapitalize="words" autoCorrect={false} returnKeyType="search" />
+      <Field value={text} onChangeText={setText} placeholder={w.placeSearch} autoCapitalize="words" autoCorrect={false} returnKeyType="search" onSubmitEditing={lookUp} />
       {status === 'searching' ? (
         <View className="flex-row items-center gap-2">
           <ActivityIndicator color={Palette.teal} />
@@ -112,14 +128,15 @@ export function PlaceSearch({ country, value, onChange }: PlaceSearchProps) {
         <OptionRow key={`${h.name}|${h.region}|${h.lat}`} label={h.name} sub={h.region || undefined} selected={false} onPress={() => onChange(pick(country, h))} />
       ))}
       {status === 'done' && hits.length === 0 ? <T className="text-[13px] text-muted">{w.placeNone}</T> : null}
-      {status === 'offline' ? <T className="text-[13px] text-muted">{w.placeOffline}</T> : null}
+      {status === 'offline' ? <PillButton label={w.placeLookUp(typed)} icon="map-outline" size="sm" onPress={lookUp} /> : null}
+      {status === 'unreachable' ? <T className="text-[13px] text-muted">{w.placeOffline}</T> : null}
       {typed.length >= 2 && status !== 'searching' ? (
         <PillButton label={w.placeUse(typed)} size="sm" tone="ghost" onPress={() => onChange(pick(country, { name: typed, region: '', lat: null, lon: null }))} />
       ) : null}
       {typed.length < 2 ? (
         <View className="flex-row flex-wrap gap-2">
           {chips.map((c) => (
-            <PillButton key={c.name} label={c.name} size="sm" tone="ghost" onPress={() => onChange(pick(country, { name: c.name, region: '', lat: c.lat, lon: c.lon }))} />
+            <PillButton key={c.name} label={cityName(c.name)} size="sm" tone="ghost" onPress={() => onChange(pick(country, { name: c.name, region: '', lat: c.lat, lon: c.lon }))} />
           ))}
         </View>
       ) : null}

@@ -168,7 +168,8 @@ export default function OnboardingScreen() {
     <KeyboardAwareScrollView
       className="flex-1 bg-background"
       contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-4 gap-6 grow"
-      keyboardShouldPersistTaps="handled">
+      keyboardShouldPersistTaps="handled"
+      bottomOffset={240}>
       <View className="flex-row items-center gap-3 h-10">
         <Pressable onPress={() => setI((n) => n - 1)} accessibilityLabel={t.common.back}>
           <View className="h-10 pr-3 justify-center">
@@ -214,6 +215,7 @@ export default function OnboardingScreen() {
           <>
             <Title text={w.placeTitle(countryName(p.country))} sub={w.placeSub} />
             <PlaceSearch
+              key={p.country}
               country={p.country}
               value={place}
               onChange={(picked) => {

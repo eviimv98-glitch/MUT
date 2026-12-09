@@ -70,7 +70,7 @@ export default function AssistantScreen() {
         ) : null}
       </ScrollView>
 
-      <View className="px-5 pt-2 pb-safe-offset-20 gap-2 border-t border-border bg-background">
+      <View className="px-5 pt-2 pb-safe-offset-28 gap-2 border-t border-border bg-background">
         {s.notice ? <T className="text-[13px] text-rose leading-[17px]">{s.notice}</T> : null}
         {s.photoSheet ? (
           <Card>

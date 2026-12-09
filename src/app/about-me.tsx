@@ -34,7 +34,8 @@ export default function AboutMeScreen() {
     confirmDelete({ title: m.clearTitle, message: m.clearBody, confirmLabel: m.clearConfirm, onConfirm: clearAnswers });
 
   return (
-    <KeyboardAwareScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-6" keyboardShouldPersistTaps="handled">
+    <KeyboardAwareScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-6" keyboardShouldPersistTaps="handled"
+      bottomOffset={240}>
       <BackHeader />
       <ScreenHeader title={m.knowsTitle} subtitle={m.knowsSub} />
 
@@ -63,7 +64,7 @@ export default function AboutMeScreen() {
             />
           ))}
         </View>
-        <PlaceSearch country={p.country} value={place} onChange={(picked) => updateProfile(picked ?? { ...NO_PLACE, city: COUNTRY_LIST.find((c) => c.id === p.country)?.cities[0] ?? p.city })} />
+        <PlaceSearch key={p.country} country={p.country} value={place} onChange={(picked) => updateProfile(picked ?? { ...NO_PLACE, city: COUNTRY_LIST.find((c) => c.id === p.country)?.cities[0] ?? p.city })} />
       </View>
 
       <Card list>
