@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 9a4d8fb1-ce17-40d8-85ec-c7bac3321d5d
-  modified: 2026-12-07T16:22:10.948Z
+  modified: 2026-12-09T15:44:00.115Z
 ---
 
 MUT guides people emigrating alone to Europe, from 30 days before travel to 12 months after arrival: a plan of procedures, a help directory, community, SOS and a diary, in a calm and trustworthy tone. The original layouts are design/home.jpg, plan.jpg, community.jpg and help.jpg.
@@ -21,6 +21,16 @@ Community (Dec 8 2026, user's request): ALL sample posts, people and avatars wer
 Identity: bundle id and package com.mutapp.mut, slug and scheme "mut". app.json extra has privacyUrl and termsUrl, both empty for now. Terms falls back to Apple's standard EULA, and the privacy link is hidden while privacyUrl is empty (paywall + Settings, via src/features/paywall/utils/legal-links.ts). Android performance: per-row list entering animations are off on Android (ROW_MOTION in src/lib/motion.ts), there is no glass/parallax on Android, and translations are built lazily per language.
 
 Dec 9 2026 (change 1 of 3, the vision is in AGENTS.md): countries are de, es, fr, ie (Ireland, its own procedures), nl, plus 'eu' = "Otro país de Europa · Guía general". Portugal was removed (old 'pt' profiles migrate to 'eu'). Tabs are Hoy · Mi camino · MUT (assistant) · Comunidad; the Ayuda tab is gone, and its rights, mental health and resources rows are in "Cuando lo necesites" at the end of Inicio. Onboarding is short with a progress bar and an exact-place search: Photon, then a Nominatim fallback only on tap (Nominatim forbids search-as-you-type); under 50k people it shows the nearest big city. The profile (housing, work, budget, language level; sector and worry come later from a Home card) is editable and clearable in Settings > "Lo que MUT sabe de ti" (src/app/about-me.tsx). Analytics are opt-in, off by default. Next changes: rebuilding the housing, jobs and doctors screens.
+
+Dec 9 2026 (change 2, the last big one): housing.tsx, jobs.tsx and doctors.tsx were replaced by local searches (/search/housing and /search/jobs). The per-country platforms and URL patterns live in src/features/search/utils/search-config.ts: the town from the profile, a 50 km radius and max budget, with a fallback to search by town name or Google site:. Also built:
+- "Oficinas cerca de ti" (Google Maps).
+- AI local tips, cached per town and language.
+- Mi camino (13 months, tasks adapted to the profile).
+- Mis plazos from letters, with reminders 3 days before and the day before.
+- A CV for the country, as a PDF.
+- A weekly "¿Cómo estás de verdad?" (Sundays 19:00) and "Tu adaptación".
+
+Free: profile, "Antes de irte", SOS, searches, 3 assistant questions and 1 letter, as lifetime totals. Every limit, including Premium fair use (40 messages and 10 letters a day), is in src/features/premium/utils/limits.ts. The paywall reads prices and the trial from RevenueCat, with a fallback of 9,99 / 94,99. The Test Store currently returns 79,99 US$ a year, with no trial.
 
 **Why:** local-first plan data, no user accounts; community postponed until it can be done for real and safely.
 **How to apply:** new UI copy goes into every locale file (root Stack remounts on language change); stored values stay English keys and are translated for display. Ask before adding accounts or a shared community.
