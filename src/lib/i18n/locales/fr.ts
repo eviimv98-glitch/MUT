@@ -305,7 +305,7 @@ export const fr: Locale = {
           'Demande à ta banque un relevé récent en anglais ou dans la langue du pays.',
           'Garde chaque document en photo et en PDF dans un même dossier.',
         ],
-        cost: 'Gratuit à 80 € (le renouvellement du passeport varie)',
+        cost: 'Gratuit ou jusqu’à env. 80 € (le renouvellement du passeport varie)',
       },
       translate: {
         title: 'Traduis et légalise tes documents',
@@ -317,7 +317,7 @@ export const fr: Locale = {
           'Fais faire l’apostille dans ton pays avant la traduction.',
           'Choisis un traducteur assermenté reconnu dans ton pays d’arrivée.',
         ],
-        cost: '30 € à 60 € par page (à vérifier)',
+        cost: 'Env. 30 € à 60 € par page',
       },
       'paper-suitcase': {
         title: 'Prépare ta valise de papiers',
@@ -345,7 +345,7 @@ export const fr: Locale = {
         why: 'L’assurance santé de voyage te couvre jusqu’à ton entrée dans le système du pays.',
         documents: ['Billet d’avion', 'Attestation d’assurance santé de voyage'],
         steps: ['Choisis une assurance qui couvre au moins tes 3 premiers mois.', 'Enregistre dans ton téléphone le numéro d’urgence de l’assurance.'],
-        cost: '30 € à 90 € par mois d’assurance (à vérifier)',
+        cost: 'Env. 30 € à 90 € par mois d’assurance',
       },
       'first-night': {
         title: 'Prévois ta première nuit',
@@ -355,8 +355,8 @@ export const fr: Locale = {
         steps: [
           'Cherche le train ou le bus de l’aéroport jusqu’à ton adresse.',
           'Garde une auberge près de l’aéroport comme plan B.',
-          'Au contrôle des passeports, montre ton billet, ton adresse et ta preuve de ressources.',
         ],
+        stepsNonEU: ['Au contrôle des passeports, montre ton billet, ton adresse et ta preuve de ressources.'],
         cost: 'Gratuit',
       },
       arrive: {
@@ -373,7 +373,7 @@ export const fr: Locale = {
         why: 'Les rendez-vous, les banques et les propriétaires t’appelleront ou t’écriront.',
         documents: ['Passeport'],
         steps: ['Au début, une carte SIM prépayée suffit souvent.', 'Certaines boutiques demandent ton passeport pour l’activer.'],
-        cost: '5 € à 20 € par mois',
+        cost: 'Env. 5 € à 20 € par mois',
       },
       address: {
         title: 'Déclare ton adresse',
@@ -385,7 +385,7 @@ export const fr: Locale = {
           'Remplis le formulaire avant d’y aller.',
           'Apporte tes papiers. On te donnera une attestation d’inscription.',
         ],
-        cost: 'Gratuit en général (à vérifier)',
+        cost: 'Gratuit en général',
         noAppointment: OFFICE_TIP,
       },
       health: {
@@ -394,7 +394,7 @@ export const fr: Locale = {
         why: 'Tu peux voir un médecin traitant et te soigner pour pas cher.',
         documents: ['Passeport', 'Déclaration d’adresse', 'Contrat de travail ou inscription aux études'],
         steps: ['Choisis une caisse publique ou un centre de santé.', 'Envoie tes papiers en ligne ou sur place.', 'Attends ta carte par la poste.'],
-        cost: 'Selon tes revenus (à vérifier)',
+        cost: 'Selon tes revenus',
       },
       tax: {
         title: 'Obtiens ton numéro fiscal',
@@ -411,7 +411,7 @@ export const fr: Locale = {
         why: 'Le salaire, le loyer et presque toutes les factures passent par un compte local.',
         documents: ['Passeport', 'Déclaration d’adresse', 'Numéro fiscal'],
         steps: ['Compare plusieurs banques, aussi les banques en ligne.', 'Demande un compte sans frais mensuels.', 'Active la banque en ligne chez toi.'],
-        cost: '0 € à 10 € par mois',
+        cost: 'Env. 0 € à 10 € par mois',
       },
       social: {
         title: 'Obtiens ton numéro de sécurité sociale',
@@ -439,7 +439,7 @@ export const fr: Locale = {
           'Envoie ou apporte tous les documents de la liste.',
           'Garde le récépissé. Il prouve que ta demande est en cours.',
         ],
-        cost: '50 € à 110 € (à vérifier)',
+        cost: 'Env. 50 € à 110 €',
         noAppointment: OFFICE_TIP,
       },
       employment: {
@@ -456,7 +456,7 @@ export const fr: Locale = {
         why: 'Ta carte locale prouve qui tu es au quotidien.',
         documents: ['Passeport', 'Décision pour ton titre de séjour', 'Photo biométrique'],
         steps: ['Prends rendez-vous pour récupérer ta carte.', 'Apporte tes anciens papiers pour comparaison.'],
-        cost: '15 € à 40 € (à vérifier)',
+        cost: 'Env. 15 € à 40 €',
         noAppointment: OFFICE_TIP,
       },
       recognition: {
@@ -465,7 +465,7 @@ export const fr: Locale = {
         why: 'Tu peux travailler dans ton métier et gagner ce que tu mérites.',
         documents: ['Diplôme avec apostille', 'Traduction assermentée', 'Relevé de notes'],
         steps: ['Cherche le bureau pour ton métier.', 'Envoie ton dossier et garde des copies.'],
-        cost: '100 € à 600 € (à vérifier)',
+        cost: 'Env. 100 € à 600 €',
       },
       licence: {
         title: 'Échange ton permis de conduire',
@@ -473,7 +473,7 @@ export const fr: Locale = {
         why: 'Certains permis ne sont valables que quelques mois après l’arrivée.',
         documents: ['Permis de conduire', 'Traduction', 'Passeport', 'Photo'],
         steps: ['Regarde si ton pays a un accord d’échange.', 'Fais la demande avant la date limite.'],
-        cost: '30 € à 80 € (à vérifier)',
+        cost: 'Env. 30 € à 80 €',
       },
       permanent: {
         title: 'Demande la résidence permanente',
@@ -481,7 +481,81 @@ export const fr: Locale = {
         why: 'La résidence longue durée donne plus de stabilité et moins de renouvellements.',
         documents: ['Historique de résidence', 'Preuve de revenus', 'Certificat de langue (parfois)'],
         steps: ['Regarde combien d’années il te faut.', 'Commence tôt à rassembler les preuves.'],
-        cost: 'Variable (à vérifier)',
+        cost: 'Variable',
+      },
+      'address-nl': {
+        title: 'Déclare ton adresse et obtiens ton BSN',
+        sub: 'Ton {local} à la mairie',
+        why: 'Quand tu t’inscris à la mairie, tu reçois ton BSN, ton numéro de citoyen. Il te faut pour le travail, la banque, l’assurance santé et les impôts.',
+        documents: ['Passeport', 'Bail ou accord écrit du locataire principal', 'Formulaire d’inscription, si ta commune le demande'],
+        steps: [
+          'Prends rendez-vous à ta mairie (gemeente) sur son site.',
+          'Apporte tes documents. Ils enregistrent ton adresse.',
+          'Tu reçois ton BSN sur place ou par courrier quelques jours après. Garde-le bien.',
+        ],
+        cost: 'Gratuit en général',
+        noAppointment: OFFICE_TIP,
+      },
+      'proof-address': {
+        title: 'Obtiens un justificatif de domicile',
+        sub: 'Une facture, un bail ou une lettre de la banque à ton nom',
+        why: 'Les banques et les administrations le demandent pour savoir où tu habites.',
+        documents: ['Bail à ton nom', 'Facture d’électricité, de gaz, d’internet ou de téléphone', 'Lettre de ta banque'],
+        steps: [
+          'Demande un bail ou une facture à ton nom dès que possible.',
+          'Si tu vis chez quelqu’un, demande à l’administration quels papiers elle accepte.',
+          'Garde une copie en photo et en PDF.',
+        ],
+        cost: 'Gratuit',
+      },
+      'health-de': {
+        title: 'Choisis ton assurance santé (publique ou privée, elle est obligatoire)',
+        sub: 'Ta {local}',
+        why: 'En Allemagne, tout le monde doit avoir une assurance santé. La plupart des gens choisissent une caisse publique (Krankenkasse).',
+        documents: ['Passeport', 'Déclaration d’adresse', 'Contrat de travail ou inscription aux études'],
+        steps: [
+          'Compare quelques caisses publiques. Elles couvrent toutes l’essentiel.',
+          'Demande si l’assurance privée est possible dans ton cas.',
+          'Inscris-toi en ligne et donne ton numéro d’assurance à ton employeur.',
+        ],
+        cost: 'Selon tes revenus',
+      },
+      'health-ie': {
+        title: 'Inscris-toi chez un médecin traitant (GP)',
+        sub: 'Avec la medical card si tu gagnes peu',
+        why: 'Ton GP est ton premier contact pour tout problème de santé. Avec la medical card, les visites chez le GP sont gratuites.',
+        documents: ['Passeport', 'PPS number', 'Justificatif de domicile', 'Justificatif de revenus, pour la medical card'],
+        steps: [
+          'Cherche un GP près de chez toi qui prend de nouveaux patients.',
+          'Appelle ou passe et demande à t’inscrire.',
+          'Si tu gagnes peu, demande la medical card au HSE.',
+        ],
+        cost: 'Selon le GP. Gratuit avec la medical card',
+      },
+      'health-nl': {
+        title: 'Souscris l’assurance santé de base obligatoire (basisverzekering)',
+        sub: 'Compare les assureurs et choisis-en un',
+        why: 'Aux Pays-Bas, toute personne qui y vit ou y travaille doit avoir l’assurance santé de base.',
+        documents: ['Passeport', 'BSN', 'Déclaration d’adresse'],
+        steps: [
+          'Compare les assureurs sur un site de comparaison indépendant.',
+          'Choisis-en un et inscris-toi en ligne avec ton BSN.',
+          'Si tu gagnes peu, renseigne-toi sur l’allocation santé (zorgtoeslag).',
+        ],
+        cost: 'Selon l’assureur',
+      },
+      'eu-cert': {
+        title: 'Demande ton certificat d’enregistrement de citoyen de l’UE (NIE)',
+        sub: 'Si tu restes plus de 3 mois',
+        why: 'C’est la preuve officielle que tu vis en Espagne. Il porte ton NIE, le numéro qu’il te faut pour le travail, la banque et les impôts.',
+        documents: ['Passeport ou carte d’identité nationale', 'Formulaire EX-18, rempli', 'Taxe 790 code 012, payée', 'Contrat de travail, inscription aux études, ou preuve de ressources et d’assurance santé'],
+        steps: [
+          'Prends rendez-vous (cita) pour le « certificado de registro de ciudadano de la UE ».',
+          'Remplis le formulaire EX-18 et paie la taxe dans une banque.',
+          'Apporte les originaux et une copie de chacun. Garde bien le certificat.',
+        ],
+        cost: 'Une petite taxe (formulaire 790-012)',
+        noAppointment: OFFICE_TIP,
       },
       'look-back': {
         title: 'Regarde ta première année',

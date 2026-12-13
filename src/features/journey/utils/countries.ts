@@ -102,7 +102,7 @@ export const COUNTRIES: Record<CountryID, Country> = {
       address: 'BRP-inschrijving',
       tax: 'BSN',
       permit: 'Verblijfsvergunning',
-      health: 'Zorgverzekering',
+      health: 'Basisverzekering',
       bank: 'Bankrekening',
       social: 'BSN',
       employment: 'UWV',

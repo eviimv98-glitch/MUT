@@ -319,7 +319,7 @@ export const ro: Locale = {
           'Cere băncii un extras recent în engleză sau în limba țării.',
           'Salvează fiecare act ca poză și ca PDF, în același dosar.',
         ],
-        cost: 'Gratuit – 80 € (reînnoirea pașaportului variază)',
+        cost: 'Gratuit sau până la aprox. 80 € (reînnoirea pașaportului variază)',
       },
       translate: {
         title: 'Tradu și legalizează actele',
@@ -331,7 +331,7 @@ export const ro: Locale = {
           'Pune apostila acasă, înainte de traducere.',
           'Alege un traducător autorizat recunoscut în țara în care mergi.',
         ],
-        cost: '30–60 € pe pagină (verifică)',
+        cost: 'Aprox. 30–60 € pe pagină',
       },
       'paper-suitcase': {
         title: 'Fă-ți valiza cu acte',
@@ -359,7 +359,7 @@ export const ro: Locale = {
         why: 'O asigurare medicală de călătorie te protejează până intri în sistemul de sănătate al țării.',
         documents: ['Bilet de avion', 'Polița de asigurare medicală'],
         steps: ['Alege o asigurare pentru măcar primele 3 luni.', 'Salvează în telefon numărul de urgență al asigurării.'],
-        cost: '30–90 € pe lună de asigurare (verifică)',
+        cost: 'Aprox. 30–90 € pe lună de asigurare',
       },
       'first-night': {
         title: 'Plănuiește prima noapte',
@@ -369,8 +369,8 @@ export const ro: Locale = {
         steps: [
           'Caută trenul sau autobuzul de la aeroport până la adresa ta.',
           'Alege un hostel lângă aeroport ca plan B.',
-          'La controlul pașapoartelor arată biletul, adresa și dovada banilor.',
         ],
+        stepsNonEU: ['La controlul pașapoartelor arată biletul, adresa și dovada banilor.'],
         cost: 'Gratuit',
       },
       arrive: {
@@ -387,7 +387,7 @@ export const ro: Locale = {
         why: 'Birourile, băncile și proprietarii te vor suna sau îți vor scrie.',
         documents: ['Pașaport'],
         steps: ['La început ajunge de obicei o cartelă preplătită.', 'Unele magazine cer pașaportul ca s-o activeze.'],
-        cost: '5–20 € pe lună',
+        cost: 'Aprox. 5–20 € pe lună',
       },
       address: {
         title: 'Înregistrează-ți adresa',
@@ -399,7 +399,7 @@ export const ro: Locale = {
           'Completează formularul dinainte.',
           'Du actele. Îți vor da o dovadă a înregistrării.',
         ],
-        cost: 'De obicei gratuit (verifică)',
+        cost: 'De obicei gratuit',
         noAppointment: OFFICE_TIP,
       },
       health: {
@@ -408,7 +408,7 @@ export const ro: Locale = {
         why: 'Poți merge la medicul de familie și te poți trata ieftin.',
         documents: ['Pașaport', 'Înregistrarea adresei', 'Contract de muncă sau înscriere la studii'],
         steps: ['Alege o casă de asigurări publică sau un centru medical.', 'Trimite actele online sau mergi personal.', 'Așteaptă cardul prin poștă.'],
-        cost: 'Depinde de venit (verifică)',
+        cost: 'Depinde de venit',
       },
       tax: {
         title: 'Obține codul fiscal',
@@ -425,7 +425,7 @@ export const ro: Locale = {
         why: 'Salariul, chiria și majoritatea facturilor trec printr-un cont local.',
         documents: ['Pașaport', 'Înregistrarea adresei', 'Cod fiscal'],
         steps: ['Compară câteva bănci, și pe cele online.', 'Cere un cont fără taxă lunară.', 'Activează banca online acasă.'],
-        cost: '0–10 € pe lună',
+        cost: 'Aprox. 0–10 € pe lună',
       },
       social: {
         title: 'Obține numărul de asigurări sociale',
@@ -453,7 +453,7 @@ export const ro: Locale = {
           'Trimite sau du toate actele de pe listă.',
           'Păstrează chitanța. Arată că cererea ta e în lucru.',
         ],
-        cost: '50–110 € (verifică)',
+        cost: 'Aprox. 50–110 €',
         noAppointment: OFFICE_TIP,
       },
       employment: {
@@ -470,7 +470,7 @@ export const ro: Locale = {
         why: 'Actul local arată cine ești în viața de zi cu zi.',
         documents: ['Pașaport', 'Decizia pentru permisul de ședere', 'Poză biometrică'],
         steps: ['Fă-ți programare ca să ridici cardul.', 'Ia cu tine actele vechi pentru verificare.'],
-        cost: '15–40 € (verifică)',
+        cost: 'Aprox. 15–40 €',
         noAppointment: OFFICE_TIP,
       },
       recognition: {
@@ -479,7 +479,7 @@ export const ro: Locale = {
         why: 'Poți lucra în meseria ta și câștiga cât meriți.',
         documents: ['Diplomă cu apostilă', 'Traducere autorizată', 'Foaia matricolă'],
         steps: ['Găsește instituția pentru meseria ta.', 'Trimite actele și păstrează copii.'],
-        cost: '100–600 € (verifică)',
+        cost: 'Aprox. 100–600 €',
       },
       licence: {
         title: 'Schimbă-ți permisul de conducere',
@@ -487,7 +487,7 @@ export const ro: Locale = {
         why: 'Unele permise sunt valabile doar câteva luni după ce ajungi.',
         documents: ['Permis de conducere', 'Traducere', 'Pașaport', 'Poză'],
         steps: ['Verifică dacă țara ta are acord de schimb.', 'Fă cererea înainte de termen.'],
-        cost: '30–80 € (verifică)',
+        cost: 'Aprox. 30–80 €',
       },
       permanent: {
         title: 'Cere ședere permanentă',
@@ -495,7 +495,81 @@ export const ro: Locale = {
         why: 'Un permis lung îți dă mai multă siguranță și mai puține reînnoiri.',
         documents: ['Istoricul șederii', 'Dovada venitului', 'Certificat de limbă (uneori)'],
         steps: ['Verifică de câți ani e nevoie.', 'Începe să strângi dovezile din timp.'],
-        cost: 'Variază (verifică)',
+        cost: 'Variază',
+      },
+      'address-nl': {
+        title: 'Înregistrează-ți adresa și obține BSN-ul',
+        sub: '{local} la primărie',
+        why: 'Când te înregistrezi la primărie, primești BSN-ul, numărul tău de cetățean. Îți trebuie pentru muncă, bancă, asigurarea de sănătate și taxe.',
+        documents: ['Pașaport', 'Contract de închiriere sau acordul scris al chiriașului principal', 'Formular de înregistrare, dacă îl cere primăria ta'],
+        steps: [
+          'Fă-ți programare la primăria ta (gemeente) pe site-ul ei.',
+          'Du-ți documentele. Îți înregistrează adresa.',
+          'Primești BSN-ul acolo sau prin poștă după câteva zile. Păstrează-l bine.',
+        ],
+        cost: 'De obicei gratuit',
+        noAppointment: OFFICE_TIP,
+      },
+      'proof-address': {
+        title: 'Obține o dovadă de domiciliu',
+        sub: 'O factură, un contract sau o scrisoare de la bancă pe numele tău',
+        why: 'Băncile și instituțiile o cer ca să știe unde locuiești.',
+        documents: ['Contract de închiriere pe numele tău', 'Factură de curent, gaz, internet sau telefon', 'Scrisoare de la banca ta'],
+        steps: [
+          'Cere cât mai repede un contract de închiriere sau o factură pe numele tău.',
+          'Dacă locuiești la altcineva, întreabă la instituție ce acte acceptă.',
+          'Păstrează o copie ca poză și ca PDF.',
+        ],
+        cost: 'Gratuit',
+      },
+      'health-de': {
+        title: 'Alege-ți asigurarea de sănătate (publică sau privată, e obligatorie)',
+        sub: '{local}',
+        why: 'În Germania toată lumea trebuie să aibă asigurare de sănătate. Majoritatea aleg o casă publică (Krankenkasse).',
+        documents: ['Pașaport', 'Înregistrarea adresei', 'Contract de muncă sau înscriere la studii'],
+        steps: [
+          'Compară câteva case publice. Toate acoperă ce e de bază.',
+          'Întreabă dacă asigurarea privată e o opțiune în cazul tău.',
+          'Înscrie-te online și dă-i angajatorului numărul de asigurare.',
+        ],
+        cost: 'Depinde de venit',
+      },
+      'health-ie': {
+        title: 'Înscrie-te la un medic de familie (GP)',
+        sub: 'Cu medical card dacă ai venituri mici',
+        why: 'GP-ul e primul loc unde mergi cu orice problemă de sănătate. Cu medical card, vizitele la GP sunt gratuite.',
+        documents: ['Pașaport', 'PPS number', 'Dovadă de domiciliu', 'Dovadă de venit, pentru medical card'],
+        steps: [
+          'Caută un GP aproape de tine care primește pacienți noi.',
+          'Sună sau mergi acolo și cere să te înscrie.',
+          'Dacă ai venituri mici, cere medical card de la HSE.',
+        ],
+        cost: 'Depinde de GP. Gratuit cu medical card',
+      },
+      'health-nl': {
+        title: 'Fă-ți asigurarea de sănătate de bază obligatorie (basisverzekering)',
+        sub: 'Compară asigurătorii și alege unul',
+        why: 'În Țările de Jos, oricine locuiește sau lucrează acolo trebuie să aibă asigurarea de sănătate de bază.',
+        documents: ['Pașaport', 'BSN', 'Înregistrarea adresei'],
+        steps: [
+          'Compară asigurătorii pe un site independent de comparație.',
+          'Alege unul și înscrie-te online cu BSN-ul tău.',
+          'Dacă ai venituri mici, întreabă de ajutorul pentru sănătate (zorgtoeslag).',
+        ],
+        cost: 'Depinde de asigurător',
+      },
+      'eu-cert': {
+        title: 'Cere certificatul de înregistrare de cetățean UE (NIE)',
+        sub: 'Dacă stai mai mult de 3 luni',
+        why: 'E dovada oficială că locuiești în Spania. Are NIE-ul tău, numărul de care ai nevoie pentru muncă, bancă și taxe.',
+        documents: ['Pașaport sau carte de identitate', 'Formularul EX-18, completat', 'Taxa 790 cod 012, plătită', 'Contract de muncă, înscriere la studii sau dovadă de mijloace și asigurare de sănătate'],
+        steps: [
+          'Fă-ți programare (cita) pentru „certificado de registro de ciudadano de la UE”.',
+          'Completează formularul EX-18 și plătește taxa la o bancă.',
+          'Du originalele și câte o copie. Păstrează bine certificatul.',
+        ],
+        cost: 'O taxă mică (formularul 790-012)',
+        noAppointment: OFFICE_TIP,
       },
       'look-back': {
         title: 'Privește înapoi la primul tău an',

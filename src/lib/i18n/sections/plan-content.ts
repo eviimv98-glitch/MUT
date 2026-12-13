@@ -1,6 +1,6 @@
 import type { PhaseID, TaskTemplate, TopicID } from '@/features/journey/types/journey';
 
-export type TaskText = Pick<TaskTemplate, 'title' | 'sub' | 'why' | 'documents' | 'steps' | 'cost'> & { noAppointment?: string };
+export type TaskText = Pick<TaskTemplate, 'title' | 'sub' | 'why' | 'documents' | 'steps' | 'cost'> & { noAppointment?: string; stepsNonEU?: string[] };
 
 /** Plan text by id. English lives with the plan data itself; any missing entry falls back to it. */
 export interface PlanContent {
@@ -46,7 +46,7 @@ const TASKS_ES: PlanContent['tasks'] = {
       'Pide a tu banco un extracto reciente en inglés o en el idioma local.',
       'Guarda cada documento como foto y como PDF en una misma carpeta.',
     ],
-    cost: 'Gratis a 80 € (la renovación del pasaporte varía)',
+    cost: 'Gratis o hasta aprox. 80 € (la renovación del pasaporte varía)',
   },
   translate: {
     title: 'Traduce y legaliza documentos',
@@ -58,7 +58,7 @@ const TASKS_ES: PlanContent['tasks'] = {
       'Consigue la apostilla en tu país antes de traducir.',
       'Usa un traductor jurado reconocido en tu destino.',
     ],
-    cost: '30 € a 60 € por página (por confirmar)',
+    cost: 'Aprox. 30 € a 60 € por página',
   },
   'paper-suitcase': {
     title: 'Prepara tu maleta de papeles',
@@ -86,7 +86,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'El seguro médico de viaje te cubre hasta que entres en el sistema local.',
     documents: ['Billete de avión', 'Certificado del seguro médico de viaje'],
     steps: ['Elige un seguro que cubra al menos tus primeros 3 meses.', 'Guarda en el móvil el número de emergencias del seguro.'],
-    cost: '30 € a 90 € al mes de seguro (por confirmar)',
+    cost: 'Aprox. 30 € a 90 € al mes de seguro',
   },
   'first-night': {
     title: 'Planea tu primera noche',
@@ -96,8 +96,8 @@ const TASKS_ES: PlanContent['tasks'] = {
     steps: [
       'Busca el tren o el autobús del aeropuerto a tu dirección.',
       'Ten un hostal cerca del aeropuerto como plan B.',
-      'En el control de pasaportes, muestra tu billete, la dirección y la prueba de fondos.',
     ],
+    stepsNonEU: ['En el control de pasaportes, muestra tu billete, la dirección y la prueba de fondos.'],
     cost: 'Gratis',
   },
   arrive: {
@@ -114,7 +114,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'Las citas, los bancos y los caseros te llamarán o escribirán.',
     documents: ['Pasaporte'],
     steps: ['Al principio suele bastar con una SIM de prepago.', 'Algunas tiendas piden tu pasaporte para activarla.'],
-    cost: '5 € a 20 € al mes',
+    cost: 'Aprox. 5 € a 20 € al mes',
   },
   address: {
     title: 'Registra tu dirección',
@@ -126,7 +126,7 @@ const TASKS_ES: PlanContent['tasks'] = {
       'Rellena el formulario de registro antes de ir.',
       'Lleva tus documentos. Te darán un certificado de registro.',
     ],
-    cost: 'Normalmente gratis (por confirmar)',
+    cost: 'Normalmente gratis',
     noAppointment: OFFICE_TIP,
   },
   health: {
@@ -135,7 +135,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'Te permite ir al médico de cabecera y recibir atención a bajo coste.',
     documents: ['Pasaporte', 'Registro de dirección', 'Contrato de trabajo o matrícula de estudios'],
     steps: ['Elige una aseguradora pública o un centro de salud.', 'Envía tus documentos en línea o en persona.', 'Espera tu tarjeta por correo.'],
-    cost: 'Depende de los ingresos (por confirmar)',
+    cost: 'Depende de los ingresos',
   },
   tax: {
     title: 'Consigue tu número fiscal',
@@ -152,7 +152,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'El sueldo, el alquiler y casi todas las facturas pasan por una cuenta local.',
     documents: ['Pasaporte', 'Registro de dirección', 'Número fiscal'],
     steps: ['Compara varios bancos, también los digitales.', 'Pide una cuenta sin comisión mensual.', 'Activa la banca en línea en casa.'],
-    cost: '0 € a 10 € al mes',
+    cost: 'Aprox. 0 € a 10 € al mes',
   },
   social: {
     title: 'Consigue tu número de la seguridad social',
@@ -180,7 +180,7 @@ const TASKS_ES: PlanContent['tasks'] = {
       'Sube o lleva todos los documentos de la lista.',
       'Guarda el resguardo. Demuestra que tu solicitud está en trámite.',
     ],
-    cost: '50 € a 110 € (por confirmar)',
+    cost: 'Aprox. 50 € a 110 €',
     noAppointment: OFFICE_TIP,
   },
   employment: {
@@ -197,7 +197,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'Tu tarjeta local demuestra quién eres en el día a día.',
     documents: ['Pasaporte', 'Resolución del permiso de residencia', 'Foto biométrica'],
     steps: ['Pide cita para recoger tu tarjeta.', 'Lleva tus documentos antiguos para cotejarlos.'],
-    cost: '15 € a 40 € (por confirmar)',
+    cost: 'Aprox. 15 € a 40 €',
     noAppointment: OFFICE_TIP,
   },
   recognition: {
@@ -206,7 +206,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'Te permite trabajar en tu profesión y ganar lo que mereces.',
     documents: ['Título con apostilla', 'Traducción jurada', 'Certificado de notas'],
     steps: ['Busca la oficina de tu profesión.', 'Envía tu expediente y guarda copias.'],
-    cost: '100 € a 600 € (por confirmar)',
+    cost: 'Aprox. 100 € a 600 €',
   },
   licence: {
     title: 'Canjea tu permiso de conducir',
@@ -214,7 +214,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'Algunos permisos solo valen unos meses después de llegar.',
     documents: ['Permiso de conducir', 'Traducción', 'Pasaporte', 'Foto'],
     steps: ['Mira si tu país tiene convenio de canje.', 'Solicítalo antes del plazo.'],
-    cost: '30 € a 80 € (por confirmar)',
+    cost: 'Aprox. 30 € a 80 €',
   },
   permanent: {
     title: 'Solicita la residencia permanente',
@@ -222,7 +222,81 @@ const TASKS_ES: PlanContent['tasks'] = {
     why: 'La residencia de larga duración da más estabilidad y menos renovaciones.',
     documents: ['Historial de residencia', 'Prueba de ingresos', 'Certificado de idioma (a veces)'],
     steps: ['Mira cuántos años necesitas.', 'Empieza a reunir pruebas pronto.'],
-    cost: 'Varía (por confirmar)',
+    cost: 'Varía',
+  },
+  'address-nl': {
+    title: 'Registra tu dirección y consigue tu BSN',
+    sub: 'Tu {local} en el ayuntamiento',
+    why: 'Al registrarte en el ayuntamiento recibes tu BSN, tu número de servicio al ciudadano. Lo necesitas para trabajar, el banco, el seguro médico y los impuestos.',
+    documents: ['Pasaporte', 'Contrato de alquiler o permiso por escrito del inquilino principal', 'Formulario de registro, si tu ayuntamiento lo pide'],
+    steps: [
+      'Pide cita en tu ayuntamiento (gemeente) en su web.',
+      'Lleva tus documentos. Registran tu dirección.',
+      'Te dan el BSN allí o por correo unos días después. Guárdalo bien.',
+    ],
+    cost: 'Normalmente gratis',
+    noAppointment: OFFICE_TIP,
+  },
+  'proof-address': {
+    title: 'Consigue un justificante de domicilio',
+    sub: 'Una factura, contrato o carta del banco a tu nombre',
+    why: 'Los bancos y las oficinas lo piden para saber dónde vives.',
+    documents: ['Contrato de alquiler a tu nombre', 'Factura de luz, gas, internet o teléfono', 'Carta de tu banco'],
+    steps: [
+      'Pide un contrato de alquiler o una factura a tu nombre cuanto antes.',
+      'Si vives en casa de otra persona, pregunta en la oficina qué papeles aceptan.',
+      'Guarda una copia en foto y en PDF.',
+    ],
+    cost: 'Gratis',
+  },
+  'health-de': {
+    title: 'Elige tu seguro médico (público o privado, es obligatorio)',
+    sub: 'Tu {local}',
+    why: 'En Alemania todo el mundo debe tener seguro médico. La mayoría se apunta a una aseguradora pública (Krankenkasse).',
+    documents: ['Pasaporte', 'Registro de dirección', 'Contrato de trabajo o matrícula de estudios'],
+    steps: [
+      'Compara varias aseguradoras públicas. Todas cubren lo básico.',
+      'Pregunta si en tu caso puedes elegir un seguro privado.',
+      'Date de alta en línea y da tu número de seguro a tu empresa.',
+    ],
+    cost: 'Depende de los ingresos',
+  },
+  'health-ie': {
+    title: 'Regístrate con un médico de cabecera (GP)',
+    sub: 'Con la medical card si tienes pocos ingresos',
+    why: 'Tu GP es el primer sitio al que ir con cualquier problema de salud. Con la medical card, las visitas al GP son gratis.',
+    documents: ['Pasaporte', 'PPS number', 'Justificante de domicilio', 'Justificante de ingresos, para la medical card'],
+    steps: [
+      'Busca un GP cerca de ti que acepte pacientes nuevos.',
+      'Llama o ve y pide que te registren.',
+      'Si tienes pocos ingresos, solicita la medical card al HSE.',
+    ],
+    cost: 'Depende del GP. Gratis con la medical card',
+  },
+  'health-nl': {
+    title: 'Contrata el seguro médico básico obligatorio (basisverzekering)',
+    sub: 'Compara aseguradoras y elige una',
+    why: 'En Países Bajos, todas las personas que viven o trabajan allí deben tener el seguro médico básico.',
+    documents: ['Pasaporte', 'BSN', 'Registro de dirección'],
+    steps: [
+      'Compara aseguradoras en una web de comparación independiente.',
+      'Elige una y date de alta en línea con tu BSN.',
+      'Si tienes pocos ingresos, pregunta por la ayuda sanitaria (zorgtoeslag).',
+    ],
+    cost: 'Depende de la aseguradora',
+  },
+  'eu-cert': {
+    title: 'Pide tu certificado de registro de ciudadano de la UE (NIE)',
+    sub: 'Si te quedas más de 3 meses',
+    why: 'Es la prueba oficial de que vives en España. Lleva tu NIE, el número que necesitas para trabajar, el banco y los impuestos.',
+    documents: ['Pasaporte o documento de identidad de tu país', 'Formulario EX-18, relleno', 'Tasa 790 código 012, pagada', 'Contrato de trabajo, matrícula de estudios, o prueba de medios y seguro médico'],
+    steps: [
+      'Pide cita para el "certificado de registro de ciudadano de la UE".',
+      'Rellena el formulario EX-18 y paga la tasa en un banco.',
+      'Lleva los originales y una copia de cada uno. Guarda bien el certificado.',
+    ],
+    cost: 'Una tasa pequeña (modelo 790-012)',
+    noAppointment: OFFICE_TIP,
   },
   'look-back': {
     title: 'Mira atrás tu primer año',

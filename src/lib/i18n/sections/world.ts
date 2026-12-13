@@ -51,6 +51,10 @@ const en = {
   yourEuropeLicence: 'Your Europe: your driving licence',
   yourEuropeBank: 'Your Europe: your right to a bank account',
   eures: 'EURES: jobs across Europe',
+  medicalCard: 'Medical card: GP visits for free if you earn little (HSE)',
+  euCertInfo: 'EU registration certificate: official page',
+  euCertForm: 'Form EX-18 (PDF)',
+  euCertFormSub: 'Fill it in, print it and bring it',
 };
 
 type World = typeof en;
@@ -105,6 +109,10 @@ const es: World = {
   yourEuropeLicence: 'Tu Europa: tu carné de conducir',
   yourEuropeBank: 'Tu Europa: tu derecho a una cuenta bancaria',
   eures: 'EURES: empleo en toda Europa',
+  medicalCard: 'Medical card: médico gratis si ganas poco (HSE)',
+  euCertInfo: 'Certificado de registro UE: página oficial',
+  euCertForm: 'Formulario EX-18 (PDF)',
+  euCertFormSub: 'Rellénalo, imprímelo y llévalo',
 };
 
 const fr: World = {
@@ -157,6 +165,10 @@ const fr: World = {
   yourEuropeLicence: 'L’Europe est à vous : ton permis de conduire',
   yourEuropeBank: 'L’Europe est à vous : ton droit à un compte bancaire',
   eures: 'EURES : l’emploi dans toute l’Europe',
+  medicalCard: 'Medical card : médecin gratuit si tu gagnes peu (HSE)',
+  euCertInfo: 'Certificat d’enregistrement UE : page officielle',
+  euCertForm: 'Formulaire EX-18 (PDF)',
+  euCertFormSub: 'Remplis-le, imprime-le et apporte-le',
 };
 
 const pt: World = {
@@ -209,6 +221,10 @@ const pt: World = {
   yourEuropeLicence: 'A sua Europa: a tua carta de condução',
   yourEuropeBank: 'A sua Europa: o teu direito a uma conta bancária',
   eures: 'EURES: emprego em toda a Europa',
+  medicalCard: 'Medical card: médico grátis se ganhas pouco (HSE)',
+  euCertInfo: 'Certificado de registo UE: página oficial',
+  euCertForm: 'Formulário EX-18 (PDF)',
+  euCertFormSub: 'Preenche, imprime e leva contigo',
 };
 
 const ar: World = {
@@ -261,6 +277,10 @@ const ar: World = {
   yourEuropeLicence: 'أوروبا الخاصة بك: رخصة القيادة',
   yourEuropeBank: 'أوروبا الخاصة بك: حقك في حساب بنكي',
   eures: 'EURES: وظائف في كل أوروبا',
+  medicalCard: 'Medical card: طبيب مجاني إذا كان دخلك قليلًا (HSE)',
+  euCertInfo: 'شهادة تسجيل مواطن الاتحاد الأوروبي: الصفحة الرسمية',
+  euCertForm: 'استمارة EX-18 (PDF)',
+  euCertFormSub: 'املأها واطبعها وخذها معك',
 };
 
 const uk: World = {
@@ -313,6 +333,10 @@ const uk: World = {
   yourEuropeLicence: 'Твоя Європа: посвідчення водія',
   yourEuropeBank: 'Твоя Європа: право на банківський рахунок',
   eures: 'EURES: робота по всій Європі',
+  medicalCard: 'Medical card: безкоштовний лікар, якщо заробляєш мало (HSE)',
+  euCertInfo: 'Сертифікат реєстрації громадянина ЄС: офіційна сторінка',
+  euCertForm: 'Форма EX-18 (PDF)',
+  euCertFormSub: 'Заповни, роздрукуй і візьми з собою',
 };
 
 const ro: World = {
@@ -365,6 +389,10 @@ const ro: World = {
   yourEuropeLicence: 'Europa ta: permisul de conducere',
   yourEuropeBank: 'Europa ta: dreptul la un cont bancar',
   eures: 'EURES: joburi în toată Europa',
+  medicalCard: 'Medical card: medic gratuit dacă câștigi puțin (HSE)',
+  euCertInfo: 'Certificatul de înregistrare UE: pagina oficială',
+  euCertForm: 'Formularul EX-18 (PDF)',
+  euCertFormSub: 'Completează-l, printează-l și ia-l cu tine',
 };
 
 const ru: World = {
@@ -417,6 +445,10 @@ const ru: World = {
   yourEuropeLicence: 'Твоя Европа: водительские права',
   yourEuropeBank: 'Твоя Европа: право на банковский счёт',
   eures: 'EURES: работа по всей Европе',
+  medicalCard: 'Medical card: бесплатный врач, если зарабатываешь мало (HSE)',
+  euCertInfo: 'Сертификат регистрации гражданина ЕС: официальная страница',
+  euCertForm: 'Форма EX-18 (PDF)',
+  euCertFormSub: 'Заполни, распечатай и возьми с собой',
 };
 
 export const world = { en, es, fr, pt, ar, uk, ro, ru };

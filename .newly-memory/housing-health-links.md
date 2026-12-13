@@ -16,3 +16,5 @@ Housing search (/housing, filters saved), doctors & psychologists (/doctors) and
 
 
 Jobs (built Dec 2026): src/app/jobs.tsx + src/features/links/utils/jobs.ts. Per-country portals (Indeed, LinkedIn, InfoJobs/SEPE, Arbeitsagentur/StepStone/Make it in Germany, France Travail/WTTJ, Net-Empregos/IEFP, Nationale Vacaturebank/werk.nl), EURES for all Europe, labour-rights links + Europass. Filter all/part-time/English. Reached from Home, Help and the 'employment' task.
+
+Plan by country (Dec 2026): country-specific steps are separate task ids (address-nl, proof-address for fr/ie, health-de/ie/nl, eu-cert for Spain+EU); non-EU-only steps go in `stepsNonEU`. Costs say "approx." in every language, never "to be verified". Every new step needs text in all 8 languages.

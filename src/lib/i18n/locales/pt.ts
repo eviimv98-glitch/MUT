@@ -306,7 +306,7 @@ export const pt: Locale = {
           'Pede ao banco um extrato recente em inglês ou na língua do país.',
           'Guarda cada documento em foto e PDF numa só pasta.',
         ],
-        cost: 'Grátis a 80 € (a renovação do passaporte varia)',
+        cost: 'Grátis ou até aprox. 80 € (a renovação do passaporte varia)',
       },
       translate: {
         title: 'Traduz e legaliza documentos',
@@ -318,7 +318,7 @@ export const pt: Locale = {
           'Pede a apostila no teu país antes da tradução.',
           'Usa um tradutor certificado reconhecido no país para onde vais.',
         ],
-        cost: '30 € a 60 € por página (confirma)',
+        cost: 'Aprox. 30 € a 60 € por página',
       },
       'paper-suitcase': {
         title: 'Prepara a tua mala de papéis',
@@ -346,7 +346,7 @@ export const pt: Locale = {
         why: 'O seguro de viagem cobre-te até entrares no sistema de saúde do país.',
         documents: ['Bilhete de avião', 'Comprovativo do seguro de saúde de viagem'],
         steps: ['Escolhe um seguro que cubra pelo menos os primeiros 3 meses.', 'Guarda no telemóvel o número de emergência do seguro.'],
-        cost: '30 € a 90 € por mês de seguro (confirma)',
+        cost: 'Aprox. 30 € a 90 € por mês de seguro',
       },
       'first-night': {
         title: 'Planeia a primeira noite',
@@ -356,8 +356,8 @@ export const pt: Locale = {
         steps: [
           'Vê o comboio ou autocarro do aeroporto até à tua morada.',
           'Guarda um hostel perto do aeroporto como plano B.',
-          'No controlo de passaportes, mostra o bilhete, a morada e a prova de meios.',
         ],
+        stepsNonEU: ['No controlo de passaportes, mostra o bilhete, a morada e a prova de meios.'],
         cost: 'Grátis',
       },
       arrive: {
@@ -374,7 +374,7 @@ export const pt: Locale = {
         why: 'Marcações, bancos e senhorios vão ligar-te ou mandar mensagens.',
         documents: ['Passaporte'],
         steps: ['No início, um cartão SIM pré-pago costuma chegar.', 'Algumas lojas pedem o passaporte para o ativar.'],
-        cost: '5 € a 20 € por mês',
+        cost: 'Aprox. 5 € a 20 € por mês',
       },
       address: {
         title: 'Regista a tua morada',
@@ -386,7 +386,7 @@ export const pt: Locale = {
           'Preenche o formulário antes de ires.',
           'Leva os papéis. Vão dar-te um comprovativo de registo.',
         ],
-        cost: 'Normalmente grátis (confirma)',
+        cost: 'Normalmente grátis',
         noAppointment: OFFICE_TIP,
       },
       health: {
@@ -395,7 +395,7 @@ export const pt: Locale = {
         why: 'Podes ter médico de família e tratar-te por pouco dinheiro.',
         documents: ['Passaporte', 'Registo de morada', 'Contrato de trabalho ou matrícula nos estudos'],
         steps: ['Escolhe um seguro público ou um centro de saúde.', 'Entrega os papéis online ou ao balcão.', 'Espera pelo cartão no correio.'],
-        cost: 'Depende do que ganhas (confirma)',
+        cost: 'Depende do que ganhas',
       },
       tax: {
         title: 'Obtém o teu número fiscal',
@@ -412,7 +412,7 @@ export const pt: Locale = {
         why: 'O salário, a renda e quase todas as contas passam por uma conta local.',
         documents: ['Passaporte', 'Registo de morada', 'Número fiscal'],
         steps: ['Compara alguns bancos, também os digitais.', 'Pede uma conta sem mensalidade.', 'Ativa o banco online em casa.'],
-        cost: '0 € a 10 € por mês',
+        cost: 'Aprox. 0 € a 10 € por mês',
       },
       social: {
         title: 'Obtém o teu número de segurança social',
@@ -440,7 +440,7 @@ export const pt: Locale = {
           'Envia ou leva todos os documentos da lista.',
           'Guarda o recibo. Prova que o teu pedido está em curso.',
         ],
-        cost: '50 € a 110 € (confirma)',
+        cost: 'Aprox. 50 € a 110 €',
         noAppointment: OFFICE_TIP,
       },
       employment: {
@@ -457,7 +457,7 @@ export const pt: Locale = {
         why: 'O cartão local prova quem és no dia a dia.',
         documents: ['Passaporte', 'Decisão da autorização de residência', 'Fotografia biométrica'],
         steps: ['Marca para ir buscar o cartão.', 'Leva os papéis antigos para comparar.'],
-        cost: '15 € a 40 € (confirma)',
+        cost: 'Aprox. 15 € a 40 €',
         noAppointment: OFFICE_TIP,
       },
       recognition: {
@@ -466,7 +466,7 @@ export const pt: Locale = {
         why: 'Podes trabalhar na tua profissão e ganhar o que é justo.',
         documents: ['Diploma com apostila', 'Tradução certificada', 'Certificado de notas'],
         steps: ['Procura o serviço para a tua profissão.', 'Entrega o processo e guarda cópias.'],
-        cost: '100 € a 600 € (confirma)',
+        cost: 'Aprox. 100 € a 600 €',
       },
       licence: {
         title: 'Troca a tua carta de condução',
@@ -474,7 +474,7 @@ export const pt: Locale = {
         why: 'Algumas cartas só valem uns meses depois de chegares.',
         documents: ['Carta de condução', 'Tradução', 'Passaporte', 'Fotografia'],
         steps: ['Vê se o teu país tem acordo de troca.', 'Faz o pedido antes do prazo.'],
-        cost: '30 € a 80 € (confirma)',
+        cost: 'Aprox. 30 € a 80 €',
       },
       permanent: {
         title: 'Pede a residência permanente',
@@ -482,7 +482,81 @@ export const pt: Locale = {
         why: 'A residência de longa duração dá mais estabilidade e menos renovações.',
         documents: ['Histórico de residência', 'Prova de rendimentos', 'Certificado de língua (às vezes)'],
         steps: ['Vê quantos anos precisas.', 'Começa cedo a juntar as provas.'],
-        cost: 'Varia (confirma)',
+        cost: 'Varia',
+      },
+      'address-nl': {
+        title: 'Regista a tua morada e obtém o teu BSN',
+        sub: 'O teu {local} na câmara municipal',
+        why: 'Quando te registas na câmara municipal, recebes o teu BSN, o teu número de cidadão. Precisas dele para trabalhar, para o banco, o seguro de saúde e os impostos.',
+        documents: ['Passaporte', 'Contrato de arrendamento ou autorização escrita do inquilino principal', 'Formulário de registo, se o teu município o pedir'],
+        steps: [
+          'Marca uma hora na tua câmara municipal (gemeente) no site dela.',
+          'Leva os teus documentos. Registam a tua morada.',
+          'Recebes o BSN lá ou pelo correio alguns dias depois. Guarda-o bem.',
+        ],
+        cost: 'Normalmente grátis',
+        noAppointment: OFFICE_TIP,
+      },
+      'proof-address': {
+        title: 'Arranja um comprovativo de morada',
+        sub: 'Uma fatura, contrato ou carta do banco em teu nome',
+        why: 'Os bancos e os serviços pedem-no para saber onde vives.',
+        documents: ['Contrato de arrendamento em teu nome', 'Fatura de luz, gás, internet ou telefone', 'Carta do teu banco'],
+        steps: [
+          'Pede um contrato de arrendamento ou uma fatura em teu nome o quanto antes.',
+          'Se vives em casa de outra pessoa, pergunta no serviço que papéis aceitam.',
+          'Guarda uma cópia em foto e em PDF.',
+        ],
+        cost: 'Grátis',
+      },
+      'health-de': {
+        title: 'Escolhe o teu seguro de saúde (público ou privado, é obrigatório)',
+        sub: 'O teu {local}',
+        why: 'Na Alemanha, toda a gente tem de ter seguro de saúde. A maioria inscreve-se numa seguradora pública (Krankenkasse).',
+        documents: ['Passaporte', 'Registo de morada', 'Contrato de trabalho ou matrícula de estudos'],
+        steps: [
+          'Compara algumas seguradoras públicas. Todas cobrem o básico.',
+          'Pergunta se o seguro privado é uma opção no teu caso.',
+          'Inscreve-te online e dá o teu número de seguro à tua empresa.',
+        ],
+        cost: 'Depende do que ganhas',
+      },
+      'health-ie': {
+        title: 'Regista-te num médico de família (GP)',
+        sub: 'Com o medical card se ganhas pouco',
+        why: 'O teu GP é o primeiro sítio onde ir com qualquer problema de saúde. Com o medical card, as consultas no GP são grátis.',
+        documents: ['Passaporte', 'PPS number', 'Comprovativo de morada', 'Comprovativo de rendimentos, para o medical card'],
+        steps: [
+          'Procura um GP perto de ti que aceite novos pacientes.',
+          'Liga ou vai lá e pede para te registarem.',
+          'Se ganhas pouco, pede o medical card ao HSE.',
+        ],
+        cost: 'Depende do GP. Grátis com o medical card',
+      },
+      'health-nl': {
+        title: 'Contrata o seguro de saúde básico obrigatório (basisverzekering)',
+        sub: 'Compara seguradoras e escolhe uma',
+        why: 'Nos Países Baixos, todas as pessoas que lá vivem ou trabalham têm de ter o seguro de saúde básico.',
+        documents: ['Passaporte', 'BSN', 'Registo de morada'],
+        steps: [
+          'Compara seguradoras num site de comparação independente.',
+          'Escolhe uma e inscreve-te online com o teu BSN.',
+          'Se ganhas pouco, pergunta pelo apoio à saúde (zorgtoeslag).',
+        ],
+        cost: 'Depende da seguradora',
+      },
+      'eu-cert': {
+        title: 'Pede o teu certificado de registo de cidadão da UE (NIE)',
+        sub: 'Se ficas mais de 3 meses',
+        why: 'É a prova oficial de que vives em Espanha. Tem o teu NIE, o número de que precisas para trabalhar, para o banco e os impostos.',
+        documents: ['Passaporte ou cartão de cidadão', 'Formulário EX-18, preenchido', 'Taxa 790 código 012, paga', 'Contrato de trabalho, matrícula de estudos, ou prova de meios e seguro de saúde'],
+        steps: [
+          'Marca uma hora (cita) para o "certificado de registro de ciudadano de la UE".',
+          'Preenche o formulário EX-18 e paga a taxa num banco.',
+          'Leva os originais e uma cópia de cada. Guarda bem o certificado.',
+        ],
+        cost: 'Uma taxa pequena (modelo 790-012)',
+        noAppointment: OFFICE_TIP,
       },
       'look-back': {
         title: 'Olha para o teu primeiro ano',

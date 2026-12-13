@@ -35,7 +35,8 @@ export function resolveTask(t: TaskTemplate, profile: Profile): ResolvedTask {
   const tr = getT().planContent.tasks[t.id];
   const text = tr ? { ...tr, noAppointment: t.noAppointment ? (tr.noAppointment ?? t.noAppointment) : undefined } : {};
   const base = { ...t, ...text };
-  return { ...base, offset, phase: phaseForDay(offset), title: fill(base.title), sub: fill(base.sub), due, localName };
+  const steps = profile.eu === 'yes' ? base.steps : [...base.steps, ...(base.stepsNonEU ?? [])];
+  return { ...base, steps, offset, phase: phaseForDay(offset), title: fill(base.title), sub: fill(base.sub), due, localName };
 }
 
 export function allTasks(profile: Profile): ResolvedTask[] {

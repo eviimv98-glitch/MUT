@@ -61,6 +61,8 @@ export interface TaskTemplate {
   why: string;
   documents: string[];
   steps: string[];
+  /** Extra steps only for people from outside the EU (and those who did not say). */
+  stepsNonEU?: string[];
   cost: string;
   noAppointment?: string;
   copySheet?: boolean;

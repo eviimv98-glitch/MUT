@@ -74,10 +74,22 @@ const TASKS: Record<string, TaskLinks> = {
   translate: { es: [APOSTILLE], de: [APOSTILLE], fr: [APOSTILLE], ie: [APOSTILLE], eu: [APOSTILLE], nl: [APOSTILLE, l('info', 'legalisingDocuments', 'https://www.netherlandsworldwide.nl')] },
   address: {
     de: [l('info', 'howTheAnmeldungWorks', 'https://www.make-it-in-germany.com/en/living-in-germany/housing-mobility/registration')],
+    eu: [EU_DOCS],
+  },
+  'address-nl': {
+    nl: [l('info', 'registerAtTheTown', 'https://www.government.nl/topics/personal-data/citizen-service-number-bsn')],
+  },
+  'proof-address': {
     fr: [l('info', 'proofOfAddressJustificatif', 'https://www.service-public.fr')],
     ie: [w('info', 'citizensInfo', 'https://www.citizensinformation.ie')],
-    eu: [EU_DOCS],
-    nl: [l('info', 'registerAtTheTown', 'https://www.government.nl/topics/personal-data/citizen-service-number-bsn')],
+  },
+  'eu-cert': {
+    es: [
+      w('info', 'euCertInfo', 'https://administracion.gob.es/pagFront/buscadoractuaciones/detalleActuacion.htm?codSia=994234'),
+      w('form', 'euCertForm', 'https://inclusion.gob.es/documents/d/migraciones/ex18-formulario-inscripcion-en-el-rce-residencia-ciudadano-de-la-ue-1', 'euCertFormSub'),
+      ES_TASA,
+      ES_CITA,
+    ],
   },
   tax: {
     es: [
@@ -102,10 +114,16 @@ const TASKS: Record<string, TaskLinks> = {
   },
   health: {
     es: [l('appointment', 'socialSecurityOnlineImportas', 'https://portal.seg-social.gob.es/wps/portal/importass/importass', 'checkIfYouAre')],
-    de: [l('info', 'healthInsuranceInGermany', 'https://www.make-it-in-germany.com/en/living-in-germany/discover-germany/health-insurance')],
     fr: [l('info', 'pumaPublicHealthCover', 'https://www.ameli.fr/assure/droits-demarches/principes/protection-universelle-maladie'), l('appointment', 'ameliOpenYourAccount', 'https://www.ameli.fr')],
-    ie: [w('doctor', 'findGP', 'https://www2.hse.ie/services/find-a-gp/')],
     eu: [w('info', 'yourEuropeHealth', 'https://europa.eu/youreurope/citizens/health/index_en.htm')],
+  },
+  'health-de': {
+    de: [l('info', 'healthInsuranceInGermany', 'https://www.make-it-in-germany.com/en/living-in-germany/discover-germany/health-insurance')],
+  },
+  'health-ie': {
+    ie: [w('doctor', 'findGP', 'https://www2.hse.ie/services/find-a-gp/'), w('info', 'medicalCard', 'https://www2.hse.ie/services/medical-cards/')],
+  },
+  'health-nl': {
     nl: [l('info', 'healthInsuranceIsCompulsory', 'https://www.government.nl/topics/health-insurance')],
   },
   social: {
