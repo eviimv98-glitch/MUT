@@ -9,6 +9,8 @@ export interface SearchQuery {
   country: CountryID;
   /** The exact town, in its local spelling. */
   place: string;
+  /** The town as the app shows it, in the app's language. */
+  label: string;
   region: string;
   lat: number | null;
   lon: number | null;

@@ -16,7 +16,7 @@ import { Choices } from '@/features/journey/components/choices';
 import { DateStepper } from '@/features/journey/components/date-stepper';
 import { EMPTY_PROFILE, useJourneyStore } from '@/features/journey/store/journey-store';
 import type { CountryID, Profile } from '@/features/journey/types/journey';
-import { COUNTRY_LIST, countryLanguage, countryName } from '@/features/journey/utils/countries';
+import { COUNTRY_LIST, countryLanguage, countryName, placeName } from '@/features/journey/utils/countries';
 import { formatDate } from '@/features/journey/utils/dates';
 import { allTasks } from '@/features/journey/utils/schedule';
 import { platforms, searchQuery } from '@/features/search/utils/search-config';
@@ -157,7 +157,7 @@ export default function OnboardingScreen() {
           <T weight="bold" className="text-[26px] leading-[32px] text-accent" accessibilityRole="header">
             {l.pathReady}
           </T>
-          <T className="text-[15px] leading-[21px]">{l.pathFacts(p.place, month1.length, limited)}</T>
+          <T className="text-[15px] leading-[21px]">{l.pathFacts(placeName(p), month1.length, limited)}</T>
           {first[0] ? (
             <T weight="semibold" className="text-[15px] leading-[21px] text-accent">
               {l.firstStep(first[0].title)}
@@ -177,7 +177,7 @@ export default function OnboardingScreen() {
           </View>
           <View className="gap-2 rounded-3xl bg-sage p-4">
             <T weight="semibold" className="text-[15px] text-accent">
-              {l.searchesNear(p.place)}
+              {l.searchesNear(placeName(p))}
             </T>
             <View className="flex-row items-center gap-3">
               <IconCircle name="home-outline" size="sm" tone="teal" />

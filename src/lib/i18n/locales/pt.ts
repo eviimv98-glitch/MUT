@@ -298,9 +298,11 @@ export const pt: Locale = {
     tasks: {
       'docs-ready': {
         title: 'Prepara os teus papéis',
-        sub: 'Passaporte, prova de meios, confirmação de alojamento',
+        sub: 'Passaporte, confirmação de alojamento',
+        subNonEU: 'Passaporte, prova de meios, confirmação de alojamento',
         why: 'Quase todas as burocracias à chegada começam com estes papéis.',
-        documents: ['Passaporte (válido para toda a estadia)', 'Prova de meios ou contrato de trabalho', 'Confirmação de alojamento', 'Fotografias tipo passe'],
+        documents: ['Passaporte (válido para toda a estadia)', 'Confirmação de alojamento', 'Fotografias tipo passe'],
+        documentsNonEU: ['Prova de meios ou contrato de trabalho'],
         steps: [
           'Vê a validade do passaporte. Renova-o já se acabar em menos de um ano.',
           'Pede ao banco um extrato recente em inglês ou na língua do país.',
@@ -546,7 +548,7 @@ export const pt: Locale = {
         cost: 'Depende da seguradora',
       },
       'eu-cert': {
-        title: 'Pede o teu certificado de registo de cidadão da UE (NIE)',
+        title: 'Pede o teu certificado de registo de cidadão da UE (com o teu NIE)',
         sub: 'Se ficas mais de 3 meses',
         why: 'É a prova oficial de que vives em Espanha. Tem o teu NIE, o número de que precisas para trabalhar, para o banco e os impostos.',
         documents: ['Passaporte ou cartão de cidadão', 'Formulário EX-18, preenchido', 'Taxa 790 código 012, paga', 'Contrato de trabalho, matrícula de estudos, ou prova de meios e seguro de saúde'],

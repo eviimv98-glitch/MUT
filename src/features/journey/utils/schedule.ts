@@ -1,5 +1,5 @@
 import type { Phase, PhaseID, Profile, TaskTemplate, TopicID } from '@/features/journey/types/journey';
-import { cityName, linkCity, localName as localTerm } from '@/features/journey/utils/countries';
+import { localName as localTerm, placeName } from '@/features/journey/utils/countries';
 import { addDays, daysBetween, formatDate, todayISO } from '@/features/journey/utils/dates';
 import { PHASES, TASKS, TOPICS } from '@/features/journey/utils/plan-data';
 import { getT } from '@/lib/i18n/strings';
@@ -29,14 +29,17 @@ export function resolveTask(t: TaskTemplate, profile: Profile): ResolvedTask {
   const localName = t.localKey ? localTerm(profile.country, t.localKey) : undefined;
   const fill = (s: string) =>
     s
-      .replaceAll('{city}', cityName(linkCity(profile)))
+      .replaceAll('{city}', placeName(profile))
       .replaceAll('{date}', formatDate(profile.arrival))
       .replaceAll('{local}', localName ?? '');
   const tr = getT().planContent.tasks[t.id];
   const text = tr ? { ...tr, noAppointment: t.noAppointment ? (tr.noAppointment ?? t.noAppointment) : undefined } : {};
   const base = { ...t, ...text };
-  const steps = profile.eu === 'yes' ? base.steps : [...base.steps, ...(base.stepsNonEU ?? [])];
-  return { ...base, steps, offset, phase: phaseForDay(offset), title: fill(base.title), sub: fill(base.sub), due, localName };
+  const nonEU = profile.eu !== 'yes';
+  const steps = nonEU ? [...base.steps, ...(base.stepsNonEU ?? [])] : base.steps;
+  const documents = nonEU ? [...base.documents, ...(base.documentsNonEU ?? [])] : base.documents;
+  const sub = nonEU && base.subNonEU ? base.subNonEU : base.sub;
+  return { ...base, steps, documents, offset, phase: phaseForDay(offset), title: fill(base.title), sub: fill(sub), due, localName };
 }
 
 export function allTasks(profile: Profile): ResolvedTask[] {

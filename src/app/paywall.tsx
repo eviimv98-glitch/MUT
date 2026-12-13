@@ -16,7 +16,7 @@ import { T } from "@/components/text";
 import { Palette } from "@/constants/theme";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { useJourneyStore } from "@/features/journey/store/journey-store";
-import { cityName } from "@/features/journey/utils/countries";
+import { placeName } from "@/features/journey/utils/countries";
 import { allTasks } from "@/features/journey/utils/schedule";
 import { PlanOption } from "@/features/paywall/components/plan-option";
 import { privacyURL, termsURL } from "@/features/paywall/utils/legal-links";
@@ -51,7 +51,7 @@ export default function PaywallScreen() {
   const lang = useLang();
   const sub = useSubscription();
   const { from, reason } = useLocalSearchParams<{ from?: string; reason?: PremiumReason }>();
-  const place = profile.place || cityName(profile.city);
+  const place = placeName(profile);
   const left = allTasks(profile).filter((x) => x.phase !== "before" && !done[x.id]).length;
   const why = reason && l.reasons[reason] ? l.reasons[reason](place, left) : null;
 

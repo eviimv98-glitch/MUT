@@ -1,6 +1,6 @@
 import type { PhaseID, TaskTemplate, TopicID } from '@/features/journey/types/journey';
 
-export type TaskText = Pick<TaskTemplate, 'title' | 'sub' | 'why' | 'documents' | 'steps' | 'cost'> & { noAppointment?: string; stepsNonEU?: string[] };
+export type TaskText = Pick<TaskTemplate, 'title' | 'sub' | 'why' | 'documents' | 'steps' | 'cost'> & { noAppointment?: string; stepsNonEU?: string[]; subNonEU?: string; documentsNonEU?: string[] };
 
 /** Plan text by id. English lives with the plan data itself; any missing entry falls back to it. */
 export interface PlanContent {
@@ -38,9 +38,11 @@ const OFFICE_TIP =
 const TASKS_ES: PlanContent['tasks'] = {
   'docs-ready': {
     title: 'Prepara tus documentos',
-    sub: 'Pasaporte, prueba de fondos, confirmación de alojamiento',
+    sub: 'Pasaporte, confirmación de alojamiento',
+    subNonEU: 'Pasaporte, prueba de fondos, confirmación de alojamiento',
     why: 'Casi todos los trámites al llegar empiezan con estos papeles.',
-    documents: ['Pasaporte (válido para toda la estancia)', 'Prueba de fondos o contrato de trabajo', 'Confirmación de alojamiento', 'Fotos de pasaporte'],
+    documents: ['Pasaporte (válido para toda la estancia)', 'Confirmación de alojamiento', 'Fotos de pasaporte'],
+    documentsNonEU: ['Prueba de fondos o contrato de trabajo'],
     steps: [
       'Mira la fecha de caducidad de tu pasaporte. Renuévalo ya si vence en menos de un año.',
       'Pide a tu banco un extracto reciente en inglés o en el idioma local.',
@@ -286,7 +288,7 @@ const TASKS_ES: PlanContent['tasks'] = {
     cost: 'Depende de la aseguradora',
   },
   'eu-cert': {
-    title: 'Pide tu certificado de registro de ciudadano de la UE (NIE)',
+    title: 'Pide tu certificado de registro de ciudadano de la UE (con tu NIE)',
     sub: 'Si te quedas más de 3 meses',
     why: 'Es la prueba oficial de que vives en España. Lleva tu NIE, el número que necesitas para trabajar, el banco y los impuestos.',
     documents: ['Pasaporte o documento de identidad de tu país', 'Formulario EX-18, relleno', 'Tasa 790 código 012, pagada', 'Contrato de trabajo, matrícula de estudios, o prueba de medios y seguro médico'],

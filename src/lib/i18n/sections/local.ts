@@ -258,7 +258,11 @@ const es: L = {
   adaptationEmpty: 'Responde a “¿Cómo estás de verdad?” y aquí verás cómo te has sentido.',
   stepsDone: (n) => (n === 1 ? '1 paso hecho' : `${n} pasos hechos`),
   checkinsDone: (n) => (n === 1 ? '1 respuesta' : `${n} respuestas`),
-  time: (n, unit) => `Unos ${n} ${{ min: 'min', h: n === 1 ? 'hora' : 'horas', d: n === 1 ? 'día' : 'días', w: n === 1 ? 'semana' : 'semanas' }[unit]}`,
+  time: (n, unit) => {
+    if (n === 1) return { min: 'Un minuto', h: 'Una hora', d: 'Un día', w: 'Una semana' }[unit];
+    const word = { min: 'min', h: 'horas', d: 'días', w: 'semanas' }[unit];
+    return `${unit === 'h' || unit === 'w' ? 'Unas' : 'Unos'} ${n} ${word}`;
+  },
   officeIn: (place) => `Ver la oficina en ${place}`,
   legalLimit: 'La ley pone un plazo para este paso. Mira el exacto en la web oficial.',
   askMUT: 'Pregúntale a MUT',
@@ -415,7 +419,7 @@ const fr: L = {
   adaptationEmpty: 'Réponds à « Comment tu vas, vraiment ? » et tu verras ici comment tu te sens.',
   stepsDone: (n) => (n === 1 ? '1 étape faite' : `${n} étapes faites`),
   checkinsDone: (n) => (n === 1 ? '1 réponse' : `${n} réponses`),
-  time: (n, u) => `Environ ${n} ${{ min: 'min', h: 'h', d: n === 1 ? 'jour' : 'jours', w: n === 1 ? 'semaine' : 'semaines' }[u]}`,
+  time: (n, u) => (n === 1 ? { min: 'Environ une minute', h: 'Environ une heure', d: 'Environ un jour', w: 'Environ une semaine' }[u] : `Environ ${n} ${{ min: 'min', h: 'heures', d: 'jours', w: 'semaines' }[u]}`),
   officeIn: (p) => `Voir le bureau à ${p}`,
   legalLimit: 'La loi fixe un délai pour cette étape. Vérifie-le sur le site officiel.',
   askMUT: 'Demander à MUT',
@@ -572,7 +576,7 @@ const pt: L = {
   adaptationEmpty: 'Responde a “Como estás, de verdade?” e verás aqui como te tens sentido.',
   stepsDone: (n) => (n === 1 ? '1 passo feito' : `${n} passos feitos`),
   checkinsDone: (n) => (n === 1 ? '1 resposta' : `${n} respostas`),
-  time: (n, u) => `Cerca de ${n} ${{ min: 'min', h: n === 1 ? 'hora' : 'horas', d: n === 1 ? 'dia' : 'dias', w: n === 1 ? 'semana' : 'semanas' }[u]}`,
+  time: (n, u) => (n === 1 ? { min: 'Cerca de um minuto', h: 'Cerca de uma hora', d: 'Cerca de um dia', w: 'Cerca de uma semana' }[u] : `Cerca de ${n} ${{ min: 'min', h: 'horas', d: 'dias', w: 'semanas' }[u]}`),
   officeIn: (p) => `Ver o serviço em ${p}`,
   legalLimit: 'A lei define um prazo para este passo. Confirma-o no site oficial.',
   askMUT: 'Pergunta ao MUT',
@@ -729,7 +733,13 @@ const ar: L = {
   adaptationEmpty: 'أجب عن «كيف حالك حقًا؟» وسترى هنا كيف كنت تشعر.',
   stepsDone: (n) => `${n} خطوات منجزة`,
   checkinsDone: (n) => `${n} إجابات`,
-  time: (n, u) => `حوالي ${n} ${{ min: 'دقيقة', h: 'ساعة', d: 'يوم', w: 'أسبوع' }[u]}`,
+  time: (n, u) => {
+    const f = { min: ['دقيقة', 'دقيقتين', 'دقائق'], h: ['ساعة', 'ساعتين', 'ساعات'], d: ['يوم', 'يومين', 'أيام', 'يومًا'], w: ['أسبوع', 'أسبوعين', 'أسابيع', 'أسبوعًا'] }[u];
+    if (n === 1) return `حوالي ${f[0]}`;
+    if (n === 2) return `حوالي ${f[1]}`;
+    if (n <= 10) return `حوالي ${n} ${f[2]}`;
+    return `حوالي ${n} ${f[3] ?? f[0]}`;
+  },
   officeIn: (p) => `اعرض المكتب في ${p}`,
   legalLimit: 'يحدد القانون مهلة لهذه الخطوة. تحقق منها في الموقع الرسمي.',
   askMUT: 'اسأل MUT',
@@ -886,7 +896,11 @@ const uk: L = {
   adaptationEmpty: 'Відповідай на «Як ти насправді?», і тут побачиш, як почувалася чи почувався.',
   stepsDone: (n) => `Зроблено кроків: ${n}`,
   checkinsDone: (n) => `Відповідей: ${n}`,
-  time: (n, u) => `Близько ${n} ${{ min: 'хв', h: 'год', d: 'дн.', w: 'тиж.' }[u]}`,
+  time: (n, u) => {
+    const one = n % 10 === 1 && n % 100 !== 11;
+    const f = { min: ['хвилини', 'хвилин'], h: ['години', 'годин'], d: ['дня', 'днів'], w: ['тижня', 'тижнів'] }[u];
+    return `Близько ${n} ${one ? f[0] : f[1]}`;
+  },
   officeIn: (p) => `Знайти установу в ${p}`,
   legalLimit: 'Закон встановлює строк для цього кроку. Перевір його на офіційному сайті.',
   askMUT: 'Запитай MUT',
@@ -1043,7 +1057,11 @@ const ro: L = {
   adaptationEmpty: 'Răspunde la „Cum ești, de fapt?” și aici vei vedea cum te-ai simțit.',
   stepsDone: (n) => `${n} pași făcuți`,
   checkinsDone: (n) => `${n} răspunsuri`,
-  time: (n, u) => `Cam ${n} ${{ min: 'min', h: 'ore', d: 'zile', w: 'săptămâni' }[u]}`,
+  time: (n, u) => {
+    if (n === 1) return { min: 'Cam un minut', h: 'Cam o oră', d: 'Cam o zi', w: 'Cam o săptămână' }[u];
+    const de = n % 100 === 0 || n % 100 >= 20 ? ' de' : '';
+    return `Cam ${n}${de} ${{ min: 'minute', h: 'ore', d: 'zile', w: 'săptămâni' }[u]}`;
+  },
   officeIn: (p) => `Vezi biroul în ${p}`,
   legalLimit: 'Legea pune un termen pentru acest pas. Verifică-l pe site-ul oficial.',
   askMUT: 'Întreabă MUT',
@@ -1200,7 +1218,11 @@ const ru: L = {
   adaptationEmpty: 'Ответь на «Как ты на самом деле?», и здесь будет видно, как ты себя чувствуешь.',
   stepsDone: (n) => `Сделано шагов: ${n}`,
   checkinsDone: (n) => `Ответов: ${n}`,
-  time: (n, u) => `Около ${n} ${{ min: 'мин', h: 'ч', d: 'дн.', w: 'нед.' }[u]}`,
+  time: (n, u) => {
+    const one = n % 10 === 1 && n % 100 !== 11;
+    const f = { min: ['минуты', 'минут'], h: ['часа', 'часов'], d: ['дня', 'дней'], w: ['недели', 'недель'] }[u];
+    return `Около ${n} ${one ? f[0] : f[1]}`;
+  },
   officeIn: (p) => `Найти учреждение в ${p}`,
   legalLimit: 'Закон устанавливает срок для этого шага. Проверь его на официальном сайте.',
   askMUT: 'Спроси MUT',

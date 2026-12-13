@@ -21,7 +21,7 @@ import { useAssistantStore } from '@/features/assistant/store/assistant-store';
 import { DoneButton } from '@/features/journey/components/done-button';
 import { PhaseCelebration } from '@/features/journey/components/phase-celebration';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { COUNTRIES, cityName, countryName } from '@/features/journey/utils/countries';
+import { COUNTRIES, countryName, placeName } from '@/features/journey/utils/countries';
 import { LinkList } from '@/features/links/components/link-list';
 import { taskLinks } from '@/features/links/utils/links';
 import { formatDate, relativeLabel } from '@/features/journey/utils/dates';
@@ -63,7 +63,7 @@ export default function TaskScreen() {
   const links = taskLinks(task.id, profile.country, profile.city);
   const isHousing = task.id === 'accommodation' || task.id === 'first-night';
   const isJobs = task.id === 'employment';
-  const place = profile.place || cityName(profile.city);
+  const place = placeName(profile);
   const locked = !isPro && task.phase !== 'before';
   const askMUT = () => {
     useAssistantStore.getState().setFocus({ title: task.title, text: `${task.title}. ${task.why} ${task.documents.join(', ')}` });
@@ -93,7 +93,7 @@ export default function TaskScreen() {
       `${getT().task.name}: ${profile.name}`,
       profile.birthDate ? `${getT().task.dateOfBirth}: ${profile.birthDate}` : null,
       `${getT().task.nationality}: ${profile.origin}`,
-      profile.address ? `${getT().task.address}: ${profile.address}` : `${getT().task.city}: ${profile.city}`,
+      profile.address ? `${getT().task.address}: ${profile.address}` : `${getT().task.city}: ${placeName(profile)}`,
       `${getT().task.arrivalDate}: ${formatDate(profile.arrival)}`,
       `${getT().task.reasonForStay}: ${t.common.reasons[profile.reason] ?? profile.reason}`,
     ].filter(Boolean);

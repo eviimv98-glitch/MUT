@@ -1,6 +1,6 @@
 import { openDeadlines, useDeadlinesStore } from '@/features/deadlines/store/deadlines-store';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { COUNTRIES } from '@/features/journey/utils/countries';
+import { COUNTRIES, cityName, placeName } from '@/features/journey/utils/countries';
 import { allTasks, currentPhase, daysSinceArrival } from '@/features/journey/utils/schedule';
 
 const HOUSING: Record<string, string> = { yes: 'has a home', temporary: 'has a temporary place', no: 'is looking for a home' };
@@ -31,8 +31,8 @@ export function assistantContext(focus?: string | null): string {
     p.origin ? `From: ${p.origin}` : '',
     `Mother tongue: ${p.motherTongue}`,
     `Country they moved to: ${p.country === 'eu' ? 'Other European country (rules differ; always point to the official website)' : country.name}`,
-    `Town: ${p.place || p.city}${p.region ? `, ${p.region}` : ''}`,
-    p.nearest && p.nearest !== p.place ? `Nearest big city: ${p.nearest}` : '',
+    `Town: ${placeName(p)}${p.region ? `, ${p.region}` : ''}`,
+    p.nearest && p.nearest !== p.place ? `Nearest big city: ${cityName(p.nearest)}` : '',
     days < 0 ? `Arrives in ${-days} days (${p.arrival})` : `Arrived ${days} days ago (${p.arrival})`,
     `Stage: ${PHASE_EN[currentPhase(p).id]}`,
     p.housing && p.housing !== 'skip' ? `Home: ${HOUSING[p.housing]}` : '',

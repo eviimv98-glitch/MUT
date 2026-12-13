@@ -153,6 +153,12 @@ export function cityName(city: string): string {
   return getT().places.cities[city] ?? city;
 }
 
+/** The name the app shows for where the person lives: the translated city name when the place is a known city. */
+export function placeName(p: { place: string; city: string; nearest: string }): string {
+  if (p.place && p.nearest) return p.place;
+  return cityName(p.city || p.place);
+}
+
 /** The local name of a step ("Anmeldung"); the general guide uses translated generic names. */
 export function localName(id: CountryID, key: LocalKey): string {
   if (id === 'eu') return getT().world.local[key];

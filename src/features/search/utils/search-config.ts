@@ -1,5 +1,6 @@
 import type { CountryID, OfficeKind, Profile } from '@/features/journey/types/journey';
 import type { LinkMode, Platform, PlatformDef, SearchKind, SearchQuery } from '@/features/search/types/search';
+import { placeName } from '@/features/journey/utils/countries';
 
 /*
  * Home and job platforms per country, and how each link is built from the person's town.
@@ -233,6 +234,7 @@ export function searchQuery(p: Profile, uiLang: string): SearchQuery {
   return {
     country: p.country,
     place: LOCAL_SPELLING[place] ?? place,
+    label: placeName(p),
     region: p.region,
     lat: p.lat,
     lon: p.lon,

@@ -16,6 +16,7 @@ import type { CountryID } from '@/features/journey/types/journey';
 import { COUNTRY_LIST, countryLanguage, countryName } from '@/features/journey/utils/countries';
 import { formatDate } from '@/features/journey/utils/dates';
 import { PlaceSearch } from '@/features/place/components/place-search';
+import { bigCities } from '@/features/place/utils/big-cities';
 import { confirmDelete } from '@/lib/confirm';
 import { getT } from '@/lib/i18n/strings';
 
@@ -59,7 +60,13 @@ export default function AboutMeScreen() {
               selected={p.country === c.id}
               onPress={() => {
                 if (c.id === p.country) return;
-                updateProfile({ country: c.id as CountryID, city: c.cities[0], ...NO_PLACE });
+                const country = c.id as CountryID;
+                const stillThere = bigCities(country).some((b) => b.name === p.city || (!!p.nearest && b.name === p.nearest));
+                if (stillThere) {
+                  updateProfile({ country });
+                  return;
+                }
+                updateProfile({ country, city: c.cities[0], ...NO_PLACE });
               }}
             />
           ))}

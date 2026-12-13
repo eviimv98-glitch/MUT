@@ -57,9 +57,13 @@ export interface TaskTemplate {
   icon: IconName;
   title: string;
   sub: string;
+  /** Subtitle for people from outside the EU (and those who did not say), when it differs. */
+  subNonEU?: string;
   localKey?: LocalKey;
   why: string;
   documents: string[];
+  /** Extra documents only for people from outside the EU (and those who did not say). */
+  documentsNonEU?: string[];
   steps: string[];
   /** Extra steps only for people from outside the EU (and those who did not say). */
   stepsNonEU?: string[];

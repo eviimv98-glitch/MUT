@@ -15,7 +15,7 @@ import { Pressable } from '@/components/pressable';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { COUNTRIES, cityName, countryName } from '@/features/journey/utils/countries';
+import { COUNTRIES, countryName, placeName } from '@/features/journey/utils/countries';
 import { confirmDelete } from '@/lib/confirm';
 import { itemIn, itemOut, itemReflow } from '@/lib/motion';
 import { getT } from '@/lib/i18n/strings';
@@ -62,7 +62,7 @@ export default function SosScreen() {
           sub={getT().sos.findTheConsulateIn(countryName(profile.country))}
           onPress={() =>
             WebBrowser.openBrowserAsync(
-              `https://www.google.com/search?q=${encodeURIComponent(getT().sos.consulateSearch(profile.origin, cityName(profile.city)))}`,
+              `https://www.google.com/search?q=${encodeURIComponent(getT().sos.consulateSearch(profile.origin, placeName(profile)))}`,
             )
           }
         />

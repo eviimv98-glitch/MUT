@@ -36,7 +36,7 @@ export default function SearchScreen() {
   const modeLabel: Record<LinkMode, string> = { direct: l.modeDirect, name: l.modeName, google: l.modeGoogle };
 
   const chips = [
-    l.within50(q.place),
+    l.within50(q.label),
     kind === 'housing' ? (q.maxRent ? l.upTo(q.maxRent) : l.anyBudget) : q.sector ? l.sector(q.sector) : l.anySector,
     kind === 'jobs' && q.english ? l.withEnglish : '',
   ].filter(Boolean);
@@ -51,7 +51,7 @@ export default function SearchScreen() {
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-4 gap-5">
       <BackHeader />
-      <ScreenHeader title={kind === 'housing' ? l.searchHome(q.place) : l.searchJob(q.place)} subtitle={l.searchSub} />
+      <ScreenHeader title={kind === 'housing' ? l.searchHome(q.label) : l.searchJob(q.label)} subtitle={l.searchSub} />
 
       <View className="flex-row flex-wrap gap-2">
         {chips.map((c) => (
@@ -94,7 +94,7 @@ export default function SearchScreen() {
 
       <View className="gap-2">
         <T weight="semibold" className="text-[17px] text-accent">
-          {l.tipsTitle(q.place)}
+          {l.tipsTitle(q.label)}
         </T>
         {tips.isPro ? (
           <Card>

@@ -1,12 +1,12 @@
 import type { Profile } from '@/features/journey/types/journey';
-import { cityName } from '@/features/journey/utils/countries';
+import { placeName } from '@/features/journey/utils/countries';
 import { allTasks, currentPhase } from '@/features/journey/utils/schedule';
 import { getT } from '@/lib/i18n/strings';
 
 /** Three questions that fit where the person is now. */
 export function suggestions(profile: Profile, done: Record<string, string>, focusTitle?: string): string[] {
   const l = getT().local;
-  const place = cityName(profile.place || profile.city);
+  const place = placeName(profile);
   const phase = currentPhase(profile).id;
   const next = allTasks(profile).find((t) => !done[t.id]);
   const out: string[] = [];

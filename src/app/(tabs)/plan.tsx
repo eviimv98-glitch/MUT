@@ -16,7 +16,7 @@ import { ByTopic } from '@/features/journey/components/by-topic';
 import { MyTasks } from '@/features/journey/components/my-tasks';
 import { Timeline } from '@/features/journey/components/timeline';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { cityName } from '@/features/journey/utils/countries';
+import { placeName } from '@/features/journey/utils/countries';
 import { allTasks } from '@/features/journey/utils/schedule';
 import { openPaywall } from '@/features/premium/utils/gate';
 import { AdaptationCard } from '@/features/wellbeing/components/adaptation-card';
@@ -33,7 +33,7 @@ export default function PlanScreen() {
   const tasks = allTasks(profile);
   const milestone = tasks.find((t) => t.essential && !done[t.id]);
   const lockedLeft = tasks.filter((t) => t.phase !== 'before' && !done[t.id]).length;
-  const place = profile.place || cityName(profile.city);
+  const place = placeName(profile);
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-5 pt-safe-offset-4 pb-safe-offset-22 gap-4">

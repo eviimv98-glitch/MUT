@@ -10,6 +10,7 @@ import type { OfficeKind } from '@/features/journey/types/journey';
 import { OFFICE_LIST, officeMapsURL } from '@/features/search/utils/search-config';
 import { useT } from '@/lib/i18n/strings';
 import { track } from '@/lib/track';
+import { placeName } from '@/features/journey/utils/countries';
 
 const ICONS: Record<OfficeKind, 'home-outline' | 'id-card-outline' | 'shield-outline' | 'briefcase-outline' | 'medkit-outline' | 'chatbubbles-outline' | 'calculator-outline' | 'card-outline'> = {
   registration: 'home-outline',
@@ -25,7 +26,7 @@ const ICONS: Record<OfficeKind, 'home-outline' | 'id-card-outline' | 'shield-out
 export default function OfficesScreen() {
   const l = useT().local;
   const profile = useJourneyStore((s) => s.profile);
-  const place = profile.place || profile.city;
+  const place = placeName(profile);
   const label = (k: OfficeKind) => (k === 'doctorLang' ? l.doctorLang(profile.motherTongue) : l.office[k]);
 
   return (

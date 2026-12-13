@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRef } from 'react';
-import { ActivityIndicator, ScrollView, TextInput, View } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { ActivityIndicator, Keyboard, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, useKeyboardState } from 'react-native-keyboard-controller';
 
 import { Card } from '@/components/card';
 import { IconCircle } from '@/components/icon-circle';
@@ -26,10 +26,15 @@ export default function AssistantScreen() {
   const scroll = useRef<ScrollView>(null);
   const last = s.messages.at(-1);
   const canSend = s.draft.trim().length > 0 && !s.busy;
+  const keyboardOpen = useKeyboardState((k) => k.isVisible);
+  const dismiss = () => {
+    Keyboard.dismiss();
+    return false;
+  };
 
   return (
     <KeyboardAvoidingView behavior="padding" className="flex-1 bg-background">
-      <View className="px-5 pt-safe-offset-2 gap-2">
+      <View className="px-5 pt-safe-offset-2 gap-2" onStartShouldSetResponder={dismiss}>
         <View className="flex-row items-center gap-3">
           <IconCircle name="chatbubbles" tone="teal" />
           <T weight="bold" className="flex-1 text-[24px] text-accent" accessibilityRole="header">
@@ -53,6 +58,7 @@ export default function AssistantScreen() {
         className="flex-1"
         contentContainerClassName="px-5 py-4 gap-4"
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
         onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: true })}>
         <View className="self-start max-w-[88%] rounded-3xl px-4 py-3 bg-sage">
           <T className="text-[16px] leading-[23px]">{a.hello(s.name)}</T>
@@ -79,7 +85,7 @@ export default function AssistantScreen() {
         ) : null}
       </ScrollView>
 
-      <View className="px-5 pt-2 pb-safe-offset-28 gap-2 border-t border-border bg-background">
+      <View className={cn('px-5 pt-2 gap-2 border-t border-border bg-background', keyboardOpen ? 'pb-3' : 'pb-safe-offset-28')}>
         {s.notice ? <T className="text-[13px] text-rose leading-[17px]">{s.notice}</T> : null}
         {s.photoSheet ? (
           <Card>
@@ -95,7 +101,7 @@ export default function AssistantScreen() {
             <PillButton label={a.photoChoose} icon="images" full tone="sage" onPress={() => s.pickPhoto('library')} />
             <PillButton label={a.cancel} full tone="ghost" size="sm" onPress={() => s.setPhotoSheet(false)} />
           </Card>
-        ) : (
+        ) : keyboardOpen ? null : (
           <PillButton
             label={a.photoLetter}
             icon="camera"

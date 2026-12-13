@@ -10,11 +10,11 @@ import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import { useCommunityStore } from '@/features/community/store/community-store';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { cityName } from '@/features/journey/utils/countries';
+import { placeName } from '@/features/journey/utils/countries';
 import { useT } from '@/lib/i18n/strings';
 
 export default function CommunityScreen() {
-  const city = useJourneyStore((s) => s.profile.city);
+  const profile = useJourneyStore((s) => s.profile);
   const notify = useCommunityStore((s) => s.notify);
   const setNotify = useCommunityStore((s) => s.setNotify);
   const t = useT().community;
@@ -61,7 +61,7 @@ export default function CommunityScreen() {
             <T weight="semibold" className="text-[15px] text-foreground">
               {t.friendsTitle}
             </T>
-            <T className="text-[13px] leading-[17px] text-muted">{t.friendsSub(cityName(city))}</T>
+            <T className="text-[13px] leading-[17px] text-muted">{t.friendsSub(placeName(profile))}</T>
           </View>
         </View>
       </Card>

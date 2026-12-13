@@ -9,7 +9,7 @@ import { ScreenHeader } from '@/components/screen-header';
 import { T } from '@/components/text';
 import { NavRow } from '@/components/nav-row';
 import { useJourneyStore } from '@/features/journey/store/journey-store';
-import { cityName } from '@/features/journey/utils/countries';
+import { placeName } from '@/features/journey/utils/countries';
 import { ResourceCard } from '@/features/resources/components/resource-card';
 import { CATEGORIES, RESOURCES, type CategoryID } from '@/features/resources/utils/resources';
 import { categoryLabel, categorySub } from '@/features/resources/utils/resource-text';
@@ -53,12 +53,12 @@ export default function CategoryScreen() {
           <ScreenHeader title={categoryLabel(cat.id, cat.label)} subtitle={categorySub(cat.id, cat.sub)} />
           {cat.id === 'housing' ? (
             <Card list>
-              <NavRow icon="search-outline" iconTone="teal" title={getT().local.searchHome(profile.place || cityName(profile.city))} sub={getT().local.searchSub} onPress={() => router.push('/search/housing')} />
+              <NavRow icon="search-outline" iconTone="teal" title={getT().local.searchHome(placeName(profile))} sub={getT().local.searchSub} onPress={() => router.push('/search/housing')} />
             </Card>
           ) : null}
           {cat.id === 'health' || cat.id === 'mental' ? (
             <Card list>
-              <NavRow icon="medkit-outline" iconTone="teal" title={getT().local.officesTitle} sub={getT().local.officesSub(profile.place || cityName(profile.city))} onPress={() => router.push('/offices')} />
+              <NavRow icon="medkit-outline" iconTone="teal" title={getT().local.officesTitle} sub={getT().local.officesSub(placeName(profile))} onPress={() => router.push('/offices')} />
             </Card>
           ) : null}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-5" contentContainerClassName="px-5 gap-2">

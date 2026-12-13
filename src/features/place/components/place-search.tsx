@@ -8,7 +8,7 @@ import { PillButton } from '@/components/pill-button';
 import { T } from '@/components/text';
 import { Palette } from '@/constants/theme';
 import type { CountryID } from '@/features/journey/types/journey';
-import { cityName } from '@/features/journey/utils/countries';
+import { cityName, placeName } from '@/features/journey/utils/countries';
 import type { PlaceHit } from '@/features/place/types/place';
 import { bigCities } from '@/features/place/utils/big-cities';
 import { lookUpPlace, resolvePlace, searchPlaces } from '@/features/place/utils/photon';
@@ -97,12 +97,12 @@ export function PlaceSearch({ country, value, onChange }: PlaceSearchProps) {
           <Ionicons name="location" size={20} color={Palette.teal} />
           <View className="flex-1 gap-0.5">
             <T weight="semibold" className="text-[15px]">
-              {value.place}
+              {placeName(value)}
             </T>
             {value.region ? <T className="text-[13px] text-muted">{value.region}</T> : null}
             {value.nearest ? (
               <T weight="medium" className="text-[13px] text-accent">
-                {w.placeNearest(value.nearest)}
+                {w.placeNearest(cityName(value.nearest))}
               </T>
             ) : null}
           </View>

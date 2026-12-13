@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import { useEffect, useRef, useState } from 'react';
-import { Linking, Platform } from 'react-native';
+import { Keyboard, Linking, Platform } from 'react-native';
 import { Presets } from 'react-native-pulsar';
 
 import { useSubscription } from '@/contexts/SubscriptionContext';
@@ -108,6 +108,7 @@ export function useAssistantScreen() {
   async function sendText(preset?: string) {
     const text = (preset ?? draft).trim();
     if (!text || busy) return;
+    Keyboard.dismiss();
     if (!(await allowed('questions'))) return;
     if (listening) ExpoSpeechRecognitionModule.stop();
     dropErrors();

@@ -297,9 +297,11 @@ export const fr: Locale = {
     tasks: {
       'docs-ready': {
         title: 'Prépare tes papiers',
-        sub: 'Passeport, preuve de ressources, confirmation de logement',
+        sub: 'Passeport, confirmation de logement',
+        subNonEU: 'Passeport, preuve de ressources, confirmation de logement',
         why: 'Presque toutes les démarches à l’arrivée commencent avec ces papiers.',
-        documents: ['Passeport (valable pour tout le séjour)', 'Preuve de ressources ou contrat de travail', 'Confirmation de logement', 'Photos d’identité'],
+        documents: ['Passeport (valable pour tout le séjour)', 'Confirmation de logement', 'Photos d’identité'],
+        documentsNonEU: ['Preuve de ressources ou contrat de travail'],
         steps: [
           'Regarde la date d’expiration de ton passeport. Renouvelle-le maintenant s’il expire dans moins d’un an.',
           'Demande à ta banque un relevé récent en anglais ou dans la langue du pays.',
@@ -545,7 +547,7 @@ export const fr: Locale = {
         cost: 'Selon l’assureur',
       },
       'eu-cert': {
-        title: 'Demande ton certificat d’enregistrement de citoyen de l’UE (NIE)',
+        title: 'Demande ton certificat d’enregistrement de citoyen de l’UE (avec ton NIE)',
         sub: 'Si tu restes plus de 3 mois',
         why: 'C’est la preuve officielle que tu vis en Espagne. Il porte ton NIE, le numéro qu’il te faut pour le travail, la banque et les impôts.',
         documents: ['Passeport ou carte d’identité nationale', 'Formulaire EX-18, rempli', 'Taxe 790 code 012, payée', 'Contrat de travail, inscription aux études, ou preuve de ressources et d’assurance santé'],

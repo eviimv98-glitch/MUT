@@ -311,9 +311,11 @@ export const ro: Locale = {
     tasks: {
       'docs-ready': {
         title: 'Pregătește-ți actele',
-        sub: 'Pașaport, dovada banilor, dovada locuinței',
+        sub: 'Pașaport, dovada locuinței',
+        subNonEU: 'Pașaport, dovada banilor, dovada locuinței',
         why: 'Aproape tot ce faci după ce ajungi începe cu aceste acte.',
-        documents: ['Pașaport (valabil toată șederea)', 'Dovada banilor sau contract de muncă', 'Dovada locuinței', 'Poze tip buletin'],
+        documents: ['Pașaport (valabil toată șederea)', 'Dovada locuinței', 'Poze tip buletin'],
+        documentsNonEU: ['Dovada banilor sau contract de muncă'],
         steps: [
           'Uită-te când expiră pașaportul. Reînnoiește-l acum dacă mai are mai puțin de un an.',
           'Cere băncii un extras recent în engleză sau în limba țării.',
@@ -559,7 +561,7 @@ export const ro: Locale = {
         cost: 'Depinde de asigurător',
       },
       'eu-cert': {
-        title: 'Cere certificatul de înregistrare de cetățean UE (NIE)',
+        title: 'Cere certificatul de înregistrare de cetățean UE (cu NIE-ul tău)',
         sub: 'Dacă stai mai mult de 3 luni',
         why: 'E dovada oficială că locuiești în Spania. Are NIE-ul tău, numărul de care ai nevoie pentru muncă, bancă și taxe.',
         documents: ['Pașaport sau carte de identitate', 'Formularul EX-18, completat', 'Taxa 790 cod 012, plătită', 'Contract de muncă, înscriere la studii sau dovadă de mijloace și asigurare de sănătate'],
