@@ -18,3 +18,10 @@ Housing search (/housing, filters saved), doctors & psychologists (/doctors) and
 Jobs (built Dec 2026): src/app/jobs.tsx + src/features/links/utils/jobs.ts. Per-country portals (Indeed, LinkedIn, InfoJobs/SEPE, Arbeitsagentur/StepStone/Make it in Germany, France Travail/WTTJ, Net-Empregos/IEFP, Nationale Vacaturebank/werk.nl), EURES for all Europe, labour-rights links + Europass. Filter all/part-time/English. Reached from Home, Help and the 'employment' task.
 
 Plan by country (Dec 2026): country-specific steps are separate task ids (address-nl, proof-address for fr/ie, health-de/ie/nl, eu-cert for Spain+EU); non-EU-only steps go in `stepsNonEU`. Costs say "approx." in every language, never "to be verified". Every new step needs text in all 8 languages.
+
+## Plan engine notes (turn 10)
+- City names on screen: always `placeName(profile)` (countries.ts), the Spanish name where one exists (Hamburgo). Portal searches keep the local spelling (`SearchQuery.place`), and the on-screen text uses `SearchQuery.label`.
+- Content that only applies to non-EU passports goes in `subNonEU`, `documentsNonEU` or `stepsNonEU` (merged in resolveTask). Proof of funds lives only in `documentsNonEU`.
+- Time phrases come from `time(n, unit)` in i18n/sections/local.ts, one formatter per language with correct plurals.
+- Spain with an EU passport: the NIE goes with eu-cert (offset 14), and the tax step is hidden. Non-EU: the NIE step plus the TIE.
+- Changing country in about-me keeps the city if it is a big city of the new country.
