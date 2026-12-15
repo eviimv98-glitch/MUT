@@ -6,8 +6,8 @@ import { Platform } from "react-native";
 
 // The `auth` and `api` rows of `newly services list`. Here and not in app.json:
 // anything under `expo.extra` is a native input and costs a full native build.
-export const AUTH_URL: string = "https://auth-3211cd9e-6ab1-4c47-aedd-b38f9ea8fddd-dev.api.newlyapp.com";
-export const API_URL: string = "https://api-3211cd9e-6ab1-4c47-aedd-b38f9ea8fddd-dev.api.newlyapp.com";
+export const AUTH_URL: string = "https://auth-3211cd9e-6ab1-4c47-aedd-b38f9ea8fddd-dev2.api.newlyapp.com";
+export const API_URL: string = "https://api-3211cd9e-6ab1-4c47-aedd-b38f9ea8fddd-dev2.api.newlyapp.com";
 
 export const BEARER_TOKEN_KEY = "expobase_bearer_token";
 // Web only. The auth host is on another site than the web app, so its cookie is
